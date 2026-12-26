@@ -1,0 +1,14 @@
+# B9 launch and per-request options; tags remain Day-1 verification items.
+backend: ollama
+environment:
+  OLLAMA_NUM_PARALLEL: "1"
+serve_command: [ollama, serve]
+pull_tags:
+  - qwen2.5:7b-instruct-q4_K_M
+  - qwen2.5:7b-instruct-q5_K_M
+  - qwen2.5:7b-instruct-q8_0
+request_options:
+  num_ctx: 4534
+  num_predict: 128
+  raw: true
+  stream: true

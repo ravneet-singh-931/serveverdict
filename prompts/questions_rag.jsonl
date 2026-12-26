@@ -1,0 +1,4 @@
+{"id": "rag-001", "input": "In what year was Meridian Controls founded?", "expected": "2011", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}
+{"id": "rag-002", "input": "In which city is Meridian Controls headquartered?", "expected": "dortmund", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}
+{"id": "rag-003", "input": "What is the name of Meridian Controls' main product line?", "expected": "vectra", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}
+{"id": "rag-004", "input": "According to the context, what does an amber status LED on a Vectra hub mean? Answer with a short phrase.", "expected": null, "quality_type": "required_terms", "quality_params": {"terms": ["firmware", "update"], "mode": "all", "case_sensitive": false}}

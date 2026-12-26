@@ -1,0 +1,26 @@
+experiment_id: b6_open_loop_poisson
+priority: P1
+session: session_b
+backend: vllm
+description: Open-loop Poisson arrival rate sweep measuring goodput drop
+rate_sweep_rps:
+- 0.25
+- 0.5
+- 1.0
+- 2.0
+- 4.0
+duration_per_rate_s: 150
+trim_seconds_start: 15
+trim_seconds_end: 15
+max_in_flight: 64
+request_timeout_s: 120
+workload: rag_long_input
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 4608
+  max_num_batched_tokens: 2048
+  max_num_seqs: 32
+  gpu_memory_utilization: 0.9
+  enable_prefix_caching: false

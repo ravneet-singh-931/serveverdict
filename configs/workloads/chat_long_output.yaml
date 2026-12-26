@@ -1,0 +1,11 @@
+workload_id: chat_long_output
+slo_key: chat_long_output
+description: Long-form explanatory generation
+item_bank: prompts/questions_chat.jsonl
+prefix_file: null
+template_id: chat_direct
+input_target_tokens: 100
+max_tokens: 512
+min_tokens: null
+temperature: 0.0
+quality_required: true

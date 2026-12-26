@@ -1,0 +1,49 @@
+workload_id: mixed
+slo_key: null
+description: Realistic mixed traffic stream (70% short / 30% long)
+seed_file: prompts/mixed_seed.json
+ratio_short: 0.7
+temperature: 0.0
+item_routing_map:
+  cls-001:
+    workload: classifier
+    template_id: classifier
+    prefix_file: null
+    max_tokens: 16
+    min_tokens: null
+  cls-002:
+    workload: classifier
+    template_id: classifier
+    prefix_file: null
+    max_tokens: 16
+    min_tokens: null
+  cls-003:
+    workload: classifier
+    template_id: classifier
+    prefix_file: null
+    max_tokens: 16
+    min_tokens: null
+  cls-004:
+    workload: classifier
+    template_id: classifier
+    prefix_file: null
+    max_tokens: 16
+    min_tokens: null
+  rag-001:
+    workload: rag_long_input
+    template_id: rag
+    prefix_file: prompts/rag_prefix_2k.txt
+    max_tokens: 128
+    min_tokens: null
+  cht-001:
+    workload: chat_long_output
+    template_id: chat_direct
+    prefix_file: null
+    max_tokens: 512
+    min_tokens: null
+  cht-002:
+    workload: chat_long_output
+    template_id: chat_direct
+    prefix_file: null
+    max_tokens: 512
+    min_tokens: null

@@ -1,0 +1,23 @@
+experiment_id: b2_ttft_scaling
+priority: P0
+session: session_b
+backend: vllm
+description: TTFT scaling as a function of context length (512, 2k, 4k, 8k)
+concurrency: 1
+n_requests_per_cell: 50
+warmup_requests: 5
+prefix_sweep:
+- prompts/rag_prefix_512.txt
+- prompts/rag_prefix_2k.txt
+- prompts/rag_prefix_4k.txt
+- prompts/rag_prefix_8k.txt
+max_tokens: 32
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 9216
+  max_num_batched_tokens: 8192
+  max_num_seqs: 4
+  gpu_memory_utilization: 0.9
+  enable_prefix_caching: false

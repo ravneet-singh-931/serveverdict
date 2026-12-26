@@ -1,0 +1,25 @@
+experiment_id: b8_prefix_cache_ab
+priority: P0
+session: session_b
+backend: vllm
+description: Prefix caching ON vs OFF on 3K shared prefix with fresh server per arm
+repeats: 2
+warmup_requests: 10
+measured_requests: 60
+workload: rag_shared_prefix
+arms:
+  arm_a:
+    label: prefix_cache_off
+    enable_prefix_caching: false
+  arm_b:
+    label: prefix_cache_on
+    enable_prefix_caching: true
+engine_config:
+  max_model_len: 4096
+  dtype: float16
+  quantization: awq
+  max_num_batched_tokens: 4096
+  max_num_seqs: 16
+  gpu_memory_utilization: 0.9
+  enable_chunked_prefill: true
+concurrency: 4

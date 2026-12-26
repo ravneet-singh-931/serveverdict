@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+results/*
+!results/raw/
+!results/manifests/
+!results/reports/
+results/raw/*
+!results/raw/.gitkeep
+results/manifests/*
+!results/manifests/.gitkeep
+results/reports/*
+!results/reports/.gitkeep
+SYNC_INDEX.json

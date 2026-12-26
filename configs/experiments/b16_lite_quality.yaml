@@ -1,0 +1,9 @@
+experiment_id: "b16_lite_quality"
+priority: "P0"
+session: "both"
+backend: "both"
+description: "Deterministic quality evaluation and 20-sample human spot check on B1 and B9 outputs"
+source_experiments:
+  - "b1_prefill_vs_decode"
+  - "b9_ollama_quant"
+human_spot_check_sample_size: 20

@@ -1,0 +1,23 @@
+experiment_id: b11_oom_boundary
+priority: P2
+session: session_c
+backend: vllm
+description: max_num_seqs and memory utilization sweep toward OOM boundary
+concurrency: 16
+workload: rag_long_input
+grid:
+  gpu_memory_utilization:
+  - 0.85
+  - 0.92
+  - 0.96
+  max_num_seqs:
+  - 16
+  - 32
+  - 64
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 4608
+  max_num_batched_tokens: 2048
+  enable_prefix_caching: false

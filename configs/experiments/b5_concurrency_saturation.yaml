@@ -1,0 +1,25 @@
+experiment_id: b5_concurrency_saturation
+priority: P0
+session: session_b
+backend: vllm
+description: Concurrency saturation curve (C=1, 2, 4, 8, 16, 32) headline repeats
+concurrency_sweep:
+- 1
+- 2
+- 4
+- 8
+- 16
+- 32
+repeats: 2
+n_requests_per_cell: 60
+warmup_requests: 10
+workload: rag_long_input
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 4608
+  max_num_batched_tokens: 2048
+  max_num_seqs: 32
+  gpu_memory_utilization: 0.9
+  enable_prefix_caching: false

@@ -1,0 +1,44 @@
+smoke_version: 0
+gpu:
+  required_name_substring: Tesla T4
+  vram_min_mb: 14500
+endpoints:
+  vllm:
+    health: http://127.0.0.1:8000/health
+    completions: http://127.0.0.1:8000/v1/completions
+    metrics: http://127.0.0.1:8000/metrics
+  ollama:
+    version: http://127.0.0.1:11434/api/version
+    generate: http://127.0.0.1:11434/api/generate
+    tags: http://127.0.0.1:11434/api/tags
+required_flags:
+  vllm:
+  - --dtype
+  - --max-model-len
+  - --max-num-batched-tokens
+  - --max-num-seqs
+  - --gpu-memory-utilization
+  - --enable-chunked-prefill
+  - --quantization
+  # TODO_VERIFY_DAY1: B8 arm flag; support must be checked against the pinned server.
+  - --enable-prefix-caching
+prefix_caching:
+  base_config: configs/engines/vllm_base.yaml
+  base_enabled: false
+  ab_flag: --enable-prefix-caching
+  actual_server_behavior: TODO_VERIFY_DAY1
+required_metrics:
+  vllm:
+    counters:
+    - vllm:num_requests_total
+    - vllm:prompt_tokens_total
+    - vllm:generation_tokens_total
+    gauges:
+    - vllm:num_requests_running
+    - vllm:num_requests_waiting
+    - vllm:gpu_cache_usage_factor
+canary:
+  ollama:
+    sanity_target_tokens: 512
+    prompt_file: prompts/rag_prefix_512.txt
+    tolerance_ratio: 0.95

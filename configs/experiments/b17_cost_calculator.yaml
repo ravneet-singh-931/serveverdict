@@ -1,0 +1,8 @@
+experiment_id: "b17_cost_calculator"
+priority: "P0"
+session: "calculator"
+backend: "none"
+description: "Cost and breakeven calculator using measured throughput from B1 and B5"
+depends_on:
+  - "b1_prefill_vs_decode"
+  - "b5_concurrency_saturation"

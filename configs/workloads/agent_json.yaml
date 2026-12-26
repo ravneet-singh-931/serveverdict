@@ -1,0 +1,11 @@
+workload_id: agent_json
+slo_key: agent_json
+description: Structured extraction and classification returning JSON
+item_bank: prompts/tasks_agent_json.jsonl
+prefix_file: null
+template_id: agent_json
+input_target_tokens: 150
+max_tokens: 128
+min_tokens: null
+temperature: 0.0
+quality_required: true

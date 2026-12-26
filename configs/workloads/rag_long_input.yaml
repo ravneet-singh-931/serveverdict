@@ -1,0 +1,11 @@
+workload_id: rag_long_input
+slo_key: rag
+description: Retrieval-augmented QA with long document prefix
+item_bank: prompts/questions_rag.jsonl
+prefix_file: prompts/rag_prefix_4k.txt
+template_id: rag
+input_target_tokens: 4150
+max_tokens: 128
+min_tokens: null
+temperature: 0.0
+quality_required: true
