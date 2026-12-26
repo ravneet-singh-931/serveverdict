@@ -61,7 +61,7 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 
 > **No runbook measured runs exist yet.** Tables populate after Sessions A/B per
 > `docs/runbook.md`. Preliminary shakedown measurements from a Colab Tesla T4
-> session are recorded in `docs/shakedown_2026-12-26_ollama_vs_vllm.md`; they do
+> session are recorded in [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md); they do
 > not populate the B experiment table below.
 
 | experiment | cell | n | ttft p50/p95 | decode tps p50 | goodput | verdict |
