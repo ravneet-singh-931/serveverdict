@@ -39,6 +39,8 @@ def build_payload(engine, model, prompt, max_tokens):
             "options": {
                 "temperature": 0,
                 "seed": 42,
+                "top_p": 1,
+                "repeat_penalty": 1.0,
                 "num_ctx": 4096,
                 "num_predict": max_tokens,
             },
@@ -48,6 +50,8 @@ def build_payload(engine, model, prompt, max_tokens):
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0,
         "seed": 42,
+        "top_p": 1,
+        "repetition_penalty": 1.0,
         "max_tokens": max_tokens,
         "stream": True,
         "stream_options": {"include_usage": True},
@@ -145,6 +149,7 @@ def main():
     parser.add_argument("--concurrency", default="4,8")
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--output", default=None)
+    parser.add_argument("--context", type=int, default=None)
     args = parser.parse_args()
 
     if args.engine == "ollama":
@@ -166,7 +171,7 @@ def main():
         "settings": {
             "temperature": 0,
             "seed": 42,
-            "context": 4096,
+            "context": args.context,
             "repeats": repeats,
             "concurrency_levels": concurrency_levels,
             "quick": args.quick,
@@ -175,9 +180,21 @@ def main():
         "tests": {},
     }
 
+    output = args.output or f"results_{args.engine}_{int(time.time())}.json"
+
+    def save_partial(stage):
+        result["partial_stage"] = stage
+        result["gpu_latest"] = gpu_snapshot()
+        with open(output, "w") as f:
+            json.dump(result, f, indent=2)
+        print("Saved partial:", stage, output, flush=True)
+
+    save_partial("started")
     print("Warmup, not counted")
     warm = one_request(args.engine, base_url, model, COUNT_PROMPT, 128)
     print("Warmup TTFT", warm["ttft_sec"], "total", warm["total_sec"])
+    result["warmup"] = warm
+    save_partial("warmup")
 
     print("Single short prompt, 256 tokens")
     single_rows = [
@@ -191,11 +208,13 @@ def main():
         "median_decode_tok_per_sec_client": median_of(single_rows, "decode_tok_per_sec_client"),
     }
     print(json.dumps(result["tests"]["single_short_256"], indent=2))
+    save_partial("single_short_256")
 
     print("Single long prompt, 128 tokens, cache state depends on server history")
     long_row = one_request(args.engine, base_url, model, LONG_PROMPT, 128)
     result["tests"]["single_long_128"] = long_row
     print(json.dumps(long_row, indent=2))
+    save_partial("single_long_128")
 
     for n in concurrency_levels:
         print(f"Concurrency {n}, 128 tokens each")
@@ -212,12 +231,10 @@ def main():
             "median aggregate",
             result["tests"][f"concurrency_{n}"]["median_aggregate_tok_per_sec"],
         )
+        save_partial(f"concurrency_{n}")
 
     result["gpu_after"] = gpu_snapshot()
-
-    output = args.output or f"results_{args.engine}_{int(time.time())}.json"
-    with open(output, "w") as f:
-        json.dump(result, f, indent=2)
+    save_partial("complete")
     print("Saved:", output)
 
 if __name__ == "__main__":
