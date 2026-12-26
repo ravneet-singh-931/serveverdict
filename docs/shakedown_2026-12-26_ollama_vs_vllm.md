@@ -157,7 +157,7 @@ that prove the runner works on both engines.
 ## Files
 
 - scripts/bench.py: benchmark runner for Ollama and vLLM
-- Lab notes: detailed dated notes kept with the session record
+- Lab record: [lab_record_2026-12-26.md](lab_record_2026-12-26.md), all sections with audit and limits
 - results/raw/: local raw JSON only, gitignored, summary below
 
 ## Status
