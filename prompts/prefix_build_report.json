@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-12-26T17:06:40.558913+00:00",
+  "mode": "real",
+  "tokenizer": {
+    "id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "revision": "default",
+    "add_special_tokens": false
+  },
+  "tokenizer_source_note": "configs/models.yaml primary: Qwen/Qwen2.5-7B-Instruct-AWQ (revision TODO_VERIFY_DAY1: using default branch; counts provisional until pinned)",
+  "label": "theoretical",
+  "compose_seed": 20240601,
+  "files": [
+    {
+      "file": "prompts/rag_prefix_512.txt",
+      "target_tokens": 512,
+      "counted_tokens": 517,
+      "tolerance_tokens": 50,
+      "sha256": "1dcd00f463fb400883b140c648e273dde63d3f0b304c1007945a9efe071f2819"
+    },
+    {
+      "file": "prompts/rag_prefix_2k.txt",
+      "target_tokens": 2048,
+      "counted_tokens": 2040,
+      "tolerance_tokens": 50,
+      "sha256": "d696f49b6fbfbb585c8b5fe9e71e14a9ecda30d81f981295a3ff6dc56a6798f1"
+    },
+    {
+      "file": "prompts/rag_prefix_3k.txt",
+      "target_tokens": 3072,
+      "counted_tokens": 3057,
+      "tolerance_tokens": 50,
+      "sha256": "c3af940d6900fa9bca508ef54fc49434430bcfcf8bf44bac58d582f75ed98ff2"
+    },
+    {
+      "file": "prompts/rag_prefix_4k.txt",
+      "target_tokens": 4096,
+      "counted_tokens": 4061,
+      "tolerance_tokens": 50,
+      "sha256": "e3fe73f0c0e6569eb14cafc875d6c5844169f449c49e1f0b6e055c430a6888d4"
+    },
+    {
+      "file": "prompts/rag_prefix_8k.txt",
+      "target_tokens": 8192,
+      "counted_tokens": 8150,
+      "tolerance_tokens": 50,
+      "sha256": "73b2fe7bd86ef8bb7490408259fa277100f1274d3a48c63590703cc856c29938"
+    }
+  ]
+}

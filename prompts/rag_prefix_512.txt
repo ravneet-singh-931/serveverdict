@@ -1,0 +1,31 @@
+Meridian Controls product and operations reference.
+
+Core facts:
+- Meridian Controls is a fictional industrial sensor company created for ServeVerdict benchmarks.
+- Meridian Controls was founded in 2011 in Dortmund, Germany.
+- Meridian Controls is headquartered in Dortmund.
+- The main product line is the Vectra family of sensor hubs.
+- Vectra hubs ship with firmware version 4.2.
+- An amber status LED on a Vectra hub means a firmware update is in progress.
+- A green status LED on a Vectra hub means normal operation.
+- Meridian Controls employs about 340 people.
+- Support tickets are triaged into billing, technical, and general queues.
+- The RMA window for Vectra hubs is 24 months.
+
+Operations notes:
+
+A line pauses automatically if drift exceeds 0.4 percent. Picking routes are recalculated each night from order forecasts. Stock levels below 15 percent trigger an automatic reorder. Repeat incidents within 90 days receive a root-cause label.
+
+The review log is exported to the shared wiki monthly. Quarterly reports summarize defect trends by component. Each line runs a two-hour warm-up cycle before measurements begin. Firmware updates roll out through the OTA pipeline in weekly waves.
+
+Sampling plans follow the internal QP-7 guideline. The Dortmund plant operates twelve calibration lines for Vectra hubs. Wave one covers internal test hubs for 48 hours. Failures are traced by batch and supplier lot.
+
+Weeks three and four cover calibration practice on retired lines. Each tile reports ingestion lag, hub heartbeat rate, and open incident count. The dashboard refreshes every 30 seconds. Sensor telemetry arrives at the ingestion cluster over MQTT.
+
+The central warehouse in Bochum stocks spare hubs, lenses, and seals. Messages older than six hours are routed to a cold archive. Calibration results are written to a local historian every five minutes. Ingestion lag is reviewed at the daily operations standup.
+
+Incidents are reviewed every Friday by the on-call rotation. Cycle counts run every Tuesday on a rotating aisle schedule. Wave two reaches five percent of the field fleet. The cluster deduplicates messages by hub id and sequence number.
+
+Weeks one and two cover safety and handling. The final two weeks pair trainees with senior staff on live lines. Each review records detection time, impact, and corrective action. Rollback images are signed with the same key as releases.
+
+Quality assurance samples one hub per production batch for destructive testing. Tiles turn amber when the heartbeat rate drops below 97 percent.
