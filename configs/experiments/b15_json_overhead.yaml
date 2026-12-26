@@ -1,0 +1,14 @@
+experiment_id: b15_json_overhead
+priority: P1
+session: session_c
+backend: both
+description: Free text vs structured JSON output latency overhead and schema compliance
+workload: agent_json
+concurrency: 1
+n_requests: 40
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 1024
+  enable_prefix_caching: false

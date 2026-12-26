@@ -1,0 +1,37 @@
+# configs/models.yaml -- Model identifiers and version pins
+# Model repo, revision SHA, local tag, and tokenizer revision verified on Day 1.
+models:
+  primary:
+    id: "Qwen/Qwen2.5-7B-Instruct-AWQ"
+    revision: "TODO_VERIFY_DAY1"
+    tokenizer_revision: "TODO_VERIFY_DAY1"
+    dtype: "float16"
+    architecture: "Qwen2ForCausalLM"
+    num_layers: 28
+    num_kv_heads: 4
+    head_dim: 128
+    vocab_size: 152064
+    notes: "AWQ on T4 uses slower dequant path, no Marlin kernel support."
+
+  fallback:
+    id: "Qwen/Qwen2.5-3B-Instruct"
+    revision: "TODO_VERIFY_DAY1"
+    tokenizer_revision: "TODO_VERIFY_DAY1"
+    dtype: "float16"
+    architecture: "Qwen2ForCausalLM"
+    num_layers: 36
+    num_kv_heads: 2
+    head_dim: 128
+    vocab_size: 151936
+    notes: "Used if 7B AWQ fails on T4 VRAM envelope."
+
+  ollama_local_arms:
+    q4_k_m:
+      tag: "qwen2.5:7b-instruct-q4_K_M"
+      tag_fallback: "qwen2.5:3b-instruct-q4_K_M"
+    q5_k_m:
+      tag: "qwen2.5:7b-instruct-q5_K_M"
+      tag_fallback: "qwen2.5:3b-instruct-q5_K_M"
+    q8_0:
+      tag: "qwen2.5:7b-instruct-q8_0"
+      tag_fallback: "qwen2.5:3b-instruct-q8_0"

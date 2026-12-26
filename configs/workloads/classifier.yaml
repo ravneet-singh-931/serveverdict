@@ -1,0 +1,11 @@
+workload_id: classifier
+slo_key: classifier
+description: Short ticket triage intent classifier
+item_bank: prompts/tasks_classifier.jsonl
+prefix_file: null
+template_id: classifier
+input_target_tokens: 80
+max_tokens: 16
+min_tokens: null
+temperature: 0.0
+quality_required: true

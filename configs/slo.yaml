@@ -1,0 +1,24 @@
+# configs/slo.yaml -- Service Level Objectives (Version 0)
+# Revised exactly once after B5 with decision log entry.
+slo_version: 0
+error_rate_max: 0.01
+
+classifier:
+  ttft_max_s: 1.0
+  total_max_s: 2.0
+  decode_tps_min: null
+
+agent_json:
+  ttft_max_s: 2.0
+  total_max_s: 6.0
+  decode_tps_min: 15.0
+
+chat_long_output:
+  ttft_max_s: 2.0
+  total_max_s: 20.0
+  decode_tps_min: 15.0
+
+rag:
+  ttft_max_s: 5.0
+  total_max_s: 15.0
+  decode_tps_min: 15.0

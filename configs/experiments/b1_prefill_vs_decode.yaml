@@ -1,0 +1,22 @@
+experiment_id: b1_prefill_vs_decode
+priority: P0
+session: session_b
+backend: vllm
+description: Prefill-heavy vs decode-heavy baseline comparison across 4 workloads
+concurrency: 4
+n_requests_per_cell: 50
+warmup_requests: 10
+workloads:
+- classifier
+- agent_json
+- chat_long_output
+- rag_long_input
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 4608
+  max_num_batched_tokens: 2048
+  max_num_seqs: 16
+  gpu_memory_utilization: 0.9
+  enable_prefix_caching: false

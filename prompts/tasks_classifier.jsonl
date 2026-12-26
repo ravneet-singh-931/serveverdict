@@ -1,0 +1,4 @@
+{"id": "cls-001", "input": "My invoice shows two charges for the same month and I would like one of them refunded.", "expected": "billing", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}
+{"id": "cls-002", "input": "The mobile app crashes every time I open the settings page.", "expected": "technical", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}
+{"id": "cls-003", "input": "What are your support office hours during the winter holidays?", "expected": "general", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}
+{"id": "cls-004", "input": "I need to update the credit card you have on file for my subscription renewal.", "expected": "billing", "quality_type": "exact_match", "quality_params": {"normalize": "lower_strip_punct"}}

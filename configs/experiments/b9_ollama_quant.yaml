@@ -1,0 +1,18 @@
+experiment_id: b9_ollama_quant
+priority: P0
+session: session_a
+backend: ollama
+description: Ollama local quantization sweep (Q4_K_M, Q5_K_M, Q8_0) TPS, VRAM, and
+  quality
+repeats: 2
+n_requests_per_cell: 50
+warmup_requests: 5
+ollama_num_parallel: 1
+quant_arms:
+- q4_k_m
+- q5_k_m
+- q8_0
+workload: rag_long_input
+ollama_options:
+  num_ctx: 4534
+  num_predict: 128

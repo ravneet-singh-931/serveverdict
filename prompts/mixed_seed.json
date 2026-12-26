@@ -1,0 +1,8 @@
+{
+  "version": 0,
+  "seed": 4242,
+  "ratio_short": 0.7,
+  "short_pool": ["cls-001", "cls-002", "cls-003", "cls-004"],
+  "long_pool": ["rag-001", "cht-001", "cht-002"],
+  "notes": "P0 sample pools. Short items are classifier-style (small input, short output). Long items are RAG-context and chat-long-output items. Part 6 expands these pools to the full 190-item dataset while keeping ratio_short at 0.7."
+}

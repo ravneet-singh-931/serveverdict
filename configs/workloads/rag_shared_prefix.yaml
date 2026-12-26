@@ -1,0 +1,11 @@
+workload_id: rag_shared_prefix
+slo_key: rag
+description: Shared 3K prefix for prefix caching evaluation
+item_bank: prompts/questions_rag.jsonl
+prefix_file: prompts/rag_prefix_3k.txt
+template_id: rag
+input_target_tokens: 3150
+max_tokens: 128
+min_tokens: null
+temperature: 0.0
+quality_required: true

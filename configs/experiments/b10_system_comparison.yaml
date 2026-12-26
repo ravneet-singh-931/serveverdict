@@ -1,0 +1,15 @@
+experiment_id: b10_system_comparison
+priority: P1
+session: session_c
+backend: both
+description: Ollama vs vLLM direct system comparison (with title caveats and token
+  parity check)
+workload: rag_long_input
+concurrency: 1
+n_requests: 50
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 4608
+  enable_prefix_caching: false

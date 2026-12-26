@@ -1,0 +1,25 @@
+experiment_id: b3_decode_cost
+priority: P0
+session: session_b
+backend: vllm
+description: Decode duration and TPS scaling with forced output tokens (min_tokens
+  == max_tokens)
+concurrency: 1
+n_requests_per_cell: 50
+warmup_requests: 5
+output_len_sweep:
+- 32
+- 128
+- 256
+- 512
+workload: classifier
+force_length: true
+engine_config:
+  dtype: float16
+  quantization: awq
+  enable_chunked_prefill: true
+  max_model_len: 1024
+  max_num_batched_tokens: 2048
+  max_num_seqs: 4
+  gpu_memory_utilization: 0.9
+  enable_prefix_caching: false
