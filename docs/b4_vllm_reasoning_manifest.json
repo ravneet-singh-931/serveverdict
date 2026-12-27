@@ -1,0 +1,73 @@
+{
+  "run_id": "b4_vllm_reasoning",
+  "experiment_id": "b4_reasoning_overhead",
+  "timestamp_utc": "2026-12-27T11:30:28.211842+00:00",
+  "git_commit": "4415227ac03116001328467e9096b94f5e0c966d",
+  "hardware_class": "t4_16gb",
+  "gpu_name": "Tesla T4",
+  "vram_total_mb": 15360,
+  "driver": "580.82.07",
+  "cuda": "13.0",
+  "software_versions": {
+    "serveverdict": "0.1.0"
+  },
+  "pip_freeze_hash": "b88e901e3f9f21dda14a807d940ca8e90277af6895ac86c5a4224f3c70199910",
+  "smoke_ref": null,
+  "backend": "vllm",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "tokenizer_revision": null,
+  "dataset_hash": null,
+  "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 1024 --max-num-batched-tokens 2048 --max-num-seqs 4 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000",
+  "engine_config": {},
+  "workload_config": {
+    "workload_id": "b4_chat_reasoning",
+    "slo_key": "chat_long_output",
+    "description": "Long-form explanatory generation with reasoning instruction",
+    "item_bank": "prompts/questions_chat.jsonl",
+    "prefix_file": null,
+    "template_id": "reasoning",
+    "input_target_tokens": 100,
+    "max_tokens": 512,
+    "min_tokens": null,
+    "temperature": 0.0,
+    "quality_required": true,
+    "force_length": false
+  },
+  "slo_version": 0,
+  "slo_snapshot": {
+    "slo_version": 0,
+    "error_rate_max": 0.01,
+    "classifier": {
+      "ttft_max_s": 1.0,
+      "total_max_s": 2.0,
+      "decode_tps_min": null
+    },
+    "agent_json": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 6.0,
+      "decode_tps_min": 15.0
+    },
+    "chat_long_output": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 20.0,
+      "decode_tps_min": 15.0
+    },
+    "rag": {
+      "ttft_max_s": 5.0,
+      "total_max_s": 15.0,
+      "decode_tps_min": 15.0
+    }
+  },
+  "n_requests": 30,
+  "warmup": 5,
+  "seed": 42,
+  "repeat_index": 0,
+  "arm_order_index": 1,
+  "cold_start": {},
+  "metrics_pre_ref": null,
+  "metrics_post_ref": null,
+  "output_len_compliance": null,
+  "kernel_path_note": "T4 AWQ slower dequant path; no Marlin",
+  "notes": null
+}
