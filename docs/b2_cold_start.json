@@ -1,0 +1,8 @@
+{
+  "command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 9216 --max-num-batched-tokens 8192 --max-num-seqs 4 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000",
+  "pid": 22960,
+  "launch_epoch": 1798361678.4448726,
+  "health_epoch": 1798361848.4795418,
+  "launch_to_health_s": 170.0346691608429,
+  "note": "B1 ke baad restart, model cache me tha, pehla cold start nahi hai"
+}
