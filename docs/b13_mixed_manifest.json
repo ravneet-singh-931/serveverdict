@@ -1,0 +1,119 @@
+{
+  "run_id": "b13_mixed_vllm",
+  "experiment_id": "b13_mixed_batching",
+  "timestamp_utc": "2026-12-27T12:37:58.354516+00:00",
+  "git_commit": "d32eaff74d2ecb943e024c67ffb445ec9c4c164e",
+  "hardware_class": "t4_16gb",
+  "gpu_name": "Tesla T4",
+  "vram_total_mb": 15360,
+  "driver": "580.82.07",
+  "cuda": "13.0",
+  "software_versions": {
+    "serveverdict": "0.1.0"
+  },
+  "pip_freeze_hash": "9e19572bcd11457501c44ca93889684d3bf937f8a8a80a691d4052c01fc5311f",
+  "smoke_ref": null,
+  "backend": "vllm",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "tokenizer_revision": null,
+  "dataset_hash": null,
+  "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000",
+  "engine_config": {},
+  "workload_config": {
+    "workload_id": "mixed",
+    "slo_key": null,
+    "description": "Realistic mixed traffic stream (70% short / 30% long)",
+    "seed_file": "prompts/mixed_seed.json",
+    "ratio_short": 0.7,
+    "temperature": 0.0,
+    "item_routing_map": {
+      "cls-001": {
+        "workload": "classifier",
+        "template_id": "classifier",
+        "prefix_file": null,
+        "max_tokens": 16,
+        "min_tokens": null
+      },
+      "cls-002": {
+        "workload": "classifier",
+        "template_id": "classifier",
+        "prefix_file": null,
+        "max_tokens": 16,
+        "min_tokens": null
+      },
+      "cls-003": {
+        "workload": "classifier",
+        "template_id": "classifier",
+        "prefix_file": null,
+        "max_tokens": 16,
+        "min_tokens": null
+      },
+      "cls-004": {
+        "workload": "classifier",
+        "template_id": "classifier",
+        "prefix_file": null,
+        "max_tokens": 16,
+        "min_tokens": null
+      },
+      "rag-001": {
+        "workload": "rag_long_input",
+        "template_id": "rag",
+        "prefix_file": "prompts/rag_prefix_2k.txt",
+        "max_tokens": 128,
+        "min_tokens": null
+      },
+      "cht-001": {
+        "workload": "chat_long_output",
+        "template_id": "chat_direct",
+        "prefix_file": null,
+        "max_tokens": 512,
+        "min_tokens": null
+      },
+      "cht-002": {
+        "workload": "chat_long_output",
+        "template_id": "chat_direct",
+        "prefix_file": null,
+        "max_tokens": 512,
+        "min_tokens": null
+      }
+    },
+    "force_length": false
+  },
+  "slo_version": 0,
+  "slo_snapshot": {
+    "slo_version": 0,
+    "error_rate_max": 0.01,
+    "classifier": {
+      "ttft_max_s": 1.0,
+      "total_max_s": 2.0,
+      "decode_tps_min": null
+    },
+    "agent_json": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 6.0,
+      "decode_tps_min": 15.0
+    },
+    "chat_long_output": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 20.0,
+      "decode_tps_min": 15.0
+    },
+    "rag": {
+      "ttft_max_s": 5.0,
+      "total_max_s": 15.0,
+      "decode_tps_min": 15.0
+    }
+  },
+  "n_requests": 100,
+  "warmup": 5,
+  "seed": 42,
+  "repeat_index": 0,
+  "arm_order_index": 0,
+  "cold_start": {},
+  "metrics_pre_ref": null,
+  "metrics_post_ref": null,
+  "output_len_compliance": null,
+  "kernel_path_note": "T4 AWQ slower dequant path; no Marlin",
+  "notes": null
+}
