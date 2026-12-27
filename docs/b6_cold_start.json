@@ -1,0 +1,11 @@
+{
+  "command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 32 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000",
+  "pid": 6549,
+  "launch_epoch": 1798357946.9993799,
+  "health_epoch": 1798358117.0352364,
+  "launch_to_health_s": 170.03585648536682,
+  "health_to_first_token_s": 0.11454200744628906,
+  "first_request_ttft_s": 0.1105051040649414,
+  "first_request_total_s": 0.20860815048217773,
+  "first_request_text": ".\nYes."
+}
