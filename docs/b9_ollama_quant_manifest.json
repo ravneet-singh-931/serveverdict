@@ -1,0 +1,144 @@
+{
+  "cells": [
+    {
+      "arm_order_index": 0,
+      "artifact_hashes": {
+        "manifest.json": "ed039e83c6e976a2c83f0d0f5a32962f46106638918ef7701f822d0b436fafa8",
+        "records.raw.jsonl": "56e5b26695940f65b65ffd92f44be628fae0421c8fc5a8adb82789bdba5b0b50",
+        "summaries.json": "5e85f2f9e9e18dd953b9b2b237d23b6a3cb87d7fc8270e4569a1a8f58aee6703",
+        "warmup_records.raw.jsonl": "91736ca486e4e905f27d2f58e1323bfd5bb388a6a4d859e1751762d3fe72a8bb"
+      },
+      "cell": "q4_k_m",
+      "exported_manifest": "docs/b9_q4_k_m_repeat0_manifest.json",
+      "exported_summary": "docs/b9_q4_k_m_repeat0_summary.json",
+      "model_id": "qwen2.5:7b-instruct-q4_K_M",
+      "model_revision": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "repeat_index": 0,
+      "run_id": "b9_q4_k_m_repeat0",
+      "timestamp_utc": "2026-12-27T17:31:22.595451+00:00"
+    },
+    {
+      "arm_order_index": 1,
+      "artifact_hashes": {
+        "manifest.json": "7e105c26142f9bfcb8224920a7a918739348e0843a6c6d8865f6e89dad112bcc",
+        "records.raw.jsonl": "4b86003821e3b5f3b8b208748fbee1c4bbb1e5ba99ab1649b56005026ad02238",
+        "summaries.json": "5ca09ea6602153bb038757b596de8776f76267a012b44628e0cf11a51c48527d",
+        "warmup_records.raw.jsonl": "68346b87eeebe25eb7c13202fbbb561188523a949d151a14e3c94975cbd0f143"
+      },
+      "cell": "q5_k_m",
+      "exported_manifest": "docs/b9_q5_k_m_repeat0_manifest.json",
+      "exported_summary": "docs/b9_q5_k_m_repeat0_summary.json",
+      "model_id": "qwen2.5:7b-instruct-q5_K_M",
+      "model_revision": "a1040ddd2b499d1e4bbf451ec0e8720216e2585d985921a967a1d23d29a5e6ba",
+      "repeat_index": 0,
+      "run_id": "b9_q5_k_m_repeat0",
+      "timestamp_utc": "2026-12-27T17:33:45.926594+00:00"
+    },
+    {
+      "arm_order_index": 2,
+      "artifact_hashes": {
+        "manifest.json": "7588443a186ce98a6689f3e31ab64622ade1ac91d31f6f08364130431d4a3adf",
+        "records.raw.jsonl": "f5baa799debe9e8396b1ba835e0ac1a225778f3d1a0f99d5929ede46628cdcf5",
+        "summaries.json": "fb61f2cd63553694eb6e967e648d9b0e7208b0eea19519e2090c820d401397af",
+        "warmup_records.raw.jsonl": "c82e657158dc7ac4d5066b7b4ea8c1e967649a926c8b5e65adf3100b132ef6bf"
+      },
+      "cell": "q8_0",
+      "exported_manifest": "docs/b9_q8_0_repeat0_manifest.json",
+      "exported_summary": "docs/b9_q8_0_repeat0_summary.json",
+      "model_id": "qwen2.5:7b-instruct-q8_0",
+      "model_revision": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+      "repeat_index": 0,
+      "run_id": "b9_q8_0_repeat0",
+      "timestamp_utc": "2026-12-27T17:36:08.633021+00:00"
+    },
+    {
+      "arm_order_index": 0,
+      "artifact_hashes": {
+        "manifest.json": "a21b802e329fdbe6898ad9cf87f90c7c6db31e5b7cc16adc9a49fa9ef74b9c2b",
+        "records.raw.jsonl": "ec4ce8f427b6c007397a20113981173f1107b1776a9f73e94873db4d27a2a650",
+        "summaries.json": "6fe3257c10effeea32d021cbaa90deab8afceafa102f58531bbd1ee347c7a9bd",
+        "warmup_records.raw.jsonl": "78ea42e754d5b72f28c13f830a7fd3f10a982fea0bf2b08f0a7d891a4471dce1"
+      },
+      "cell": "q8_0",
+      "exported_manifest": "docs/b9_q8_0_repeat1_manifest.json",
+      "exported_summary": "docs/b9_q8_0_repeat1_summary.json",
+      "model_id": "qwen2.5:7b-instruct-q8_0",
+      "model_revision": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+      "repeat_index": 1,
+      "run_id": "b9_q8_0_repeat1",
+      "timestamp_utc": "2026-12-27T17:38:28.575123+00:00"
+    },
+    {
+      "arm_order_index": 1,
+      "artifact_hashes": {
+        "manifest.json": "4ea7e336de0cb43745ededb036013b06c10faa8759fd8394a48352e33cdc957a",
+        "records.raw.jsonl": "8c30ecaac02d44f6f0ba2327bbd7aa578a810677ca3877e1328bceab5a894434",
+        "summaries.json": "49bd722adfa055925b81382c4b804cbc5e20d739f6764b11bc2be088f8bc1b6e",
+        "warmup_records.raw.jsonl": "aaf02a98bee628fa92b31f52d131dcc735fe1a4af85ab68323d6593bffa2265d"
+      },
+      "cell": "q5_k_m",
+      "exported_manifest": "docs/b9_q5_k_m_repeat1_manifest.json",
+      "exported_summary": "docs/b9_q5_k_m_repeat1_summary.json",
+      "model_id": "qwen2.5:7b-instruct-q5_K_M",
+      "model_revision": "a1040ddd2b499d1e4bbf451ec0e8720216e2585d985921a967a1d23d29a5e6ba",
+      "repeat_index": 1,
+      "run_id": "b9_q5_k_m_repeat1",
+      "timestamp_utc": "2026-12-27T17:40:01.192485+00:00"
+    },
+    {
+      "arm_order_index": 2,
+      "artifact_hashes": {
+        "manifest.json": "a966cc7592f388f32a51d3cb4985d80903fa0d35d5796f95e044537ae032ffe5",
+        "records.raw.jsonl": "9ace61ef941184e1965be978ed27428c03f1eeb4c658c9199c0d478f44791fe3",
+        "summaries.json": "18adaa1d28384c76bcdf6160b7e4701279c102140f7ccbc0269b4fd8b72033df",
+        "warmup_records.raw.jsonl": "85c3cdf5fce229eb34550f0c9a01ffa02304d85d4c9055770359936ad8d40f08"
+      },
+      "cell": "q4_k_m",
+      "exported_manifest": "docs/b9_q4_k_m_repeat1_manifest.json",
+      "exported_summary": "docs/b9_q4_k_m_repeat1_summary.json",
+      "model_id": "qwen2.5:7b-instruct-q4_K_M",
+      "model_revision": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "repeat_index": 1,
+      "run_id": "b9_q4_k_m_repeat1",
+      "timestamp_utc": "2026-12-27T17:41:29.399165+00:00"
+    }
+  ],
+  "cuda": "13.0",
+  "driver": "580.82.07",
+  "experiment_id": "b9_ollama_quant",
+  "git_commit": "002fde1de4d48307e3db83ad4d04027c66d1aca4",
+  "gpu_name": "Tesla T4",
+  "operator_locks": {
+    "arm_order_repeat0": [
+      "q4_k_m",
+      "q5_k_m",
+      "q8_0"
+    ],
+    "arm_order_repeat1": [
+      "q8_0",
+      "q5_k_m",
+      "q4_k_m"
+    ],
+    "concurrency": 1,
+    "fresh_unload_preload_before_each_cell": true,
+    "max_loaded_models": 1,
+    "model_size_bytes": {
+      "q4_k_m": 4683087332,
+      "q5_k_m": 5444845028,
+      "q8_0": 8098538978
+    },
+    "num_ctx": 4534,
+    "num_predict_max_tokens": 128,
+    "ollama_num_parallel": 1,
+    "ollama_version": "0.40.26",
+    "seed": 42,
+    "temperature": 0,
+    "vram_after_mib": {
+      "q4_k_m": 4839,
+      "q5_k_m": 5499,
+      "q8_0": 7833
+    }
+  },
+  "raw_records_note": "Raw records and warmup records stay in results/<run_id>/ in the Colab bundle; hashes above verify them. They are not copied into docs.",
+  "vram_total_mb": 15360
+}

@@ -1,0 +1,461 @@
+{
+  "aggregate_by_quant": {
+    "q4_k_m": {
+      "aggregate_tps": {
+        "max": 22.14331235657716,
+        "mean_of_repeat_p50_or_metric": 22.01788829673191,
+        "min": 21.89246423688666
+      },
+      "contains_expected_total": 100,
+      "decode_tps_p50": {
+        "max": 25.327131273123992,
+        "mean_of_repeat_p50_or_metric": 25.288587367350566,
+        "min": 25.250043461577135
+      },
+      "input_tokens_total": 408764,
+      "model_size_bytes": 4683087332,
+      "n_ok": 100,
+      "n_requests": 100,
+      "output_tokens_total": 1234,
+      "quality_pass_recorded_total": 24,
+      "repeats": 2,
+      "rps": {
+        "max": 1.7944337404033353,
+        "mean_of_repeat_p50_or_metric": 1.7842697161046928,
+        "min": 1.7741056918060503
+      },
+      "service_total_p50": {
+        "max": 0.5413336604999586,
+        "mean_of_repeat_p50_or_metric": 0.5390843084999233,
+        "min": 0.536834956499888
+      },
+      "service_total_p95": {
+        "max": 0.8324013951999176,
+        "mean_of_repeat_p50_or_metric": 0.818274987549961,
+        "min": 0.8041485799000043
+      },
+      "ttft_p50": {
+        "max": 0.10628984450022472,
+        "mean_of_repeat_p50_or_metric": 0.10423762875012699,
+        "min": 0.10218541300002926
+      },
+      "ttft_p95": {
+        "max": 0.15630435289988326,
+        "mean_of_repeat_p50_or_metric": 0.1550735337248625,
+        "min": 0.15384271454984172
+      },
+      "vram_after_mib": 4839
+    },
+    "q5_k_m": {
+      "aggregate_tps": {
+        "max": 19.83980593525198,
+        "mean_of_repeat_p50_or_metric": 19.719381389685978,
+        "min": 19.59895684411997
+      },
+      "contains_expected_total": 100,
+      "decode_tps_p50": {
+        "max": 22.655260267721864,
+        "mean_of_repeat_p50_or_metric": 22.42598090724111,
+        "min": 22.19670154676036
+      },
+      "input_tokens_total": 408764,
+      "model_size_bytes": 5444845028,
+      "n_ok": 100,
+      "n_requests": 100,
+      "output_tokens_total": 1258,
+      "quality_pass_recorded_total": 24,
+      "repeats": 2,
+      "rps": {
+        "max": 1.577091091832431,
+        "mean_of_repeat_p50_or_metric": 1.567518393456755,
+        "min": 1.5579456950810788
+      },
+      "service_total_p50": {
+        "max": 0.6133888614999705,
+        "mean_of_repeat_p50_or_metric": 0.6033663450000404,
+        "min": 0.5933438285001102
+      },
+      "service_total_p95": {
+        "max": 0.9228066986998896,
+        "mean_of_repeat_p50_or_metric": 0.9174796397749616,
+        "min": 0.9121525808500337
+      },
+      "ttft_p50": {
+        "max": 0.11476342049991217,
+        "mean_of_repeat_p50_or_metric": 0.10988671699993802,
+        "min": 0.10501001349996386
+      },
+      "ttft_p95": {
+        "max": 0.15835992945001182,
+        "mean_of_repeat_p50_or_metric": 0.1555356338500246,
+        "min": 0.15271133825003744
+      },
+      "vram_after_mib": 5499
+    },
+    "q8_0": {
+      "aggregate_tps": {
+        "max": 17.618379268744814,
+        "mean_of_repeat_p50_or_metric": 17.565643086087324,
+        "min": 17.512906903429833
+      },
+      "contains_expected_total": 100,
+      "decode_tps_p50": {
+        "max": 19.727775797676202,
+        "mean_of_repeat_p50_or_metric": 19.7252515882709,
+        "min": 19.722727378865603
+      },
+      "input_tokens_total": 408764,
+      "model_size_bytes": 8098538978,
+      "n_ok": 100,
+      "n_requests": 100,
+      "output_tokens_total": 1232,
+      "quality_pass_recorded_total": 24,
+      "repeats": 2,
+      "rps": {
+        "max": 1.430063252333183,
+        "mean_of_repeat_p50_or_metric": 1.4257827180265688,
+        "min": 1.4215021837199542
+      },
+      "service_total_p50": {
+        "max": 0.6888960049998332,
+        "mean_of_repeat_p50_or_metric": 0.6830367689999548,
+        "min": 0.6771775330000764
+      },
+      "service_total_p95": {
+        "max": 0.9992833319500732,
+        "mean_of_repeat_p50_or_metric": 0.9969699300000684,
+        "min": 0.9946565280500635
+      },
+      "ttft_p50": {
+        "max": 0.1138955060000626,
+        "mean_of_repeat_p50_or_metric": 0.11233098950015119,
+        "min": 0.11076647300023978
+      },
+      "ttft_p95": {
+        "max": 0.1599719024497517,
+        "mean_of_repeat_p50_or_metric": 0.15932953037486186,
+        "min": 0.158687158299972
+      },
+      "vram_after_mib": 7833
+    }
+  },
+  "backend": "ollama",
+  "caveats": [
+    "TTFT is warm-prefix TTFT because the shared RAG prefix stayed in prompt cache after warmup; it is not cold-prefill TTFT.",
+    "Recorded quality_pass_rate 0.24 per cell is an exact-match scorer artifact; contains-expected was 50/50 per cell.",
+    "Manifest engine_config is empty, so num_ctx, concurrency, Ollama version and VRAM-after are operator-ledger values, not manifest-captured values.",
+    "Concurrency 1 only, one workload, four RAG questions cycling, Tesla T4 only."
+  ],
+  "cells": [
+    {
+      "aggregate_tps": 22.14331235657716,
+      "arm_order_index": 0,
+      "artifact_hashes": {
+        "manifest.json": "ed039e83c6e976a2c83f0d0f5a32962f46106638918ef7701f822d0b436fafa8",
+        "records.raw.jsonl": "56e5b26695940f65b65ffd92f44be628fae0421c8fc5a8adb82789bdba5b0b50",
+        "summaries.json": "5e85f2f9e9e18dd953b9b2b237d23b6a3cb87d7fc8270e4569a1a8f58aee6703",
+        "warmup_records.raw.jsonl": "91736ca486e4e905f27d2f58e1323bfd5bb388a6a4d859e1751762d3fe72a8bb"
+      },
+      "cell": "q4_k_m",
+      "contains_expected": 50,
+      "decode_tps_p50": 25.327131273123992,
+      "decode_tps_p95": 27.191591145203365,
+      "input_tokens_total": 204382,
+      "model_id": "qwen2.5:7b-instruct-q4_K_M",
+      "model_revision": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "n_ok": 50,
+      "n_requests": 50,
+      "output_tokens_total": 617,
+      "quality_pass_recorded": 12,
+      "repeat_index": 0,
+      "rps": 1.7944337404033353,
+      "run_id": "b9_q4_k_m_repeat0",
+      "service_total_p50": 0.536834956499888,
+      "service_total_p95": 0.8041485799000043,
+      "timestamp_utc": "2026-12-27T17:31:22.595451+00:00",
+      "ttft_max": 0.16811024200001157,
+      "ttft_p50": 0.10218541300002926,
+      "ttft_p95": 0.15630435289988326,
+      "unique_outputs": {
+        "Firmware update in progress.": 12,
+        "Meridian Controls is headquartered in Dortmund, Germany.": 13,
+        "Meridian Controls was founded in 2011.": 12,
+        "The main product line of Meridian Controls is the Vectra family of sensor hubs.": 13
+      },
+      "warmup_ttft_s": [
+        3.7990008649999254,
+        0.1259856869999112,
+        0.10974590399996487,
+        0.09265117400013878,
+        0.09931974200003424
+      ]
+    },
+    {
+      "aggregate_tps": 19.83980593525198,
+      "arm_order_index": 1,
+      "artifact_hashes": {
+        "manifest.json": "7e105c26142f9bfcb8224920a7a918739348e0843a6c6d8865f6e89dad112bcc",
+        "records.raw.jsonl": "4b86003821e3b5f3b8b208748fbee1c4bbb1e5ba99ab1649b56005026ad02238",
+        "summaries.json": "5ca09ea6602153bb038757b596de8776f76267a012b44628e0cf11a51c48527d",
+        "warmup_records.raw.jsonl": "68346b87eeebe25eb7c13202fbbb561188523a949d151a14e3c94975cbd0f143"
+      },
+      "cell": "q5_k_m",
+      "contains_expected": 50,
+      "decode_tps_p50": 22.655260267721864,
+      "decode_tps_p95": 24.41009100570659,
+      "input_tokens_total": 204382,
+      "model_id": "qwen2.5:7b-instruct-q5_K_M",
+      "model_revision": "a1040ddd2b499d1e4bbf451ec0e8720216e2585d985921a967a1d23d29a5e6ba",
+      "n_ok": 50,
+      "n_requests": 50,
+      "output_tokens_total": 629,
+      "quality_pass_recorded": 12,
+      "repeat_index": 0,
+      "rps": 1.577091091832431,
+      "run_id": "b9_q5_k_m_repeat0",
+      "service_total_p50": 0.5933438285001102,
+      "service_total_p95": 0.9228066986998896,
+      "timestamp_utc": "2026-12-27T17:33:45.926594+00:00",
+      "ttft_max": 0.1672390680000717,
+      "ttft_p50": 0.10501001349996386,
+      "ttft_p95": 0.15835992945001182,
+      "unique_outputs": {
+        "Firmware update is in progress.": 12,
+        "Meridian Controls is headquartered in Dortmund, Germany.": 13,
+        "Meridian Controls was founded in 2011.": 12,
+        "The main product line of Meridian Controls is the Vectra family of sensor hubs.": 13
+      },
+      "warmup_ttft_s": [
+        3.8792837869998493,
+        0.09884681299990916,
+        0.11798891700004788,
+        0.09771096199983731,
+        0.10170492499992179
+      ]
+    },
+    {
+      "aggregate_tps": 17.618379268744814,
+      "arm_order_index": 2,
+      "artifact_hashes": {
+        "manifest.json": "7588443a186ce98a6689f3e31ab64622ade1ac91d31f6f08364130431d4a3adf",
+        "records.raw.jsonl": "f5baa799debe9e8396b1ba835e0ac1a225778f3d1a0f99d5929ede46628cdcf5",
+        "summaries.json": "fb61f2cd63553694eb6e967e648d9b0e7208b0eea19519e2090c820d401397af",
+        "warmup_records.raw.jsonl": "c82e657158dc7ac4d5066b7b4ea8c1e967649a926c8b5e65adf3100b132ef6bf"
+      },
+      "cell": "q8_0",
+      "contains_expected": 50,
+      "decode_tps_p50": 19.722727378865603,
+      "decode_tps_p95": 21.46904658797309,
+      "input_tokens_total": 204382,
+      "model_id": "qwen2.5:7b-instruct-q8_0",
+      "model_revision": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+      "n_ok": 50,
+      "n_requests": 50,
+      "output_tokens_total": 616,
+      "quality_pass_recorded": 12,
+      "repeat_index": 0,
+      "rps": 1.430063252333183,
+      "run_id": "b9_q8_0_repeat0",
+      "service_total_p50": 0.6771775330000764,
+      "service_total_p95": 0.9992833319500732,
+      "timestamp_utc": "2026-12-27T17:36:08.633021+00:00",
+      "ttft_max": 0.1849335029996837,
+      "ttft_p50": 0.11076647300023978,
+      "ttft_p95": 0.1599719024497517,
+      "unique_outputs": {
+        "A firmware update is in progress.": 12,
+        "Meridian Controls is headquartered in Dortmund, Germany.": 13,
+        "Meridian Controls was founded in 2011.": 12,
+        "Meridian Controls' main product line is the Vectra family of sensor hubs.": 13
+      },
+      "warmup_ttft_s": [
+        3.6247014400000808,
+        0.13875854899970363,
+        0.15987005999977555,
+        0.1459235710003668,
+        0.1391361760001928
+      ]
+    },
+    {
+      "aggregate_tps": 17.512906903429833,
+      "arm_order_index": 0,
+      "artifact_hashes": {
+        "manifest.json": "a21b802e329fdbe6898ad9cf87f90c7c6db31e5b7cc16adc9a49fa9ef74b9c2b",
+        "records.raw.jsonl": "ec4ce8f427b6c007397a20113981173f1107b1776a9f73e94873db4d27a2a650",
+        "summaries.json": "6fe3257c10effeea32d021cbaa90deab8afceafa102f58531bbd1ee347c7a9bd",
+        "warmup_records.raw.jsonl": "78ea42e754d5b72f28c13f830a7fd3f10a982fea0bf2b08f0a7d891a4471dce1"
+      },
+      "cell": "q8_0",
+      "contains_expected": 50,
+      "decode_tps_p50": 19.727775797676202,
+      "decode_tps_p95": 21.334329798945184,
+      "input_tokens_total": 204382,
+      "model_id": "qwen2.5:7b-instruct-q8_0",
+      "model_revision": "2d9500c948416525a044cc51a47a1ef93deb045aebf2f61e8d6b3ac3a3cf2290",
+      "n_ok": 50,
+      "n_requests": 50,
+      "output_tokens_total": 616,
+      "quality_pass_recorded": 12,
+      "repeat_index": 1,
+      "rps": 1.4215021837199542,
+      "run_id": "b9_q8_0_repeat1",
+      "service_total_p50": 0.6888960049998332,
+      "service_total_p95": 0.9946565280500635,
+      "timestamp_utc": "2026-12-27T17:38:28.575123+00:00",
+      "ttft_max": 0.19579772999986744,
+      "ttft_p50": 0.1138955060000626,
+      "ttft_p95": 0.158687158299972,
+      "unique_outputs": {
+        "A firmware update is in progress.": 12,
+        "Meridian Controls is headquartered in Dortmund, Germany.": 13,
+        "Meridian Controls was founded in 2011.": 12,
+        "Meridian Controls' main product line is the Vectra family of sensor hubs.": 13
+      },
+      "warmup_ttft_s": [
+        3.579364254000211,
+        0.10692203500002506,
+        0.11305983100010053,
+        0.1027798990003248,
+        0.10523179099982372
+      ]
+    },
+    {
+      "aggregate_tps": 19.59895684411997,
+      "arm_order_index": 1,
+      "artifact_hashes": {
+        "manifest.json": "4ea7e336de0cb43745ededb036013b06c10faa8759fd8394a48352e33cdc957a",
+        "records.raw.jsonl": "8c30ecaac02d44f6f0ba2327bbd7aa578a810677ca3877e1328bceab5a894434",
+        "summaries.json": "49bd722adfa055925b81382c4b804cbc5e20d739f6764b11bc2be088f8bc1b6e",
+        "warmup_records.raw.jsonl": "aaf02a98bee628fa92b31f52d131dcc735fe1a4af85ab68323d6593bffa2265d"
+      },
+      "cell": "q5_k_m",
+      "contains_expected": 50,
+      "decode_tps_p50": 22.19670154676036,
+      "decode_tps_p95": 23.671448569740324,
+      "input_tokens_total": 204382,
+      "model_id": "qwen2.5:7b-instruct-q5_K_M",
+      "model_revision": "a1040ddd2b499d1e4bbf451ec0e8720216e2585d985921a967a1d23d29a5e6ba",
+      "n_ok": 50,
+      "n_requests": 50,
+      "output_tokens_total": 629,
+      "quality_pass_recorded": 12,
+      "repeat_index": 1,
+      "rps": 1.5579456950810788,
+      "run_id": "b9_q5_k_m_repeat1",
+      "service_total_p50": 0.6133888614999705,
+      "service_total_p95": 0.9121525808500337,
+      "timestamp_utc": "2026-12-27T17:40:01.192485+00:00",
+      "ttft_max": 0.18427394099990124,
+      "ttft_p50": 0.11476342049991217,
+      "ttft_p95": 0.15271133825003744,
+      "unique_outputs": {
+        "Firmware update is in progress.": 12,
+        "Meridian Controls is headquartered in Dortmund, Germany.": 13,
+        "Meridian Controls was founded in 2011.": 12,
+        "The main product line of Meridian Controls is the Vectra family of sensor hubs.": 13
+      },
+      "warmup_ttft_s": [
+        3.7666330950000884,
+        0.09267013600037899,
+        0.11099652300026719,
+        0.0928509519999352,
+        0.15118087200016816
+      ]
+    },
+    {
+      "aggregate_tps": 21.89246423688666,
+      "arm_order_index": 2,
+      "artifact_hashes": {
+        "manifest.json": "a966cc7592f388f32a51d3cb4985d80903fa0d35d5796f95e044537ae032ffe5",
+        "records.raw.jsonl": "9ace61ef941184e1965be978ed27428c03f1eeb4c658c9199c0d478f44791fe3",
+        "summaries.json": "18adaa1d28384c76bcdf6160b7e4701279c102140f7ccbc0269b4fd8b72033df",
+        "warmup_records.raw.jsonl": "85c3cdf5fce229eb34550f0c9a01ffa02304d85d4c9055770359936ad8d40f08"
+      },
+      "cell": "q4_k_m",
+      "contains_expected": 50,
+      "decode_tps_p50": 25.250043461577135,
+      "decode_tps_p95": 26.626048296300002,
+      "input_tokens_total": 204382,
+      "model_id": "qwen2.5:7b-instruct-q4_K_M",
+      "model_revision": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "n_ok": 50,
+      "n_requests": 50,
+      "output_tokens_total": 617,
+      "quality_pass_recorded": 12,
+      "repeat_index": 1,
+      "rps": 1.7741056918060503,
+      "run_id": "b9_q4_k_m_repeat1",
+      "service_total_p50": 0.5413336604999586,
+      "service_total_p95": 0.8324013951999176,
+      "timestamp_utc": "2026-12-27T17:41:29.399165+00:00",
+      "ttft_max": 0.1593669899998531,
+      "ttft_p50": 0.10628984450022472,
+      "ttft_p95": 0.15384271454984172,
+      "unique_outputs": {
+        "Firmware update in progress.": 12,
+        "Meridian Controls is headquartered in Dortmund, Germany.": 13,
+        "Meridian Controls was founded in 2011.": 12,
+        "The main product line of Meridian Controls is the Vectra family of sensor hubs.": 13
+      },
+      "warmup_ttft_s": [
+        3.680893918000038,
+        0.09344946999999593,
+        0.10356615299997429,
+        0.09066274699989663,
+        0.09679994999987684
+      ]
+    }
+  ],
+  "confidence_label": "measured",
+  "experiment_id": "b9_ollama_quant",
+  "operator_locks": {
+    "arm_order_repeat0": [
+      "q4_k_m",
+      "q5_k_m",
+      "q8_0"
+    ],
+    "arm_order_repeat1": [
+      "q8_0",
+      "q5_k_m",
+      "q4_k_m"
+    ],
+    "concurrency": 1,
+    "fresh_unload_preload_before_each_cell": true,
+    "max_loaded_models": 1,
+    "model_size_bytes": {
+      "q4_k_m": 4683087332,
+      "q5_k_m": 5444845028,
+      "q8_0": 8098538978
+    },
+    "num_ctx": 4534,
+    "num_predict_max_tokens": 128,
+    "ollama_num_parallel": 1,
+    "ollama_version": "0.40.26",
+    "seed": 42,
+    "temperature": 0,
+    "vram_after_mib": {
+      "q4_k_m": 4839,
+      "q5_k_m": 5499,
+      "q8_0": 7833
+    }
+  },
+  "vs_q4": {
+    "q5_k_m": {
+      "aggregate_tps_pct_vs_q4": -10.439270451685855,
+      "decode_tps_p50_pct_vs_q4": -11.319756293723593,
+      "rps_pct_vs_q4": -12.147901222082947,
+      "service_total_p50_pct_vs_q4": 11.924301168956442,
+      "ttft_p50_pct_vs_q4": 5.419432807084212,
+      "vram_after_delta_mib_vs_q4": 660
+    },
+    "q8_0": {
+      "aggregate_tps_pct_vs_q4": -20.221036416582372,
+      "decode_tps_p50_pct_vs_q4": -21.999393237213173,
+      "rps_pct_vs_q4": -20.091525112063813,
+      "service_total_p50_pct_vs_q4": 26.70314424483977,
+      "ttft_p50_pct_vs_q4": 7.764336974150843,
+      "vram_after_delta_mib_vs_q4": 2994
+    }
+  },
+  "workload": "rag_long_input"
+}

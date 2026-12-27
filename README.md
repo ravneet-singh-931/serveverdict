@@ -59,17 +59,21 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 
 ## Measured results
 
-> **No runbook measured runs exist yet.** Tables populate after Sessions A/B per
-> `docs/runbook.md`. Preliminary shakedown measurements from a Colab Tesla T4
-> session are recorded in [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md); they do
-> not populate the B experiment table below.
+> **B9 measured** on a Colab Tesla T4; see
+> [docs/b9_ollama_quant.md](docs/b9_ollama_quant.md). Other rows remain TBD
+> until their measured runs are exported. Preliminary shakedown measurements
+> from a Colab Tesla T4 session are recorded in
+> [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);
+> they do not populate the B experiment table below.
 
 | experiment | cell | n | ttft p50/p95 | decode tps p50 | goodput | verdict |
 |---|---|---|---|---|---|---|
 | B1 | classifier | TBD | TBD | TBD | TBD | TBD |
 | B1 | rag | TBD | TBD | TBD | TBD | TBD |
 | B8 | prefix on/off Δ | TBD | TBD | — | TBD | TBD |
-| B9 | q4_k_m / q5_k_m / q8_0 | TBD | TBD | TBD | TBD | TBD |
+| B9 | q4_k_m | 100 (2x50) | 0.104 / 0.155 s | 25.29 | 1.0 | Fastest, 4839 MiB, contains 100/100 |
+| B9 | q5_k_m | 100 (2x50) | 0.110 / 0.156 s | 22.43 | 1.0 | Decode -11.3% vs Q4, 5499 MiB, contains 100/100 |
+| B9 | q8_0 | 100 (2x50) | 0.112 / 0.159 s | 19.73 | 1.0 | Decode -22.0% vs Q4, 7833 MiB, contains 100/100 |
 
 ## Verdict card (SIMULATED EXAMPLE — not measured data)
 

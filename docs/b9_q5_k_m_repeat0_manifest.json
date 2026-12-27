@@ -1,0 +1,73 @@
+{
+  "run_id": "b9_q5_k_m_repeat0",
+  "experiment_id": "b9_ollama_quant",
+  "timestamp_utc": "2026-12-27T17:33:45.926594+00:00",
+  "git_commit": "002fde1de4d48307e3db83ad4d04027c66d1aca4",
+  "hardware_class": "t4_16gb",
+  "gpu_name": "Tesla T4",
+  "vram_total_mb": 15360,
+  "driver": "580.82.07",
+  "cuda": "13.0",
+  "software_versions": {
+    "serveverdict": "0.1.0"
+  },
+  "pip_freeze_hash": "bcb153b8858177d2d1c95296f2b52bc52e497fd1409cbf453d25da78e90a6a58",
+  "smoke_ref": null,
+  "backend": "ollama",
+  "model_id": "qwen2.5:7b-instruct-q5_K_M",
+  "model_revision": "a1040ddd2b499d1e4bbf451ec0e8720216e2585d985921a967a1d23d29a5e6ba",
+  "tokenizer_revision": null,
+  "dataset_hash": null,
+  "server_command": "ollama serve",
+  "engine_config": {},
+  "workload_config": {
+    "workload_id": "rag_long_input",
+    "slo_key": "rag",
+    "description": "Retrieval-augmented QA with long document prefix",
+    "item_bank": "prompts/questions_rag.jsonl",
+    "prefix_file": "prompts/rag_prefix_4k.txt",
+    "template_id": "rag",
+    "input_target_tokens": 4150,
+    "max_tokens": 128,
+    "min_tokens": null,
+    "temperature": 0.0,
+    "quality_required": true,
+    "force_length": false
+  },
+  "slo_version": 0,
+  "slo_snapshot": {
+    "slo_version": 0,
+    "error_rate_max": 0.01,
+    "classifier": {
+      "ttft_max_s": 1.0,
+      "total_max_s": 2.0,
+      "decode_tps_min": null
+    },
+    "agent_json": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 6.0,
+      "decode_tps_min": 15.0
+    },
+    "chat_long_output": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 20.0,
+      "decode_tps_min": 15.0
+    },
+    "rag": {
+      "ttft_max_s": 5.0,
+      "total_max_s": 15.0,
+      "decode_tps_min": 15.0
+    }
+  },
+  "n_requests": 50,
+  "warmup": 5,
+  "seed": 42,
+  "repeat_index": 0,
+  "arm_order_index": 1,
+  "cold_start": {},
+  "metrics_pre_ref": null,
+  "metrics_post_ref": null,
+  "output_len_compliance": null,
+  "kernel_path_note": "T4 AWQ slower dequant path; no Marlin",
+  "notes": null
+}
