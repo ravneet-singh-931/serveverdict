@@ -42,3 +42,11 @@ def test_chatml_does_not_strip_content():
     rendered = format_chatml(" system ", " user ")
     assert " system <|im_end|>" in rendered
     assert " user <|im_end|>" in rendered
+
+
+def test_classifier_instruction_lists_allowed_labels():
+    rendered = render_prompt(_prepared("classifier"))
+    assert (
+        "Classify the user request into exactly one of these labels: "
+        "billing, technical, general. Reply with the label only."
+    ) in rendered

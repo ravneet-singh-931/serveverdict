@@ -49,7 +49,10 @@ def render_prompt(prepared: PreparedItem) -> str:
         system = prefix if prefix else "You are a helpful assistant."
         return format_chatml(system=system, user=user_input)
     if tpl == "classifier":
-        instruction = "Classify the user request. Reply with the label only."
+        instruction = (
+            "Classify the user request into exactly one of these labels: "
+            "billing, technical, general. Reply with the label only."
+        )
         system = _raw_join(prefix, instruction) if prefix else instruction
         return format_chatml(system=system, user=user_input)
     if tpl == "agent_json":

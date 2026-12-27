@@ -37,3 +37,15 @@ def test_part1_workload_paths_load():
         cfg = load_yaml(ROOT / "configs/workloads" / f"{name}.yaml")
         assert cfg["workload_id"] == name
         assert cfg["temperature"] == 0.0
+
+
+def test_b4_chat_workloads_differ_only_by_template():
+    direct = load_yaml(ROOT / "configs/workloads/b4_chat_direct.yaml")
+    reasoning = load_yaml(ROOT / "configs/workloads/b4_chat_reasoning.yaml")
+    assert direct["workload_id"] == "b4_chat_direct"
+    assert reasoning["workload_id"] == "b4_chat_reasoning"
+    assert direct["template_id"] == "direct"
+    assert reasoning["template_id"] == "reasoning"
+    for key in ("slo_key", "item_bank", "prefix_file", "input_target_tokens",
+                "max_tokens", "min_tokens", "temperature", "quality_required"):
+        assert direct[key] == reasoning[key]
