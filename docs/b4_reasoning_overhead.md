@@ -124,6 +124,7 @@ On this model and template, asking for reasoning did not create a long reasoning
 - Manifest fields `engine_config` and `cold_start` are empty, and `smoke_ref`, `tokenizer_revision`, `dataset_hash`, `metrics_pre_ref`, `metrics_post_ref`, `output_len_compliance`, and `notes` are null in both manifests. Recorded as-is.
 - Concurrency is not in the manifests; it is recorded in this doc.
 - Raw records stayed in Colab `results/b4_vllm_direct/` and `results/b4_vllm_reasoning/`. After the manifest and hash export, the Colab GPU limit was exhausted, so Colab sync verification of this proof is pending until the next GPU session. The summaries, manifests, and this doc are the pushed proof.
+- The reasoning summary in this repo was reconstructed from the captured summary output after the Colab GPU limit was exhausted, and the original Colab file could not be recovered because a new runtime does not keep the old temporary disk. One float is written differently: the Colab file had `11.307906969299439` for `user_total_p95`, the repo file has `11.30790696929944`. The numeric values are identical. The original Colab SHA256 was `3ae05570489053e120f0d0bb905721631230e30261de70176b38651cc1dbc69d`; the repo file SHA256 in the artifacts table is `2351a89b8536817b673aac2afe8eecb67f45709ed690a229eec3023f8d028a4a`. The other three JSON files match their Colab hashes exactly.
 - SLO version 0 was not changed. Goodput excludes quality; quality is reported separately.
 
 ## Artifacts
@@ -132,7 +133,7 @@ On this model and template, asking for reasoning did not create a long reasoning
 |---|---|
 | `docs/b4_vllm_direct_summary.json` | `adb42cbde001b546074df5f0151c17fc0ce623e46a84c73ec4e3feb19465f6de` |
 | `docs/b4_vllm_direct_manifest.json` | `a5cf420b06464c1179df09ef022ecb09f6e80bd82760c6f1c1ad29c9cb470feb` |
-| `docs/b4_vllm_reasoning_summary.json` | `3ae05570489053e120f0d0bb905721631230e30261de70176b38651cc1dbc69d` |
+| `docs/b4_vllm_reasoning_summary.json` | `2351a89b8536817b673aac2afe8eecb67f45709ed690a229eec3023f8d028a4a` |
 | `docs/b4_vllm_reasoning_manifest.json` | `ca868cef7e0fa448a5fb833c1a29127d6d508c4cd4b71cee72ab669257ed3ba4` |
 
 Pip freeze hash in both manifests: `b88e901e3f9f21dda14a807d940ca8e90277af6895ac86c5a4224f3c70199910`.
