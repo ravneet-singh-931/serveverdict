@@ -88,6 +88,7 @@ class SingleWorkloadPlanner:
         force_length: bool = False,
         output_tokens_target: Optional[int] = None,
         min_tokens_override: Optional[int] = None,
+        prefix_file_override: Optional[str] = None,
     ):
         self.workload_id = workload_cfg["workload_id"]
         self.slo_key: Optional[str] = workload_cfg.get("slo_key")
@@ -113,7 +114,10 @@ class SingleWorkloadPlanner:
         self.output_tokens_target: Optional[int] = (
             output_tokens_target if output_tokens_target is not None
             else (self.max_tokens if force_length else None))
-        prefix_file = workload_cfg.get("prefix_file")
+        prefix_file = (
+            prefix_file_override if prefix_file_override is not None
+            else workload_cfg.get("prefix_file"))
+        self.prefix_file: Optional[str] = prefix_file
         self.prefix_text: Optional[str] = (
             (Path(repo_root) / prefix_file).read_text(encoding="utf-8")
             if prefix_file else None)
@@ -223,13 +227,17 @@ def build_planner(
     force_length: bool = False,
     output_tokens_target: Optional[int] = None,
     min_tokens_override: Optional[int] = None,
+    prefix_file_override: Optional[str] = None,
 ) -> WorkloadPlanner:
     """Dispatch single-workload vs mixed (presence of item_routing_map)."""
     if "item_routing_map" in workload_cfg:
+        if prefix_file_override is not None:
+            raise ValueError("prefix_file_override is single-workload only")
         return MixedPlanner(workload_cfg, repo_root, seed)
     return SingleWorkloadPlanner(
         workload_cfg, repo_root, seed,
         max_tokens_override=max_tokens_override,
         force_length=force_length,
         output_tokens_target=output_tokens_target,
-        min_tokens_override=min_tokens_override)
+        min_tokens_override=min_tokens_override,
+        prefix_file_override=prefix_file_override)

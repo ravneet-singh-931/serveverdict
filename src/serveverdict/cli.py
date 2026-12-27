@@ -313,6 +313,10 @@ async def run_experiment(args: argparse.Namespace) -> int:
         logger.error("Workload config not found: %s", workload_path)
         return 1
     workload = _load_yaml(workload_path)
+    if getattr(args, "prefix_file", None):
+        workload = dict(workload)
+        workload["prefix_file"] = args.prefix_file
+        workload["input_target_tokens"] = None
     slo = _load_slo(repo_root)
 
     backend = "mock" if args.dry_run else args.backend
@@ -336,6 +340,7 @@ async def run_experiment(args: argparse.Namespace) -> int:
         force_length=force_length,
         output_tokens_target=args.output_tokens_target,
         min_tokens_override=args.min_tokens,
+        prefix_file_override=getattr(args, "prefix_file", None),
     )
     env = capture_environment(
         server_command=args.server_command, model_revision=args.model_revision
@@ -542,6 +547,8 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--server-command", default=None)
     run.add_argument("--run-id", default=None)
     run.add_argument("--max-tokens", type=int, default=None)
+    run.add_argument("--prefix-file", default=None,
+                     help="Override workload prefix file (B2 prefix sweep)")
     run.add_argument("--min-tokens", type=int, default=None)
     run.add_argument("--output-tokens-target", type=int, default=None)
     run.add_argument("--force-length", action="store_true")

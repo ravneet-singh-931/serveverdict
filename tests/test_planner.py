@@ -123,3 +123,14 @@ def test_mixed_planner_rejects_unknown_pool_id(tmp_path):
     (tmp_path / "prompts/mixed.json").write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="unknown item"):
         MixedPlanner(cfg, tmp_path, seed=9)
+
+
+def test_single_planner_prefix_file_override(tmp_path):
+    _write_bank(tmp_path / "prompts/bank.jsonl", ["a"])
+    (tmp_path / "prompts/prefix.txt").write_text("OLD", encoding="utf-8")
+    (tmp_path / "prompts/other.txt").write_text("NEW", encoding="utf-8")
+    planner = build_planner(
+        _single_cfg(), tmp_path, seed=4,
+        prefix_file_override="prompts/other.txt")
+    assert planner.prefix_file == "prompts/other.txt"
+    assert planner.prepare(0).prefix_text == "NEW"

@@ -69,3 +69,12 @@ def test_cli_module_imports_without_starting_a_server():
     import serveverdict.cli as cli
 
     assert cli.__name__ == "serveverdict.cli"
+
+
+def test_parser_accepts_prefix_file_override():
+    args = build_parser().parse_args([
+        "run", "--experiment", "b2_ttft_scaling",
+        "--workload", "rag_long_input",
+        "--prefix-file", "prompts/rag_prefix_512.txt",
+    ])
+    assert args.prefix_file == "prompts/rag_prefix_512.txt"
