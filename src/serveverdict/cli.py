@@ -187,6 +187,27 @@ def _manifest(
     slo: Dict[str, Any],
     result: RunResult,
 ) -> RunManifest:
+    effective_workload = dict(workload)
+    max_tokens_override = getattr(args, "max_tokens", None)
+    if max_tokens_override is not None:
+        effective_workload["max_tokens"] = max_tokens_override
+    force_length = bool(getattr(args, "force_length", False)) or (
+        getattr(args, "min_tokens", None) is not None
+        and max_tokens_override is not None
+        and args.min_tokens == max_tokens_override
+    )
+    if force_length:
+        effective_workload["min_tokens"] = effective_workload["max_tokens"]
+    elif getattr(args, "min_tokens", None) is not None:
+        effective_workload["min_tokens"] = args.min_tokens
+    effective_workload["force_length"] = force_length
+    output_tokens_target = getattr(args, "output_tokens_target", None)
+    if output_tokens_target is not None:
+        effective_workload["output_tokens_target"] = output_tokens_target
+    elif force_length:
+        effective_workload["output_tokens_target"] = effective_workload["max_tokens"]
+    summaries = list(result.summaries.values())
+    compliance = summaries[0].output_len_compliance if len(summaries) == 1 else None
     return RunManifest(
         run_id=identity.run_id,
         experiment_id=identity.experiment_id,
@@ -204,7 +225,7 @@ def _manifest(
         tokenizer_revision=getattr(args, "tokenizer_revision", None),
         server_command=args.server_command,
         engine_config={},
-        workload_config=workload,
+        workload_config=effective_workload,
         slo_version=int(slo.get("slo_version", 0)),
         slo_snapshot=slo,
         n_requests=len(result.raw_records),
@@ -212,6 +233,7 @@ def _manifest(
         seed=identity.seed,
         repeat_index=identity.repeat_index,
         arm_order_index=identity.arm_order_index,
+        output_len_compliance=compliance,
     )
 
 

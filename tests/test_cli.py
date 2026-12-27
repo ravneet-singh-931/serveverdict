@@ -78,3 +78,27 @@ def test_parser_accepts_prefix_file_override():
         "--prefix-file", "prompts/rag_prefix_512.txt",
     ])
     assert args.prefix_file == "prompts/rag_prefix_512.txt"
+
+
+def test_mock_forced_length_manifest_records_effective_config(tmp_path):
+    import shutil
+
+    shutil.copytree(Path(__file__).resolve().parents[1] / "configs", tmp_path / "configs")
+    shutil.copytree(Path(__file__).resolve().parents[1] / "prompts", tmp_path / "prompts")
+    result = main([
+        "run", "--repo-root", str(tmp_path), "--experiment", "b3_decode_cost",
+        "--workload", "classifier", "--backend", "mock", "--dry-run",
+        "--schedule", "closed", "--requests", "2", "--warmup", "0",
+        "--concurrency", "1", "--seed", "42", "--force-length",
+        "--min-tokens", "32", "--max-tokens", "32", "--timeout", "5",
+        "--run-id", "ci-forced-length",
+    ])
+    assert result == 0
+    manifest = json.loads(
+        (tmp_path / "results" / "ci-forced-length" / "manifest.json").read_text()
+    )
+    assert manifest["workload_config"]["max_tokens"] == 32
+    assert manifest["workload_config"]["min_tokens"] == 32
+    assert manifest["workload_config"]["force_length"] is True
+    assert manifest["workload_config"]["output_tokens_target"] == 32
+    assert manifest["output_len_compliance"] == 1.0
