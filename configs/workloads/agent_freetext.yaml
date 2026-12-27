@@ -1,0 +1,11 @@
+workload_id: agent_freetext
+slo_key: agent_json
+description: Structured extraction and classification returning plain free text
+item_bank: prompts/tasks_agent_freetext.jsonl
+prefix_file: null
+template_id: default
+input_target_tokens: 150
+max_tokens: 128
+min_tokens: null
+temperature: 0.0
+quality_required: true
