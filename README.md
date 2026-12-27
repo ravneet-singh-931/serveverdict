@@ -50,17 +50,21 @@ input length (512/2k/4k/8k, conc 1) · **B3** output-length sweep (32/128/256/51
 forced, conc 1, vLLM only) · **B5** concurrency sweep (1→32, 2 repeats, 60/cell) ·
 **B8** prefix-caching A/B (fresh server per arm, 2 repeats, conc 4, 60 measured, 3K
 prefix) · **B9** quantization sweep on Ollama (Q4_K_M / Q5_K_M / Q8_0, 2 repeats,
-50/cell, `num_parallel=1`, `num_ctx=4534`, `num_predict=128`) · B16-lite deterministic
-quality checks only · B17 (per Part 1 matrix). Speculative n-gram decoding is **B18 on
+50/cell, `num_parallel=1`, `num_ctx=4534`, `num_predict=128`) · **B16-lite** deterministic
+quality audit + 20-record human spot-check on B9 outputs (B1 summary audit
+only) · B17 (per Part 1 matrix). Speculative n-gram decoding is **B18 on
 vLLM**, gated on D6 syntax support; it is not an Ollama experiment. The owner has
-confirmed that B16-lite remains deterministic quality checks and B18 remains the
-vLLM n-gram speculative-decoding experiment; no experiment IDs were renumbered.
+confirmed that B16-lite remains deterministic quality checks plus a human
+spot-check and B18 remains the vLLM n-gram speculative-decoding experiment;
+no experiment IDs were renumbered.
 P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failure.
 
 ## Measured results
 
 > **B9 measured** on a Colab Tesla T4; see
-> [docs/b9_ollama_quant.md](docs/b9_ollama_quant.md). Other rows remain TBD
+> [docs/b9_ollama_quant.md](docs/b9_ollama_quant.md). **B16-lite quality audit**
+> measured on B9 raw outputs plus B1 recorded summaries; see
+> [docs/b16_lite_quality.md](docs/b16_lite_quality.md). Other rows remain TBD
 > until their measured runs are exported. Preliminary shakedown measurements
 > from a Colab Tesla T4 session are recorded in
 > [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);

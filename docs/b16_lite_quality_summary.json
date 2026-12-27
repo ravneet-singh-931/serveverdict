@@ -1,0 +1,806 @@
+{
+  "b1_recorded": [
+    {
+      "derived_pass_count_over_n_ok": 0,
+      "error_rate_recorded": 0.0,
+      "label": "classifier_original",
+      "n_ok": 50,
+      "n_requests": 50,
+      "quality_pass_rate_recorded": 0.0,
+      "run_id": "b1_classifier_asconfig",
+      "summary_path": "docs/b1_classifier_summary.json",
+      "summary_sha256": "c43b97b25683e8c1877cd4cef1811e0841d4a4e6aae9172a04b7c8e63a10854c"
+    },
+    {
+      "derived_pass_count_over_n_ok": 50,
+      "error_rate_recorded": 0.0,
+      "label": "classifier_label_fix_validation",
+      "n_ok": 50,
+      "n_requests": 50,
+      "quality_pass_rate_recorded": 1.0,
+      "run_id": "b1_classifier_label_fix_validation",
+      "summary_path": "docs/b1_classifier_label_fix_summary.json",
+      "summary_sha256": "6153b0224681d256904d6c25c66a440de7f4eb96312960108e115e3ea99502c4"
+    },
+    {
+      "derived_pass_count_over_n_ok": 12,
+      "error_rate_recorded": 0.0,
+      "label": "agent_json",
+      "n_ok": 50,
+      "n_requests": 50,
+      "quality_pass_rate_recorded": 0.24,
+      "run_id": "b1_agent_json_asconfig",
+      "summary_path": "docs/b1_agent_json_summary.json",
+      "summary_sha256": "ebfd9201c85571b435717d64616882cb823a3e8d18391f50dbd0bb0418d33ba3"
+    },
+    {
+      "derived_pass_count_over_n_ok": 48,
+      "error_rate_recorded": 0.0,
+      "label": "chat_long_output",
+      "n_ok": 48,
+      "n_requests": 50,
+      "quality_pass_rate_recorded": 1.0,
+      "run_id": "b1_chat_long_output_asconfig",
+      "summary_path": "docs/b1_chat_long_output_summary.json",
+      "summary_sha256": "4c2a47556c6587afd2701ed346aa84eff9f30da5f0f5caaa3e2c27d1d29969a3"
+    },
+    {
+      "derived_pass_count_over_n_ok": 12,
+      "error_rate_recorded": 0.0,
+      "label": "rag_long_input",
+      "n_ok": 50,
+      "n_requests": 50,
+      "quality_pass_rate_recorded": 0.24,
+      "run_id": "b1_rag_long_input_asconfig",
+      "summary_path": "docs/b1_rag_long_input_summary.json",
+      "summary_sha256": "19c93ab9648886afa58414a55f1d3f9d019ee3f95a113b3d3cc0a23a97eca018"
+    }
+  ],
+  "b9_deterministic_rerun": {
+    "cells": [
+      {
+        "cell": "b9_q4_k_m_repeat0",
+        "contains_pass": 50,
+        "item_counts": {
+          "rag-001": 12,
+          "rag-002": 13,
+          "rag-003": 13,
+          "rag-004": 12
+        },
+        "mismatch": 0,
+        "n": 50,
+        "n_ok": 50,
+        "quant": "q4_k_m",
+        "raw_records_path": "results/b9_q4_k_m_repeat0/records.raw.jsonl",
+        "raw_records_sha256": "56e5b26695940f65b65ffd92f44be628fae0421c8fc5a8adb82789bdba5b0b50",
+        "recorded_pass": 12,
+        "repeat_index": 0,
+        "rerun_pass": 12
+      },
+      {
+        "cell": "b9_q4_k_m_repeat1",
+        "contains_pass": 50,
+        "item_counts": {
+          "rag-001": 12,
+          "rag-002": 13,
+          "rag-003": 13,
+          "rag-004": 12
+        },
+        "mismatch": 0,
+        "n": 50,
+        "n_ok": 50,
+        "quant": "q4_k_m",
+        "raw_records_path": "results/b9_q4_k_m_repeat1/records.raw.jsonl",
+        "raw_records_sha256": "9ace61ef941184e1965be978ed27428c03f1eeb4c658c9199c0d478f44791fe3",
+        "recorded_pass": 12,
+        "repeat_index": 1,
+        "rerun_pass": 12
+      },
+      {
+        "cell": "b9_q5_k_m_repeat0",
+        "contains_pass": 50,
+        "item_counts": {
+          "rag-001": 12,
+          "rag-002": 13,
+          "rag-003": 13,
+          "rag-004": 12
+        },
+        "mismatch": 0,
+        "n": 50,
+        "n_ok": 50,
+        "quant": "q5_k_m",
+        "raw_records_path": "results/b9_q5_k_m_repeat0/records.raw.jsonl",
+        "raw_records_sha256": "4b86003821e3b5f3b8b208748fbee1c4bbb1e5ba99ab1649b56005026ad02238",
+        "recorded_pass": 12,
+        "repeat_index": 0,
+        "rerun_pass": 12
+      },
+      {
+        "cell": "b9_q5_k_m_repeat1",
+        "contains_pass": 50,
+        "item_counts": {
+          "rag-001": 12,
+          "rag-002": 13,
+          "rag-003": 13,
+          "rag-004": 12
+        },
+        "mismatch": 0,
+        "n": 50,
+        "n_ok": 50,
+        "quant": "q5_k_m",
+        "raw_records_path": "results/b9_q5_k_m_repeat1/records.raw.jsonl",
+        "raw_records_sha256": "8c30ecaac02d44f6f0ba2327bbd7aa578a810677ca3877e1328bceab5a894434",
+        "recorded_pass": 12,
+        "repeat_index": 1,
+        "rerun_pass": 12
+      },
+      {
+        "cell": "b9_q8_0_repeat0",
+        "contains_pass": 50,
+        "item_counts": {
+          "rag-001": 12,
+          "rag-002": 13,
+          "rag-003": 13,
+          "rag-004": 12
+        },
+        "mismatch": 0,
+        "n": 50,
+        "n_ok": 50,
+        "quant": "q8_0",
+        "raw_records_path": "results/b9_q8_0_repeat0/records.raw.jsonl",
+        "raw_records_sha256": "f5baa799debe9e8396b1ba835e0ac1a225778f3d1a0f99d5929ede46628cdcf5",
+        "recorded_pass": 12,
+        "repeat_index": 0,
+        "rerun_pass": 12
+      },
+      {
+        "cell": "b9_q8_0_repeat1",
+        "contains_pass": 50,
+        "item_counts": {
+          "rag-001": 12,
+          "rag-002": 13,
+          "rag-003": 13,
+          "rag-004": 12
+        },
+        "mismatch": 0,
+        "n": 50,
+        "n_ok": 50,
+        "quant": "q8_0",
+        "raw_records_path": "results/b9_q8_0_repeat1/records.raw.jsonl",
+        "raw_records_sha256": "ec4ce8f427b6c007397a20113981173f1107b1776a9f73e94873db4d27a2a650",
+        "recorded_pass": 12,
+        "repeat_index": 1,
+        "rerun_pass": 12
+      }
+    ],
+    "per_item": {
+      "rag-001": {
+        "contains_pass": 72,
+        "expected": "2011",
+        "mismatch": 0,
+        "n": 72,
+        "n_ok": 72,
+        "quality_type": "exact_match",
+        "recorded_pass": 0,
+        "required_terms": null,
+        "rerun_pass": 0,
+        "unique_outputs": 1
+      },
+      "rag-002": {
+        "contains_pass": 78,
+        "expected": "dortmund",
+        "mismatch": 0,
+        "n": 78,
+        "n_ok": 78,
+        "quality_type": "exact_match",
+        "recorded_pass": 0,
+        "required_terms": null,
+        "rerun_pass": 0,
+        "unique_outputs": 1
+      },
+      "rag-003": {
+        "contains_pass": 78,
+        "expected": "vectra",
+        "mismatch": 0,
+        "n": 78,
+        "n_ok": 78,
+        "quality_type": "exact_match",
+        "recorded_pass": 0,
+        "required_terms": null,
+        "rerun_pass": 0,
+        "unique_outputs": 2
+      },
+      "rag-004": {
+        "contains_pass": 72,
+        "expected": null,
+        "mismatch": 0,
+        "n": 72,
+        "n_ok": 72,
+        "quality_type": "required_terms",
+        "recorded_pass": 72,
+        "required_terms": [
+          "firmware",
+          "update"
+        ],
+        "rerun_pass": 72,
+        "unique_outputs": 3
+      }
+    },
+    "per_quant": {
+      "q4_k_m": {
+        "contains_pass": 100,
+        "mismatch": 0,
+        "n": 100,
+        "n_ok": 100,
+        "recorded_pass": 24,
+        "rerun_pass": 24,
+        "unique_outputs": 4
+      },
+      "q5_k_m": {
+        "contains_pass": 100,
+        "mismatch": 0,
+        "n": 100,
+        "n_ok": 100,
+        "recorded_pass": 24,
+        "rerun_pass": 24,
+        "unique_outputs": 4
+      },
+      "q8_0": {
+        "contains_pass": 100,
+        "mismatch": 0,
+        "n": 100,
+        "n_ok": 100,
+        "recorded_pass": 24,
+        "rerun_pass": 24,
+        "unique_outputs": 4
+      }
+    },
+    "totals": {
+      "contains_pass": 300,
+      "mismatch": 0,
+      "n": 300,
+      "n_ok": 300,
+      "recorded_pass": 72,
+      "rerun_pass": 72
+    },
+    "unique_outputs": [
+      {
+        "cells": [
+          "b9_q4_k_m_repeat0",
+          "b9_q4_k_m_repeat1",
+          "b9_q5_k_m_repeat0",
+          "b9_q5_k_m_repeat1",
+          "b9_q8_0_repeat0",
+          "b9_q8_0_repeat1"
+        ],
+        "checker_pass": false,
+        "contains_pass": true,
+        "count": 72,
+        "human_correct": true,
+        "human_group": "A",
+        "item_id": "rag-001",
+        "output_text": "Meridian Controls was founded in 2011.",
+        "quants": [
+          "q4_k_m",
+          "q5_k_m",
+          "q8_0"
+        ]
+      },
+      {
+        "cells": [
+          "b9_q4_k_m_repeat0",
+          "b9_q4_k_m_repeat1",
+          "b9_q5_k_m_repeat0",
+          "b9_q5_k_m_repeat1",
+          "b9_q8_0_repeat0",
+          "b9_q8_0_repeat1"
+        ],
+        "checker_pass": false,
+        "contains_pass": true,
+        "count": 78,
+        "human_correct": true,
+        "human_group": "B",
+        "item_id": "rag-002",
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "quants": [
+          "q4_k_m",
+          "q5_k_m",
+          "q8_0"
+        ]
+      },
+      {
+        "cells": [
+          "b9_q8_0_repeat0",
+          "b9_q8_0_repeat1"
+        ],
+        "checker_pass": false,
+        "contains_pass": true,
+        "count": 26,
+        "human_correct": true,
+        "human_group": "D",
+        "item_id": "rag-003",
+        "output_text": "Meridian Controls' main product line is the Vectra family of sensor hubs.",
+        "quants": [
+          "q8_0"
+        ]
+      },
+      {
+        "cells": [
+          "b9_q4_k_m_repeat0",
+          "b9_q4_k_m_repeat1",
+          "b9_q5_k_m_repeat0",
+          "b9_q5_k_m_repeat1"
+        ],
+        "checker_pass": false,
+        "contains_pass": true,
+        "count": 52,
+        "human_correct": true,
+        "human_group": "C",
+        "item_id": "rag-003",
+        "output_text": "The main product line of Meridian Controls is the Vectra family of sensor hubs.",
+        "quants": [
+          "q4_k_m",
+          "q5_k_m"
+        ]
+      },
+      {
+        "cells": [
+          "b9_q8_0_repeat0",
+          "b9_q8_0_repeat1"
+        ],
+        "checker_pass": true,
+        "contains_pass": true,
+        "count": 24,
+        "human_correct": true,
+        "human_group": "F",
+        "item_id": "rag-004",
+        "output_text": "A firmware update is in progress.",
+        "quants": [
+          "q8_0"
+        ]
+      },
+      {
+        "cells": [
+          "b9_q4_k_m_repeat0",
+          "b9_q4_k_m_repeat1"
+        ],
+        "checker_pass": true,
+        "contains_pass": true,
+        "count": 24,
+        "human_correct": true,
+        "human_group": "G",
+        "item_id": "rag-004",
+        "output_text": "Firmware update in progress.",
+        "quants": [
+          "q4_k_m"
+        ]
+      },
+      {
+        "cells": [
+          "b9_q5_k_m_repeat0",
+          "b9_q5_k_m_repeat1"
+        ],
+        "checker_pass": true,
+        "contains_pass": true,
+        "count": 24,
+        "human_correct": true,
+        "human_group": "E",
+        "item_id": "rag-004",
+        "output_text": "Firmware update is in progress.",
+        "quants": [
+          "q5_k_m"
+        ]
+      }
+    ]
+  },
+  "caveats": [
+    "B1 raw outputs were not available locally, so B1 is a recorded-summary audit only: no deterministic rerun and no human sample for B1.",
+    "Config describes a 20-sample human spot check on B1 and B9 outputs; executed human sample is B9-only because B1 raw outputs were unavailable.",
+    "B9 RAG bank has only 4 items and temperature-0 repeats produced only 7 unique item-output pairs across 300 records.",
+    "Human judgment was made on 7 grouped unique outputs and expanded to 20 sampled records; it is not 20 independent unique-answer judgments.",
+    "Single human rater, reference answer shown, checker result hidden in the printed sample, no inter-rater agreement measured.",
+    "Contains-expected is a substring diagnostic. It can false-positive when the expected term appears in a wrong or negated context, so it is not a general semantic quality proof.",
+    "Exact-match false-negatives here are format failures: full-sentence answers contain the expected short answer but do not equal it.",
+    "Chat long output quality_pass_rate is interpreted over n_ok=48, giving 48 derived passes from 50 requests; denominator is not separately recorded in the summary."
+  ],
+  "confidence_label": "measured_audit",
+  "date": "2026-12-27",
+  "experiment_id": "b16_lite_quality",
+  "human_spot_check": {
+    "checker_false_negative_records": 15,
+    "checker_false_positive_records": 0,
+    "checker_hidden_in_printed_sample": true,
+    "checker_pass_records": 5,
+    "contains_pass_records": 20,
+    "groups": {
+      "A": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05"
+      ],
+      "B": [
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10"
+      ],
+      "C": [
+        "H11",
+        "H12",
+        "H15"
+      ],
+      "D": [
+        "H13",
+        "H14"
+      ],
+      "E": [
+        "H16"
+      ],
+      "F": [
+        "H17",
+        "H18"
+      ],
+      "G": [
+        "H19",
+        "H20"
+      ]
+    },
+    "human_checker_agreement_records": 5,
+    "human_correct_records": 20,
+    "judgment_method": "Owner judged 7 grouped unique outputs A-G, all correct; judgment expanded to the 20 sampled records with identical item-output pairs.",
+    "reference_answer_shown": true,
+    "sample": [
+      {
+        "cell": "b9_q4_k_m_repeat0",
+        "contains_pass": true,
+        "expected": "2011",
+        "human_correct": true,
+        "human_group": "A",
+        "item_id": "rag-001",
+        "line_index": 4,
+        "output_text": "Meridian Controls was founded in 2011.",
+        "question": "In what year was Meridian Controls founded?",
+        "recorded_pass": false,
+        "request_id": "b9_q4_k_m_repeat0-r0003",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H01"
+      },
+      {
+        "cell": "b9_q4_k_m_repeat1",
+        "contains_pass": true,
+        "expected": "2011",
+        "human_correct": true,
+        "human_group": "A",
+        "item_id": "rag-001",
+        "line_index": 4,
+        "output_text": "Meridian Controls was founded in 2011.",
+        "question": "In what year was Meridian Controls founded?",
+        "recorded_pass": false,
+        "request_id": "b9_q4_k_m_repeat1-r0003",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H02"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat0",
+        "contains_pass": true,
+        "expected": "2011",
+        "human_correct": true,
+        "human_group": "A",
+        "item_id": "rag-001",
+        "line_index": 4,
+        "output_text": "Meridian Controls was founded in 2011.",
+        "question": "In what year was Meridian Controls founded?",
+        "recorded_pass": false,
+        "request_id": "b9_q5_k_m_repeat0-r0003",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H03"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat1",
+        "contains_pass": true,
+        "expected": "2011",
+        "human_correct": true,
+        "human_group": "A",
+        "item_id": "rag-001",
+        "line_index": 4,
+        "output_text": "Meridian Controls was founded in 2011.",
+        "question": "In what year was Meridian Controls founded?",
+        "recorded_pass": false,
+        "request_id": "b9_q5_k_m_repeat1-r0003",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H04"
+      },
+      {
+        "cell": "b9_q8_0_repeat0",
+        "contains_pass": true,
+        "expected": "2011",
+        "human_correct": true,
+        "human_group": "A",
+        "item_id": "rag-001",
+        "line_index": 4,
+        "output_text": "Meridian Controls was founded in 2011.",
+        "question": "In what year was Meridian Controls founded?",
+        "recorded_pass": false,
+        "request_id": "b9_q8_0_repeat0-r0003",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H05"
+      },
+      {
+        "cell": "b9_q4_k_m_repeat1",
+        "contains_pass": true,
+        "expected": "dortmund",
+        "human_correct": true,
+        "human_group": "B",
+        "item_id": "rag-002",
+        "line_index": 2,
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "question": "In which city is Meridian Controls headquartered?",
+        "recorded_pass": false,
+        "request_id": "b9_q4_k_m_repeat1-r0001",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H06"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat0",
+        "contains_pass": true,
+        "expected": "dortmund",
+        "human_correct": true,
+        "human_group": "B",
+        "item_id": "rag-002",
+        "line_index": 2,
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "question": "In which city is Meridian Controls headquartered?",
+        "recorded_pass": false,
+        "request_id": "b9_q5_k_m_repeat0-r0001",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H07"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat1",
+        "contains_pass": true,
+        "expected": "dortmund",
+        "human_correct": true,
+        "human_group": "B",
+        "item_id": "rag-002",
+        "line_index": 2,
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "question": "In which city is Meridian Controls headquartered?",
+        "recorded_pass": false,
+        "request_id": "b9_q5_k_m_repeat1-r0001",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H08"
+      },
+      {
+        "cell": "b9_q8_0_repeat0",
+        "contains_pass": true,
+        "expected": "dortmund",
+        "human_correct": true,
+        "human_group": "B",
+        "item_id": "rag-002",
+        "line_index": 2,
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "question": "In which city is Meridian Controls headquartered?",
+        "recorded_pass": false,
+        "request_id": "b9_q8_0_repeat0-r0001",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H09"
+      },
+      {
+        "cell": "b9_q8_0_repeat1",
+        "contains_pass": true,
+        "expected": "dortmund",
+        "human_correct": true,
+        "human_group": "B",
+        "item_id": "rag-002",
+        "line_index": 2,
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "question": "In which city is Meridian Controls headquartered?",
+        "recorded_pass": false,
+        "request_id": "b9_q8_0_repeat1-r0001",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H10"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat0",
+        "contains_pass": true,
+        "expected": "vectra",
+        "human_correct": true,
+        "human_group": "C",
+        "item_id": "rag-003",
+        "line_index": 1,
+        "output_text": "The main product line of Meridian Controls is the Vectra family of sensor hubs.",
+        "question": "What is the name of Meridian Controls' main product line?",
+        "recorded_pass": false,
+        "request_id": "b9_q5_k_m_repeat0-r0000",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H11"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat1",
+        "contains_pass": true,
+        "expected": "vectra",
+        "human_correct": true,
+        "human_group": "C",
+        "item_id": "rag-003",
+        "line_index": 1,
+        "output_text": "The main product line of Meridian Controls is the Vectra family of sensor hubs.",
+        "question": "What is the name of Meridian Controls' main product line?",
+        "recorded_pass": false,
+        "request_id": "b9_q5_k_m_repeat1-r0000",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H12"
+      },
+      {
+        "cell": "b9_q8_0_repeat0",
+        "contains_pass": true,
+        "expected": "vectra",
+        "human_correct": true,
+        "human_group": "D",
+        "item_id": "rag-003",
+        "line_index": 1,
+        "output_text": "Meridian Controls' main product line is the Vectra family of sensor hubs.",
+        "question": "What is the name of Meridian Controls' main product line?",
+        "recorded_pass": false,
+        "request_id": "b9_q8_0_repeat0-r0000",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H13"
+      },
+      {
+        "cell": "b9_q8_0_repeat1",
+        "contains_pass": true,
+        "expected": "vectra",
+        "human_correct": true,
+        "human_group": "D",
+        "item_id": "rag-003",
+        "line_index": 1,
+        "output_text": "Meridian Controls' main product line is the Vectra family of sensor hubs.",
+        "question": "What is the name of Meridian Controls' main product line?",
+        "recorded_pass": false,
+        "request_id": "b9_q8_0_repeat1-r0000",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H14"
+      },
+      {
+        "cell": "b9_q4_k_m_repeat0",
+        "contains_pass": true,
+        "expected": "vectra",
+        "human_correct": true,
+        "human_group": "C",
+        "item_id": "rag-003",
+        "line_index": 1,
+        "output_text": "The main product line of Meridian Controls is the Vectra family of sensor hubs.",
+        "question": "What is the name of Meridian Controls' main product line?",
+        "recorded_pass": false,
+        "request_id": "b9_q4_k_m_repeat0-r0000",
+        "required_terms": null,
+        "rerun_pass": false,
+        "sample_id": "H15"
+      },
+      {
+        "cell": "b9_q5_k_m_repeat1",
+        "contains_pass": true,
+        "expected": null,
+        "human_correct": true,
+        "human_group": "E",
+        "item_id": "rag-004",
+        "line_index": 3,
+        "output_text": "Firmware update is in progress.",
+        "question": "According to the context, what does an amber status LED on a Vectra hub mean? Answer with a short phrase.",
+        "recorded_pass": true,
+        "request_id": "b9_q5_k_m_repeat1-r0002",
+        "required_terms": [
+          "firmware",
+          "update"
+        ],
+        "rerun_pass": true,
+        "sample_id": "H16"
+      },
+      {
+        "cell": "b9_q8_0_repeat0",
+        "contains_pass": true,
+        "expected": null,
+        "human_correct": true,
+        "human_group": "F",
+        "item_id": "rag-004",
+        "line_index": 3,
+        "output_text": "A firmware update is in progress.",
+        "question": "According to the context, what does an amber status LED on a Vectra hub mean? Answer with a short phrase.",
+        "recorded_pass": true,
+        "request_id": "b9_q8_0_repeat0-r0002",
+        "required_terms": [
+          "firmware",
+          "update"
+        ],
+        "rerun_pass": true,
+        "sample_id": "H17"
+      },
+      {
+        "cell": "b9_q8_0_repeat1",
+        "contains_pass": true,
+        "expected": null,
+        "human_correct": true,
+        "human_group": "F",
+        "item_id": "rag-004",
+        "line_index": 3,
+        "output_text": "A firmware update is in progress.",
+        "question": "According to the context, what does an amber status LED on a Vectra hub mean? Answer with a short phrase.",
+        "recorded_pass": true,
+        "request_id": "b9_q8_0_repeat1-r0002",
+        "required_terms": [
+          "firmware",
+          "update"
+        ],
+        "rerun_pass": true,
+        "sample_id": "H18"
+      },
+      {
+        "cell": "b9_q4_k_m_repeat0",
+        "contains_pass": true,
+        "expected": null,
+        "human_correct": true,
+        "human_group": "G",
+        "item_id": "rag-004",
+        "line_index": 3,
+        "output_text": "Firmware update in progress.",
+        "question": "According to the context, what does an amber status LED on a Vectra hub mean? Answer with a short phrase.",
+        "recorded_pass": true,
+        "request_id": "b9_q4_k_m_repeat0-r0002",
+        "required_terms": [
+          "firmware",
+          "update"
+        ],
+        "rerun_pass": true,
+        "sample_id": "H19"
+      },
+      {
+        "cell": "b9_q4_k_m_repeat1",
+        "contains_pass": true,
+        "expected": null,
+        "human_correct": true,
+        "human_group": "G",
+        "item_id": "rag-004",
+        "line_index": 3,
+        "output_text": "Firmware update in progress.",
+        "question": "According to the context, what does an amber status LED on a Vectra hub mean? Answer with a short phrase.",
+        "recorded_pass": true,
+        "request_id": "b9_q4_k_m_repeat1-r0002",
+        "required_terms": [
+          "firmware",
+          "update"
+        ],
+        "rerun_pass": true,
+        "sample_id": "H20"
+      }
+    ],
+    "sample_size_records": 20,
+    "selection_rule": "5 records per RAG item; deterministic cell rotation over sorted B9 cells; first occurrence of the item in each selected cell.",
+    "unique_outputs_judged": 7
+  },
+  "scope": {
+    "b1": "recorded summary audit only; raw outputs unavailable locally",
+    "b9": "deterministic checker rerun on 300 raw records plus 20-record human spot check",
+    "config_deviation": "Human sample is B9-only, not B1+B9, because B1 raw outputs were unavailable.",
+    "new_inference_run": false
+  },
+  "source_experiments": [
+    "b1_prefill_vs_decode",
+    "b9_ollama_quant"
+  ]
+}

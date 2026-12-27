@@ -1,0 +1,98 @@
+{
+  "b1_summaries": [
+    {
+      "label": "classifier_original",
+      "path": "docs/b1_classifier_summary.json",
+      "sha256": "c43b97b25683e8c1877cd4cef1811e0841d4a4e6aae9172a04b7c8e63a10854c"
+    },
+    {
+      "label": "classifier_label_fix_validation",
+      "path": "docs/b1_classifier_label_fix_summary.json",
+      "sha256": "6153b0224681d256904d6c25c66a440de7f4eb96312960108e115e3ea99502c4"
+    },
+    {
+      "label": "agent_json",
+      "path": "docs/b1_agent_json_summary.json",
+      "sha256": "ebfd9201c85571b435717d64616882cb823a3e8d18391f50dbd0bb0418d33ba3"
+    },
+    {
+      "label": "chat_long_output",
+      "path": "docs/b1_chat_long_output_summary.json",
+      "sha256": "4c2a47556c6587afd2701ed346aa84eff9f30da5f0f5caaa3e2c27d1d29969a3"
+    },
+    {
+      "label": "rag_long_input",
+      "path": "docs/b1_rag_long_input_summary.json",
+      "sha256": "19c93ab9648886afa58414a55f1d3f9d019ee3f95a113b3d3cc0a23a97eca018"
+    }
+  ],
+  "b9_raw_cells": [
+    {
+      "cell": "b9_q4_k_m_repeat0",
+      "n": 50,
+      "path": "results/b9_q4_k_m_repeat0/records.raw.jsonl",
+      "sha256": "56e5b26695940f65b65ffd92f44be628fae0421c8fc5a8adb82789bdba5b0b50"
+    },
+    {
+      "cell": "b9_q4_k_m_repeat1",
+      "n": 50,
+      "path": "results/b9_q4_k_m_repeat1/records.raw.jsonl",
+      "sha256": "9ace61ef941184e1965be978ed27428c03f1eeb4c658c9199c0d478f44791fe3"
+    },
+    {
+      "cell": "b9_q5_k_m_repeat0",
+      "n": 50,
+      "path": "results/b9_q5_k_m_repeat0/records.raw.jsonl",
+      "sha256": "4b86003821e3b5f3b8b208748fbee1c4bbb1e5ba99ab1649b56005026ad02238"
+    },
+    {
+      "cell": "b9_q5_k_m_repeat1",
+      "n": 50,
+      "path": "results/b9_q5_k_m_repeat1/records.raw.jsonl",
+      "sha256": "8c30ecaac02d44f6f0ba2327bbd7aa578a810677ca3877e1328bceab5a894434"
+    },
+    {
+      "cell": "b9_q8_0_repeat0",
+      "n": 50,
+      "path": "results/b9_q8_0_repeat0/records.raw.jsonl",
+      "sha256": "f5baa799debe9e8396b1ba835e0ac1a225778f3d1a0f99d5929ede46628cdcf5"
+    },
+    {
+      "cell": "b9_q8_0_repeat1",
+      "n": 50,
+      "path": "results/b9_q8_0_repeat1/records.raw.jsonl",
+      "sha256": "ec4ce8f427b6c007397a20113981173f1107b1776a9f73e94873db4d27a2a650"
+    }
+  ],
+  "checker": {
+    "path": "src/serveverdict/quality/checks.py",
+    "sha256": "d52b09ec07c7315cfa50f9ea524654447002779507b00fee83126127e9685d05"
+  },
+  "config": {
+    "path": "configs/experiments/b16_lite_quality.yaml",
+    "sha256": "d8cc528b0c61b8ce52bcff7c47c7c5cb8fd4bfc98f4985c82027a1c4c239e9d0"
+  },
+  "date": "2026-12-27",
+  "experiment_id": "b16_lite_quality",
+  "generated_files": {
+    "README.md": "47d707b00eab7ff1aa28b811d073000bd12ada89fae15a0c994d45cbd42b0b9e",
+    "docs/b16_lite_quality.md": "22c4a9ce014cc52861915e6d3fefb045a3b3609dad48b90cde8adbc7c9292da0",
+    "docs/b16_lite_quality_summary.json": "4380ab26455ccee7e99eb59639b1adcde410ecd7ea8a5e3e46e03bcd7642cfe7"
+  },
+  "git_commit_before_b16": "57d8e91f84edfabe71192a052dbb274c75820373",
+  "human_sample": {
+    "git_note": "results/* is gitignored; sample file is local only, hash verifies it.",
+    "judgment": "owner grouped A-G all correct, expanded to 20 records",
+    "path": "results/b16_human_spot_check_sample.jsonl",
+    "records": 20,
+    "sha256": "1ac61767ecfcc69509244c623849aefdc89889a4b465dd34425d76a32036a372",
+    "unique_outputs": 7
+  },
+  "item_bank": {
+    "path": "prompts/questions_rag.jsonl",
+    "sha256": "731c895e8e947730226b5a9f2966778ae141156699d25845b078140ac16eadad"
+  },
+  "manifest_self_hash_note": "Manifest does not hash itself.",
+  "raw_records_note": "B9 raw records and B16 human sample stay local under results/; hashes above verify them. They are not copied into docs or GitHub.",
+  "scope_deviation": "Human sample is B9-only because B1 raw outputs were unavailable locally; B1 is recorded-summary audit only."
+}
