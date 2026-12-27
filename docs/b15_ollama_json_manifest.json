@@ -1,0 +1,73 @@
+{
+  "run_id": "b15_ollama_json",
+  "experiment_id": "b15_json_overhead",
+  "timestamp_utc": "2026-12-27T15:17:32.031735+00:00",
+  "git_commit": "8993d2fb53baecd49d3262badc030840ada7ba95",
+  "hardware_class": "t4_16gb",
+  "gpu_name": "Tesla T4",
+  "vram_total_mb": 15360,
+  "driver": "580.82.07",
+  "cuda": "13.0",
+  "software_versions": {
+    "serveverdict": "0.1.0"
+  },
+  "pip_freeze_hash": "9e19572bcd11457501c44ca93889684d3bf937f8a8a80a691d4052c01fc5311f",
+  "smoke_ref": null,
+  "backend": "ollama",
+  "model_id": "qwen2.5:7b-instruct-q4_K_M",
+  "model_revision": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "tokenizer_revision": null,
+  "dataset_hash": null,
+  "server_command": "OLLAMA_NUM_PARALLEL=1 OLLAMA_HOST=127.0.0.1:11434 ollama serve",
+  "engine_config": {},
+  "workload_config": {
+    "workload_id": "agent_json",
+    "slo_key": "agent_json",
+    "description": "Structured extraction and classification returning JSON",
+    "item_bank": "prompts/tasks_agent_json.jsonl",
+    "prefix_file": null,
+    "template_id": "agent_json",
+    "input_target_tokens": 150,
+    "max_tokens": 128,
+    "min_tokens": null,
+    "temperature": 0.0,
+    "quality_required": true,
+    "force_length": false
+  },
+  "slo_version": 0,
+  "slo_snapshot": {
+    "slo_version": 0,
+    "error_rate_max": 0.01,
+    "classifier": {
+      "ttft_max_s": 1.0,
+      "total_max_s": 2.0,
+      "decode_tps_min": null
+    },
+    "agent_json": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 6.0,
+      "decode_tps_min": 15.0
+    },
+    "chat_long_output": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 20.0,
+      "decode_tps_min": 15.0
+    },
+    "rag": {
+      "ttft_max_s": 5.0,
+      "total_max_s": 15.0,
+      "decode_tps_min": 15.0
+    }
+  },
+  "n_requests": 40,
+  "warmup": 5,
+  "seed": 42,
+  "repeat_index": 0,
+  "arm_order_index": 0,
+  "cold_start": {},
+  "metrics_pre_ref": null,
+  "metrics_post_ref": null,
+  "output_len_compliance": null,
+  "kernel_path_note": "T4 AWQ slower dequant path; no Marlin",
+  "notes": null
+}
