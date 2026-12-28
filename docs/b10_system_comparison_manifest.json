@@ -1,0 +1,180 @@
+{
+  "caveats": [
+    "Ye fresh same-session B10 run nahi hai. Ollama arm B9 Q4_K_M ke do measured repeats se aur vLLM arm B18 baseline measured arm se reuse hua hai.",
+    "Title caveat asal comparison hai: Ollama prompt cache on aur shared RAG prefix warm tha, vLLM prefix caching off tha. Isliye TTFT aur service farak ko universal engine ranking mat samjho.",
+    "Ollama measured TTFT warm-prefix TTFT hai. Q4 first warmup TTFT repeat 0 me 3.799s aur repeat 1 me 3.681s tha; measured p50 lagbhag 0.104s hai.",
+    "Sessions aur dates alag hain: Ollama 2026-12-27, vLLM 2026-12-28. Dono Colab Tesla T4, same driver aur CUDA, lekin pip freeze hash aur git commit alag hain.",
+    "Warmup alag hai: Ollama 5 per repeat, vLLM 10. Arm order bhi alag hai: Ollama Q4 arm 0 aur 2, vLLM baseline arm 2.",
+    "Quantization format identical nahi hai: Ollama Q4_K_M vs vLLM AWQ. Dono approx 4-bit class hain, lekin kernel aur dequant path alag hain.",
+    "Context setting alag hai: Ollama num_ctx 4534, vLLM max_model_len 4608. Input token total phir bhi exact same 204382 per 50 hai.",
+    "vLLM max_num_batched_tokens 2048 aur chunked prefill on tha. B12 batched-token effect alag se cover karta hai; B10 verdict is exact setting par hai.",
+    "Concurrency sirf 1 hai. Parallel serving, queueing aur saturation par verdict badal sakta hai; B5/B6/B11 us scope ko cover karte hain.",
+    "Workload me sirf 4 RAG items cycle hue aur outputs short hain, average 12.34 tokens per request. Decode-heavy ya cold unique-prompt workload par result alag ho sakta hai.",
+    "Quality exact-match checker strict hai: dono taraf 12/50 pass. Contains check aur output-text identity zyada useful parity signal hai, lekin ye deep quality eval nahi hai.",
+    "Finish reason exported summaries/manifests me nahi hai. EOS parity exact output tokens, quality aur output-text set se assess hui hai; identical token stream claim nahi kiya gaya.",
+    "VRAM numbers directly comparable nahi hain: Ollama VRAM after run 4839 MiB recorded hai, vLLM gpu_memory_utilization 0.90 aur KV cache 133120 tokens recorded hai.",
+    "Manifest engine_config dono source arms me empty hai. Engine settings B9/B18 docs, config, server command aur server log ledger se lock hue hain.",
+    "SLO version 0 unchanged hai. B10 se pehle koi SLO revision nahi ki gayi."
+  ],
+  "comparison": {
+    "aggregate_tps_ollama_vs_vllm_pct": 1506.698003985658,
+    "aggregate_tps_ratio_ollama_over_vllm": 16.06698003985658,
+    "decode_p50_s_vllm_vs_ollama_pct": -13.039782118086896,
+    "decode_tps_p50_vllm_vs_ollama_pct": 17.65605254460807,
+    "rps_ratio_ollama_over_vllm": 16.06698003985658,
+    "service_p50_ratio_vllm_over_ollama": 16.681338721440376,
+    "service_p50_vllm_vs_ollama_pct": 1568.1338721440377,
+    "ttft_p50_ratio_vllm_over_ollama": 82.71100120828032,
+    "ttft_p50_vllm_vs_ollama_pct": 8171.100120828032
+  },
+  "confidence_label": "measured_reuse_synthesis",
+  "config": {
+    "path": "configs/experiments/b10_system_comparison.yaml",
+    "sha256": "8b6f8b8593aa9c4fe5936fcc6b92f88a7b3cff108a99063b2735f7747d2d1a32"
+  },
+  "date": "2026-12-28",
+  "experiment_id": "b10_system_comparison",
+  "generated_files_sha256": {
+    "README.md": "a204359f4a67e97bcb85dbf58a0b05b08b31e7c57ab3c882fbe43e89a92de3d2",
+    "docs/b10_system_comparison.md": "bfb2dcac0ab3f9ce320242022372b15a757208e9d17de70173bdd43fe2f53d55",
+    "docs/b10_system_comparison_summary.json": "060aef70e31d0068802730b6f4db4221a46c3401931b5fd9d73a9cdad5f7dcc2"
+  },
+  "git_commit_before_b10": "c77808c19a83521cf6877d34d94b1d77d508b55b",
+  "manifest_self_hash_note": "Is manifest ka apna hash generated_files_sha256 me nahi hai, kyunki self-hash possible nahi hai.",
+  "operator_locks": {
+    "comparison_type": "measured_reuse_synthesis_not_fresh_same_session_run",
+    "hardware": {
+      "cuda": "13.0",
+      "driver": "580.82.07",
+      "gpu_name": "Tesla T4",
+      "platform": "Google Colab",
+      "vram_total_mb": 15360
+    },
+    "ollama": {
+      "arm_order_index": [
+        0,
+        2
+      ],
+      "endpoint": "http://127.0.0.1:11434",
+      "git_commit": "002fde1de4d48307e3db83ad4d04027c66d1aca4",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "model_id": "qwen2.5:7b-instruct-q4_K_M",
+      "num_ctx": 4534,
+      "num_predict": 128,
+      "ollama_num_parallel": 1,
+      "pip_freeze_hash": "bcb153b8858177d2d1c95296f2b52bc52e497fd1409cbf453d25da78e90a6a58",
+      "prompt_cache": "on_warm_shared_prefix",
+      "quantization": "Q4_K_M",
+      "raw": true,
+      "server_command": "ollama serve",
+      "source_experiment": "b9_ollama_quant",
+      "source_run_ids": [
+        "b9_q4_k_m_repeat0",
+        "b9_q4_k_m_repeat1"
+      ],
+      "stream": true,
+      "timestamps_utc": [
+        "2026-12-27T17:31:22.595451+00:00",
+        "2026-12-27T17:41:29.399165+00:00"
+      ],
+      "version": "0.40.26",
+      "vram_after_run_mib": 4839,
+      "warmup_per_repeat": 5
+    },
+    "vllm": {
+      "arm_order_index": 2,
+      "dtype": "float16",
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": false,
+      "endpoint": "http://127.0.0.1:8000",
+      "git_commit": "863ea55f3357a8b9b53eb56494214662794395ca",
+      "gpu_memory_utilization": 0.9,
+      "kv_cache_tokens_from_server_log": 133120,
+      "max_model_len": 4608,
+      "max_num_batched_tokens": 2048,
+      "max_num_seqs": 16,
+      "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+      "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "pip_freeze_hash": "2c92b985badf97608efe56302601927a820c0bdf1094b956a1cfc48010ea0122",
+      "quantization": "AWQ",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000",
+      "source_experiment": "b18_speculative_ngram",
+      "source_run_id": "b18_baseline_vllm",
+      "timestamp_utc": "2026-12-28T09:41:06.130689+00:00",
+      "version_from_server_log": "0.36.0",
+      "warmup": 10
+    }
+  },
+  "output_identity": {
+    "eos_note": "Finish reason exported summaries/manifests me nahi hai. EOS parity exact output token total, quality result aur output-text set se assess hui hai.",
+    "finish_reason_exported": false,
+    "item_output_pairs_identical": true,
+    "ollama_q4_contains": "100/100",
+    "ollama_q4_unique_output_texts": [
+      "Firmware update in progress.",
+      "Meridian Controls is headquartered in Dortmund, Germany.",
+      "Meridian Controls was founded in 2011.",
+      "The main product line of Meridian Controls is the Vectra family of sensor hubs."
+    ],
+    "output_text_set_identical": true,
+    "vllm_baseline_contains": "50/50",
+    "vllm_baseline_contains_count": 50,
+    "vllm_baseline_unique_output_texts": [
+      "Firmware update in progress.",
+      "Meridian Controls is headquartered in Dortmund, Germany.",
+      "Meridian Controls was founded in 2011.",
+      "The main product line of Meridian Controls is the Vectra family of sensor hubs."
+    ]
+  },
+  "parity": {
+    "client_concurrency": 1,
+    "input_token_difference": 0,
+    "input_tokens_total_per_50": 204382,
+    "item_draw_per_50": {
+      "rag-001": 12,
+      "rag-002": 13,
+      "rag-003": 13,
+      "rag-004": 12
+    },
+    "max_tokens": 128,
+    "measured_per_source_arm": 50,
+    "output_token_difference": 0,
+    "output_tokens_total_per_50": 617,
+    "quality_pass_per_50": 12,
+    "seed": 42,
+    "slo_snapshot_identical": true,
+    "slo_version": 0,
+    "temperature": 0.0,
+    "workload": "rag_long_input",
+    "workload_config_identical": true
+  },
+  "raw_records_note": "Raw records source experiments ke bundles/results me hain. B10 GitHub exports doc, aggregate summary aur aggregate manifest hain; per-arm JSON duplicate nahi kiye gaye.",
+  "source_files_sha256": {
+    "configs/experiments/b10_system_comparison.yaml": "8b6f8b8593aa9c4fe5936fcc6b92f88a7b3cff108a99063b2735f7747d2d1a32",
+    "docs/b16_lite_quality.md": "22c4a9ce014cc52861915e6d3fefb045a3b3609dad48b90cde8adbc7c9292da0",
+    "docs/b16_lite_quality_manifest.json": "22725019f18c61adc77a7d8a8f73571a4a6f7bb467017abb7fafbfd70abb6943",
+    "docs/b16_lite_quality_summary.json": "4380ab26455ccee7e99eb59639b1adcde410ecd7ea8a5e3e46e03bcd7642cfe7",
+    "docs/b18_baseline_vllm_manifest.json": "b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee",
+    "docs/b18_baseline_vllm_summary.json": "03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083",
+    "docs/b18_speculative_ngram.md": "2ca5ac7f39d6aeb308a633b5f3845f824e2b8e318a907c5019d68a0f1e40a2a1",
+    "docs/b18_speculative_ngram_manifest.json": "bd696776dc918375c5b1ee0d60cf4236edd11f90b58e9efad5108677a9f0a526",
+    "docs/b18_speculative_ngram_summary.json": "20afec57737a504b2857fe3ae53f5d79a16770e7450fc619983eec2f34ff974c",
+    "docs/b9_ollama_quant.md": "0722e6231d6f72fc4ad7351e47ea78ae0544d3f418ee0c5ca6a7c524960551b9",
+    "docs/b9_q4_k_m_repeat0_manifest.json": "ed039e83c6e976a2c83f0d0f5a32962f46106638918ef7701f822d0b436fafa8",
+    "docs/b9_q4_k_m_repeat0_summary.json": "5e85f2f9e9e18dd953b9b2b237d23b6a3cb87d7fc8270e4569a1a8f58aee6703",
+    "docs/b9_q4_k_m_repeat1_manifest.json": "a966cc7592f388f32a51d3cb4985d80903fa0d35d5796f95e044537ae032ffe5",
+    "docs/b9_q4_k_m_repeat1_summary.json": "18adaa1d28384c76bcdf6160b7e4701279c102140f7ccbc0269b4fd8b72033df"
+  },
+  "totals": {
+    "error": 0,
+    "input_tokens_source_total": 613146,
+    "ok": 150,
+    "ollama_measured_requests": 100,
+    "output_tokens_source_total": 1851,
+    "quality_pass_source_total": 36,
+    "source_arms": 3,
+    "source_measured_requests_total": 150,
+    "timeout": 0,
+    "vllm_measured_requests": 50
+  }
+}

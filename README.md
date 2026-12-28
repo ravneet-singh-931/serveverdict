@@ -68,7 +68,9 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 > grid measured on a Colab Tesla T4; see
 > [docs/b11_oom_boundary.md](docs/b11_oom_boundary.md). **B18 n-gram speculative**
 > measured on a Colab Tesla T4; see
-> [docs/b18_speculative_ngram.md](docs/b18_speculative_ngram.md). Other rows remain TBD
+> [docs/b18_speculative_ngram.md](docs/b18_speculative_ngram.md). **B10 system comparison**
+> reuse synthesis from B9 Q4_K_M and B18 baseline; see
+> [docs/b10_system_comparison.md](docs/b10_system_comparison.md). Other rows remain TBD
 > until their measured runs are exported. Preliminary shakedown measurements
 > from a Colab Tesla T4 session are recorded in
 > [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);
@@ -86,6 +88,8 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 | B18 | baseline | 50 | 8.622 / 8.679 s | 29.75 | 0.0 | Control; service p50 8.993 s |
 | B18 | lookup3 | 50 | 8.630 / 8.690 s | 38.07 | 0.0 | Decode TPS +28.0%, service -1.04% vs baseline |
 | B18 | lookup5 | 50 | 8.631 / 8.695 s | 25.61 | 0.0 | Decode TPS -13.9%, service +0.27% vs baseline |
+| B10 | ollama q4_k_m reuse | 100 (2x50) | 0.104 / 0.155 s | 25.29 | 1.0 | Warm prompt-cache; service p50 0.539 s |
+| B10 | vllm awq reuse | 50 | 8.622 / 8.679 s | 29.75 | 0.0 | Prefix-cache off; service p50 8.993 s |
 
 ## Verdict card (SIMULATED EXAMPLE — not measured data)
 
