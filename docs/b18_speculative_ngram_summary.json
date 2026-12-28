@@ -1,0 +1,500 @@
+{
+  "arms": [
+    {
+      "arm": 0,
+      "kv_cache_tokens": 119808,
+      "label": "lookup3",
+      "max_num_scheduled_tokens_warning": true,
+      "num_speculative_tokens": 5,
+      "output_text_sha256": "f3cf4740cd3d553abd4bcc853f51d1652ddb4b3d7eb09266a7509b43c1316c69",
+      "prompt_lookup_max": 3,
+      "prompt_lookup_min": 3,
+      "records": {
+        "error": 0,
+        "measured": 50,
+        "ok": 50,
+        "quality_pass": 12,
+        "timeout": 0,
+        "warmup": 10,
+        "warmup_ok": 10
+      },
+      "run_id": "b18_ngram_lookup3_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000 --speculative-config '{\"method\":\"ngram\",\"num_speculative_tokens\":5,\"prompt_lookup_max\":3,\"prompt_lookup_min\":3}'",
+      "source_file_sha256": {
+        "manifest": "d69ba1ccb2ccf3d297df1eafba6186495f29483d060af2e1a408c6024f2b31d0",
+        "metrics_after": "123ed19211cd299d1a186ee503e8763e31b6a180c867dc06ce145b97c3285114",
+        "metrics_before": "d6343ace5ea26224701c9a45833adb94dd4d613e8bcb34e7e9441cb1ff20b09d",
+        "records": "b04c0b76d5b37c477ad55bedbb502e12091a68b854168eff3b64ca0e92123641",
+        "run_log": "de833239aecda1b26fdca2fc8dc3300c16d6f11a1664e92e828cf8962a7229f3",
+        "server_log": "52e471f1245eef39d99cb1e3f3f8d4aa0ac739b4043d092233a7690714dd7c95",
+        "summary": "6771c9ef8f70bf3fe3d389d473860cdf27f8022905d27221eb10add442596657",
+        "warmup_records": "887e10bb611ad8c7614899b24383f297274f270e4870e14800e9f36f9af913c7"
+      },
+      "spec_metrics": {
+        "acceptance_rate": 0.13365853658536586,
+        "accepted_per_draft": 0.6682926829268293,
+        "accepted_per_pos": [
+          122.0,
+          46.0,
+          46.0,
+          30.0,
+          30.0
+        ],
+        "accepted_tokens": 274.0,
+        "draft_tokens": 2050.0,
+        "drafts": 410.0,
+        "raw_delta": {
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|0": 122.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|1": 46.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|2": 46.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|3": 30.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|4": 30.0,
+          "vllm:spec_decode_num_accepted_tokens_total|": 274.0,
+          "vllm:spec_decode_num_draft_tokens_total|": 2050.0,
+          "vllm:spec_decode_num_drafts_total|": 410.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|0": 410.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|1": 410.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|2": 410.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|3": 410.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|4": 410.0,
+          "vllm:spec_decode_num_verified_tokens_total|": 2050.0
+        },
+        "scope": "warmup_plus_measured_smoke_excluded",
+        "verified_tokens": 2050.0
+      },
+      "summary": {
+        "accepted_rps": null,
+        "aggregate_tps": 1.379742436634352,
+        "backend": "vllm",
+        "cache_hit_rate": null,
+        "caveats": [],
+        "confidence_label": "measured",
+        "decode_max_s": 0.5181269069998962,
+        "decode_p50_s": 0.25608619549984724,
+        "decode_p95_s": 0.5003582680491035,
+        "decode_tps_p50": 38.07350391508311,
+        "decode_tps_p95": 51.74461878740925,
+        "engine_metrics_delta": {},
+        "error_rate": 0.0,
+        "experiment_id": "b18_speculative_ngram",
+        "gauge_mean": {},
+        "gauge_peak": {},
+        "goodput": 0.0,
+        "input_tokens_total": 204382,
+        "n_ok": 50,
+        "n_requests": 50,
+        "offered_rps": null,
+        "output_len_compliance": null,
+        "output_tokens_total": 617,
+        "quality_pass_rate": 0.24,
+        "rps": 0.11181057022968817,
+        "run_id": "b18_ngram_lookup3_vllm",
+        "service_total_max": 9.190260667000075,
+        "service_total_p50": 8.898709270999461,
+        "service_total_p95": 9.146761176750351,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.0,
+        "ttft_max": 8.740280772000006,
+        "ttft_p50": 8.63044469849956,
+        "ttft_p95": 8.690250343649677,
+        "user_total_max": 9.19029802499972,
+        "user_total_p50": 8.898762322000039,
+        "user_total_p95": 9.146799677899935,
+        "workload": "rag_long_input"
+      },
+      "timestamp_utc": "2026-12-28T09:15:34.470022+00:00",
+      "tokenizer_revision_from_log": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "vllm_version_from_log": "0.36.0"
+    },
+    {
+      "arm": 1,
+      "kv_cache_tokens": 126976,
+      "label": "lookup5",
+      "max_num_scheduled_tokens_warning": true,
+      "num_speculative_tokens": 5,
+      "output_text_sha256": "f3cf4740cd3d553abd4bcc853f51d1652ddb4b3d7eb09266a7509b43c1316c69",
+      "prompt_lookup_max": 5,
+      "prompt_lookup_min": 5,
+      "records": {
+        "error": 0,
+        "measured": 50,
+        "ok": 50,
+        "quality_pass": 12,
+        "timeout": 0,
+        "warmup": 10,
+        "warmup_ok": 10
+      },
+      "run_id": "b18_ngram_lookup5_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000 --speculative-config '{\"method\":\"ngram\",\"num_speculative_tokens\":5,\"prompt_lookup_max\":5,\"prompt_lookup_min\":5}'",
+      "source_file_sha256": {
+        "manifest": "5cc2756e84d8afe3c8320f2d7f24f8426b85525398849d1ad621c83dc9b87703",
+        "metrics_after": "c0a6e88d25caeb726c7c1484a3fac33dd8c258cdaebeac60d4bb7ed2ae7c5969",
+        "metrics_before": "1506fa5b3b222ca39bb8c9d24c4a90187373bd820cc0fdecd97a51e9c19d5b81",
+        "records": "75408238f13b976adb07e712b861d84cc873d6e370965a3b28869a01de1236f8",
+        "run_log": "4f90ee07ba1f4fff067eded0eebf9ff7c0268b9a90577f9c42a80768e3721fa4",
+        "server_log": "9bb75a13177d74d5a46144ce38bc46bbb89128bd8260fc4cf4c62a6831a3555a",
+        "summary": "ac56b55a42983592fdd00bc2bb7ca2adcb92bd3a179704b648c8182ba4ec2815",
+        "warmup_records": "d5252896bc39bd7f38b1640c10beb5397bcee42360295badf7834e36f48d9e21"
+      },
+      "spec_metrics": {
+        "acceptance_rate": 0.04872727272727273,
+        "accepted_per_draft": 0.24363636363636362,
+        "accepted_per_pos": [
+          46.0,
+          30.0,
+          30.0,
+          14.0,
+          14.0
+        ],
+        "accepted_tokens": 134.0,
+        "draft_tokens": 2750.0,
+        "drafts": 550.0,
+        "raw_delta": {
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|0": 46.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|1": 30.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|2": 30.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|3": 14.0,
+          "vllm:spec_decode_num_accepted_tokens_per_pos_total|4": 14.0,
+          "vllm:spec_decode_num_accepted_tokens_total|": 134.0,
+          "vllm:spec_decode_num_draft_tokens_total|": 2750.0,
+          "vllm:spec_decode_num_drafts_total|": 550.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|0": 550.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|1": 550.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|2": 550.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|3": 550.0,
+          "vllm:spec_decode_num_verified_tokens_per_pos_total|4": 550.0,
+          "vllm:spec_decode_num_verified_tokens_total|": 2750.0
+        },
+        "scope": "warmup_plus_measured_smoke_excluded",
+        "verified_tokens": 2750.0
+      },
+      "summary": {
+        "accepted_rps": null,
+        "aggregate_tps": 1.3631212102877395,
+        "backend": "vllm",
+        "cache_hit_rate": null,
+        "caveats": [],
+        "confidence_label": "measured",
+        "decode_max_s": 0.6367458140011877,
+        "decode_p50_s": 0.4079591554991566,
+        "decode_p95_s": 0.6351489815506284,
+        "decode_tps_p50": 25.610608401523237,
+        "decode_tps_p95": 37.4132736246493,
+        "engine_metrics_delta": {},
+        "error_rate": 0.0,
+        "experiment_id": "b18_speculative_ngram",
+        "gauge_mean": {},
+        "gauge_peak": {},
+        "goodput": 0.0,
+        "input_tokens_total": 204382,
+        "n_ok": 50,
+        "n_requests": 50,
+        "offered_rps": null,
+        "output_len_compliance": null,
+        "output_tokens_total": 617,
+        "quality_pass_rate": 0.24,
+        "rps": 0.11046363130370661,
+        "run_id": "b18_ngram_lookup5_vllm",
+        "service_total_max": 9.324852670000837,
+        "service_total_p50": 9.01692494100007,
+        "service_total_p95": 9.288171025200882,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.0,
+        "ttft_max": 8.760894447999817,
+        "ttft_p50": 8.631237563999093,
+        "ttft_p95": 8.695467811199887,
+        "user_total_max": 9.324915694000083,
+        "user_total_p50": 9.016984095000225,
+        "user_total_p95": 9.288208355550704,
+        "workload": "rag_long_input"
+      },
+      "timestamp_utc": "2026-12-28T09:27:54.311746+00:00",
+      "tokenizer_revision_from_log": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "vllm_version_from_log": "0.36.0"
+    },
+    {
+      "arm": 2,
+      "kv_cache_tokens": 133120,
+      "label": "baseline",
+      "max_num_scheduled_tokens_warning": false,
+      "num_speculative_tokens": null,
+      "output_text_sha256": "f3cf4740cd3d553abd4bcc853f51d1652ddb4b3d7eb09266a7509b43c1316c69",
+      "prompt_lookup_max": null,
+      "prompt_lookup_min": null,
+      "records": {
+        "error": 0,
+        "measured": 50,
+        "ok": 50,
+        "quality_pass": 12,
+        "timeout": 0,
+        "warmup": 10,
+        "warmup_ok": 10
+      },
+      "run_id": "b18_baseline_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.90 --seed 42 --host 127.0.0.1 --port 8000",
+      "source_file_sha256": {
+        "manifest": "b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee",
+        "metrics_after": "2c87e3e33dae5df826e389d80071804bf7d59c48d2c98ff0e61a45871444c417",
+        "metrics_before": "4231b566bceb1b639a69ef742d8a1126af254b655a04a98e77458c838ec8fe0f",
+        "records": "17d465e27e587c277f7d5ab1d5d807bcfde44a5ffaef7ed65a9b5ba7f282101e",
+        "run_log": "fa96842a52739cc137bb9127379072014e001fd295070e7d53e3eef72e479336",
+        "server_log": "630ebfeb6af617d2f06036c5736afb6922392e489884c3c4212ce647811a4684",
+        "summary": "03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083",
+        "warmup_records": "60dd155df5f3f7e98ba44ad01fb4f3ae0c32d8ace316c37bf8a24d45ecab17a6"
+      },
+      "spec_metrics": {
+        "accepted_per_pos": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_tokens": 0.0,
+        "draft_tokens": 0.0,
+        "drafts": 0.0,
+        "raw_delta": {},
+        "scope": "warmup_plus_measured_smoke_excluded",
+        "verified_tokens": 0.0
+      },
+      "summary": {
+        "accepted_rps": null,
+        "aggregate_tps": 1.3703812565966471,
+        "backend": "vllm",
+        "cache_hit_rate": null,
+        "caveats": [],
+        "confidence_label": "measured",
+        "decode_max_s": 0.5683941590014001,
+        "decode_p50_s": 0.37231983349920483,
+        "decode_p95_s": 0.5664320258496446,
+        "decode_tps_p50": 29.7535536407191,
+        "decode_tps_p95": 30.422466483522285,
+        "engine_metrics_delta": {},
+        "error_rate": 0.0,
+        "experiment_id": "b18_speculative_ngram",
+        "gauge_mean": {},
+        "gauge_peak": {},
+        "goodput": 0.0,
+        "input_tokens_total": 204382,
+        "n_ok": 50,
+        "n_requests": 50,
+        "offered_rps": null,
+        "output_len_compliance": null,
+        "output_tokens_total": 617,
+        "quality_pass_rate": 0.24,
+        "rps": 0.11105196568854514,
+        "run_id": "b18_baseline_vllm",
+        "service_total_max": 9.221941572001015,
+        "service_total_p50": 8.992647949500679,
+        "service_total_p95": 9.203803073049311,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.0,
+        "ttft_max": 8.689166066000325,
+        "ttft_p50": 8.621598637500028,
+        "ttft_p95": 8.678638822301128,
+        "user_total_max": 9.221993180999561,
+        "user_total_p50": 8.992685685000652,
+        "user_total_p95": 9.203846020699439,
+        "workload": "rag_long_input"
+      },
+      "timestamp_utc": "2026-12-28T09:41:06.130689+00:00",
+      "tokenizer_revision_from_log": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+      "vllm_version_from_log": "0.36.0"
+    }
+  ],
+  "backend": "vllm",
+  "caveats": [
+    "Single repeat hai, CI nahi hai. Chhote total-time differences ko strong claim mat samjho.",
+    "Arm order lookup3, lookup5, baseline tha. Baseline last chala, order effect rule out nahi hota.",
+    "KV cache tokens arms me alag mile: lookup3 119808, lookup5 126976, baseline 133120, jabki gpu_memory_utilization teeno me 0.90 tha.",
+    "Dono speculative arms me vLLM warning aayi: max_num_scheduled_tokens is set to 2048 based on speculative decoding settings. max_num_batched_tokens 2048 fixed rakha gaya.",
+    "Speculative metrics delta warmup plus measured dono include karta hai. Smoke metrics_before se pehle tha, isliye smoke excluded hai.",
+    "Manifest engine_config empty hai. Speculative settings manifest server_command aur server log se verify hue.",
+    "Config file me sirf lookup 3/5, concurrency 1 aur n_requests 50 the. Baseline arm, num_speculative_tokens 5, prompt_lookup_min, max_num_seqs 16, gpu_memory_utilization 0.90, warmup 10, timeout 120s aur seed 42 operator locks hain. Config file change nahi ki gayi.",
+    "Workload prefill-heavy hai: TTFT p50 lagbhag 8.63s aur output average 12.34 tokens per request. Decode-heavy workload par result alag ho sakta hai.",
+    "Quality checker exact-match strict hai. Teeno arms ke output_text identical hain, isliye quality difference zero hai lekin pass rate sirf 0.24 hai.",
+    "Goodput 0.0 hai kyunki RAG SLO TTFT max 5s hai aur measured TTFT p50 teeno arms me 8.62s se upar hai.",
+    "Raw records, warmup records, server logs, run logs aur metrics bundles me hain. \u3010entity-GitHub\u00a6canonical_name=GitHub\u3011 par doc, aggregate summary/manifest aur per-arm summary/manifest exports hain."
+  ],
+  "comparison_vs_baseline": {
+    "lookup3_vs_baseline": {
+      "aggregate_tps_pct": 0.6831077112768869,
+      "decode_p50_pct": -31.218760737763873,
+      "decode_tps_p50_pct": 27.962879240675885,
+      "service_total_p50_pct": -1.0446164358789756,
+      "service_total_p95_pct": -0.6197644152773241,
+      "ttft_p50_pct": 0.10260348888262438
+    },
+    "lookup5_vs_baseline": {
+      "aggregate_tps_pct": -0.5297829544850918,
+      "decode_p50_pct": 9.572233008647357,
+      "decode_tps_p50_pct": -13.924203102670917,
+      "service_total_p50_pct": 0.26996488282118314,
+      "service_total_p95_pct": 0.9166640298793105,
+      "ttft_p50_pct": 0.11179975900454941
+    }
+  },
+  "confidence_label": "measured",
+  "date": "2026-12-28",
+  "experiment_id": "b18_speculative_ngram",
+  "operator_locks": {
+    "arm_order": [
+      "lookup3",
+      "lookup5",
+      "baseline"
+    ],
+    "backend": "vllm",
+    "client_concurrency": 1,
+    "cuda": "13.0",
+    "driver": "580.82.07",
+    "dtype": "float16",
+    "enable_chunked_prefill": true,
+    "enable_prefix_caching": false,
+    "endpoint": "http://127.0.0.1:8000",
+    "gpu_memory_utilization": 0.9,
+    "gpu_name": "Tesla T4",
+    "manifest_pip_freeze_hash": "2c92b985badf97608efe56302601927a820c0bdf1094b956a1cfc48010ea0122",
+    "manifest_tokenizer_revision": null,
+    "max_model_len": 4608,
+    "max_num_batched_tokens": 2048,
+    "max_num_seqs": 16,
+    "max_tokens": 128,
+    "measured_per_arm": 50,
+    "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "num_speculative_tokens": 5,
+    "quantization": "awq",
+    "repeat_index": 0,
+    "schedule": "closed_loop",
+    "seed": 42,
+    "slo_snapshot": {
+      "agent_json": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 6.0,
+        "ttft_max_s": 2.0
+      },
+      "chat_long_output": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 20.0,
+        "ttft_max_s": 2.0
+      },
+      "classifier": {
+        "decode_tps_min": null,
+        "total_max_s": 2.0,
+        "ttft_max_s": 1.0
+      },
+      "error_rate_max": 0.01,
+      "rag": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 15.0,
+        "ttft_max_s": 5.0
+      },
+      "slo_version": 0
+    },
+    "temperature": 0.0,
+    "timeout_s": 120,
+    "tokenizer_revision_from_server_log": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "vllm_version_from_server_log": "0.36.0",
+    "vram_total_mb": 15360,
+    "warmup_per_arm": 10,
+    "workload": "rag_long_input",
+    "workload_config": {
+      "description": "Retrieval-augmented QA with long document prefix",
+      "force_length": false,
+      "input_target_tokens": 4150,
+      "item_bank": "prompts/questions_rag.jsonl",
+      "max_tokens": 128,
+      "min_tokens": null,
+      "prefix_file": "prompts/rag_prefix_4k.txt",
+      "quality_required": true,
+      "slo_key": "rag",
+      "temperature": 0.0,
+      "template_id": "rag",
+      "workload_id": "rag_long_input"
+    }
+  },
+  "quality": {
+    "checker_note": "Exact-match checker strict hai: sahi full-sentence answers single-token expected se fail hue. Sirf required-terms item pass hua.",
+    "n_per_arm": 50,
+    "output_text_identical_across_arms": true,
+    "output_text_sha256": "f3cf4740cd3d553abd4bcc853f51d1652ddb4b3d7eb09266a7509b43c1316c69",
+    "pass_per_arm": {
+      "baseline": 12,
+      "lookup3": 12,
+      "lookup5": 12
+    },
+    "unique_outputs": [
+      {
+        "count_per_arm": 13,
+        "item_id": "rag-003",
+        "output_text": "The main product line of Meridian Controls is the Vectra family of sensor hubs.",
+        "quality": {
+          "details": {
+            "expected": "vectra",
+            "normalized_candidate": "the main product line of meridian controls is the vectra family of sensor hubs"
+          },
+          "passed": false,
+          "quality_type": "exact_match",
+          "score": 0.0
+        }
+      },
+      {
+        "count_per_arm": 13,
+        "item_id": "rag-002",
+        "output_text": "Meridian Controls is headquartered in Dortmund, Germany.",
+        "quality": {
+          "details": {
+            "expected": "dortmund",
+            "normalized_candidate": "meridian controls is headquartered in dortmund germany"
+          },
+          "passed": false,
+          "quality_type": "exact_match",
+          "score": 0.0
+        }
+      },
+      {
+        "count_per_arm": 12,
+        "item_id": "rag-004",
+        "output_text": "Firmware update in progress.",
+        "quality": {
+          "details": {
+            "matched": {
+              "firmware": true,
+              "update": true
+            }
+          },
+          "passed": true,
+          "quality_type": "required_terms",
+          "score": 1.0
+        }
+      },
+      {
+        "count_per_arm": 12,
+        "item_id": "rag-001",
+        "output_text": "Meridian Controls was founded in 2011.",
+        "quality": {
+          "details": {
+            "expected": "2011",
+            "normalized_candidate": "meridian controls was founded in 2011"
+          },
+          "passed": false,
+          "quality_type": "exact_match",
+          "score": 0.0
+        }
+      }
+    ]
+  },
+  "totals": {
+    "arms": 3,
+    "error": 0,
+    "input_tokens_total_across_arms": 613146,
+    "measured_requests": 150,
+    "ok": 150,
+    "output_tokens_total_across_arms": 1851,
+    "quality_pass_total_across_arms": 36,
+    "timeout": 0,
+    "warmup": 30,
+    "warmup_ok": 30
+  },
+  "workload": "rag_long_input"
+}

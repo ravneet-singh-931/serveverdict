@@ -66,7 +66,9 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 > measured on B9 raw outputs plus B1 recorded summaries; see
 > [docs/b16_lite_quality.md](docs/b16_lite_quality.md). **B11 OOM-boundary**
 > grid measured on a Colab Tesla T4; see
-> [docs/b11_oom_boundary.md](docs/b11_oom_boundary.md). Other rows remain TBD
+> [docs/b11_oom_boundary.md](docs/b11_oom_boundary.md). **B18 n-gram speculative**
+> measured on a Colab Tesla T4; see
+> [docs/b18_speculative_ngram.md](docs/b18_speculative_ngram.md). Other rows remain TBD
 > until their measured runs are exported. Preliminary shakedown measurements
 > from a Colab Tesla T4 session are recorded in
 > [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);
@@ -81,6 +83,9 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 | B9 | q5_k_m | 100 (2x50) | 0.110 / 0.156 s | 22.43 | 1.0 | Decode -11.3% vs Q4, 5499 MiB, contains 100/100 |
 | B9 | q8_0 | 100 (2x50) | 0.112 / 0.159 s | 19.73 | 1.0 | Decode -22.0% vs Q4, 7833 MiB, contains 100/100 |
 | B11 | g0.85/0.92/0.96 x seq16/32/64 | 450 (9x50) | 63.301-71.906 / 84.231-92.887 s | 0.232 | 0.0 | No OOM; 133 ok, 317 timeout |
+| B18 | baseline | 50 | 8.622 / 8.679 s | 29.75 | 0.0 | Control; service p50 8.993 s |
+| B18 | lookup3 | 50 | 8.630 / 8.690 s | 38.07 | 0.0 | Decode TPS +28.0%, service -1.04% vs baseline |
+| B18 | lookup5 | 50 | 8.631 / 8.695 s | 25.61 | 0.0 | Decode TPS -13.9%, service +0.27% vs baseline |
 
 ## Verdict card (SIMULATED EXAMPLE — not measured data)
 
