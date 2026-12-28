@@ -1028,7 +1028,7 @@
     "Summary input and output token totals count completed requests only.",
     "Quality denominator is completed requests. Exact-match failures contain the expected answer inside a full sentence.",
     "Manifest engine_config is empty; grid values are recorded in server_command and the experiment config.",
-    "Raw records and server logs are preserved in the three source bundles, not committed to \u3010entity-GitHub\u00a6canonical_name=GitHub\u3011.",
+    "Raw records and server logs are preserved in the three source bundles, not committed to GitHub.",
     "The operator ledger total line said 132 ok and 318 timeout; records and summaries prove 133 ok and 317 timeout."
   ],
   "confidence_label": "measured",

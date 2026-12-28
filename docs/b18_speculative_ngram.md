@@ -17,7 +17,7 @@ Lookup 5 service p50 9.017s (+0.27% vs baseline), decode p50 +9.57%. Teeno arms 
 - Arm order lookup3, lookup5, baseline rakha gaya. Baseline last chala, ye caveat hai.
 - Dono speculative arms me `num_speculative_tokens=5` fixed tha. Sirf prompt lookup window badla: 3 vs 5.
 - `prompt_lookup_min` ko `prompt_lookup_max` ke barabar set kiya gaya, taaki window exact rahe.
-- Har arm ke baad bundle download hua. 【entity-GitHub¦canonical_name=GitHub】 push sirf end me complete proof ke saath.
+- Har arm ke baad bundle download hua. GitHub push sirf end me complete proof ke saath.
 - Result dekh kar protocol change nahi kiya gaya. Lookup 5 slower aaya, waisa hi record hai.
 
 ## Locks
@@ -102,7 +102,7 @@ Quality pass har arm me 12/50 hai. Exact-match checker strict hai: sahi full-sen
 - Workload prefill-heavy hai: TTFT p50 lagbhag 8.63s aur output average 12.34 tokens per request. Decode-heavy workload par result alag ho sakta hai.
 - Quality checker exact-match strict hai. Teeno arms ke output_text identical hain, isliye quality difference zero hai lekin pass rate sirf 0.24 hai.
 - Goodput 0.0 hai kyunki RAG SLO TTFT max 5s hai aur measured TTFT p50 teeno arms me 8.62s se upar hai.
-- Raw records, warmup records, server logs, run logs aur metrics bundles me hain. 【entity-GitHub¦canonical_name=GitHub】 par doc, aggregate summary/manifest aur per-arm summary/manifest exports hain.
+- Raw records, warmup records, server logs, run logs aur metrics bundles me hain. GitHub par doc, aggregate summary/manifest aur per-arm summary/manifest exports hain.
 
 ## Source bundles
 

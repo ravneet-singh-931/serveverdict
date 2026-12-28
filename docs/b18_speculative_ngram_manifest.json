@@ -10,7 +10,7 @@
     "Workload prefill-heavy hai: TTFT p50 lagbhag 8.63s aur output average 12.34 tokens per request. Decode-heavy workload par result alag ho sakta hai.",
     "Quality checker exact-match strict hai. Teeno arms ke output_text identical hain, isliye quality difference zero hai lekin pass rate sirf 0.24 hai.",
     "Goodput 0.0 hai kyunki RAG SLO TTFT max 5s hai aur measured TTFT p50 teeno arms me 8.62s se upar hai.",
-    "Raw records, warmup records, server logs, run logs aur metrics bundles me hain. \u3010entity-GitHub\u00a6canonical_name=GitHub\u3011 par doc, aggregate summary/manifest aur per-arm summary/manifest exports hain."
+    "Raw records, warmup records, server logs, run logs aur metrics bundles me hain. GitHub par doc, aggregate summary/manifest aur per-arm summary/manifest exports hain."
   ],
   "config": {
     "path": "configs/experiments/b18_speculative_ngram.yaml",
@@ -19,15 +19,15 @@
   "date": "2026-12-28",
   "experiment_id": "b18_speculative_ngram",
   "generated_files_sha256": {
-    "README.md": "c673df8d9e924916de31ea6a00bd3ef27d964d04b2582e856a7a20bc33ff5b9e",
+    "README.md": "c8a347b166faa9e2d643575f781f1a5cde6cf423b2494f01f27dd76d72386a14",
     "docs/b18_baseline_vllm_manifest.json": "b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee",
     "docs/b18_baseline_vllm_summary.json": "03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083",
     "docs/b18_ngram_lookup3_vllm_manifest.json": "d69ba1ccb2ccf3d297df1eafba6186495f29483d060af2e1a408c6024f2b31d0",
     "docs/b18_ngram_lookup3_vllm_summary.json": "6771c9ef8f70bf3fe3d389d473860cdf27f8022905d27221eb10add442596657",
     "docs/b18_ngram_lookup5_vllm_manifest.json": "5cc2756e84d8afe3c8320f2d7f24f8426b85525398849d1ad621c83dc9b87703",
     "docs/b18_ngram_lookup5_vllm_summary.json": "ac56b55a42983592fdd00bc2bb7ca2adcb92bd3a179704b648c8182ba4ec2815",
-    "docs/b18_speculative_ngram.md": "2ca5ac7f39d6aeb308a633b5f3845f824e2b8e318a907c5019d68a0f1e40a2a1",
-    "docs/b18_speculative_ngram_summary.json": "20afec57737a504b2857fe3ae53f5d79a16770e7450fc619983eec2f34ff974c"
+    "docs/b18_speculative_ngram.md": "34b44f8b12f65d4be1ed8f4dbee4bfe39c4d74279b6ddcc9e8191dd3ec1c1a60",
+    "docs/b18_speculative_ngram_summary.json": "34963ad09372308e4ea4c3ea17444f67eff00233cd8f06ae42474a1d778f5445"
   },
   "git_commit_before_b18": "863ea55f3357a8b9b53eb56494214662794395ca",
   "manifest_self_hash_note": "Is manifest ka apna hash generated_files_sha256 me nahi hai, kyunki self-hash possible nahi hai.",

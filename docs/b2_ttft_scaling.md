@@ -12,7 +12,7 @@ from 512 to 8K tokens, with concurrency fixed at 1 and prefix caching off?
 - Model: Qwen/Qwen2.5-7B-Instruct-AWQ
 - Model revision: b25037543e9394b818fdfca67ab2a00ecc7dd641
 - Backend: vLLM
-- GPU: 【entity-Tesla¦canonical_name=Tesla】 T4
+- GPU: Tesla T4
 - Code commit: 876ce9f
 - Workload: rag_long_input
 - Schedule: closed loop

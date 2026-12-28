@@ -1,6 +1,6 @@
 # B8 Prefix Cache A/B
 
-Date: 2026-12-26 UTC, Colab 【entity-Tesla¦canonical_name=Tesla】 T4
+Date: 2026-12-26 UTC, Colab Tesla T4
 Model: Qwen/Qwen2.5-7B-Instruct-AWQ
 Engine: vLLM 0.36.0
 Prefix file: prompts/rag_prefix_2k.txt, 10490 chars, counted 2040 tokens
@@ -50,7 +50,7 @@ OFF ne 8 full prefill kiye, ON ne 2 full prefill kiye.
 Ek sequence per arm hai, repeats 3 abhi nahi hai.
 cached_tokens usage me None aaya, proof TTFT aur changed control se hai.
 Warmup TTFT OFF 1.818 sec, ON 0.114 sec tha.
-AWQ model hai, 【entity-Tesla¦canonical_name=Tesla】 T4 hai, output 16 tokens hai.
+AWQ model hai, Tesla T4 hai, output 16 tokens hai.
 
 ## Verdict
 

@@ -1,6 +1,6 @@
 # B11 OOM boundary: gpu_memory_utilization x max_num_seqs
 
-Date: 2026-12-28. Backend: vLLM on a Colab 【entity-Tesla¦canonical_name=Tesla】 T4.
+Date: 2026-12-28. Backend: vLLM on a Colab Tesla T4.
 Repo HEAD before B11: `b3a56cd5baf104ad226ae33c869dead96a4bac53`.
 
 ## Question
@@ -16,14 +16,14 @@ Total 450 measured requests me 133 ok, 317 timeout, 0 error. Warmup 90/90 ok.
 - Teen options soche gaye: config same rakho, timeout badhao, ya concurrency ghatao.
 - Option 1 chuna gaya: config same, koi deviation nahi.
 - Reason: inconvenient result dekh kar protocol nahi badalna. Timeout before OOM bhi measured boundary hai.
-- Har 3 arms ke baad bundle download hua. 【entity-GitHub¦canonical_name=GitHub】 push sirf end me complete proof ke saath.
+- Har 3 arms ke baad bundle download hua. GitHub push sirf end me complete proof ke saath.
 - Operator ledger ki total line me 132 ok / 318 timeout galat likha tha. Records aur summaries se corrected total 133 ok / 317 timeout hai.
 
 ## Locks
 
 - Model: `Qwen/Qwen2.5-7B-Instruct-AWQ` revision `b25037543e9394b818fdfca67ab2a00ecc7dd641`
 - Backend: vLLM 0.36.0, har arm ke liye fresh server
-- GPU: 【entity-Tesla¦canonical_name=Tesla】 T4 15360 MiB, driver 580.82.07, CUDA 13.0, Google Colab
+- GPU: Tesla T4 15360 MiB, driver 580.82.07, CUDA 13.0, Google Colab
 - Torch ledger-recorded: 2.14.0+cu130
 - Fresh Colab pip freeze sha256 ledger-recorded: `c8ab914246bbda367666a253b3f3ad515a3a8896d66e58ba33edab42933f4aae`
 - Manifest pip_freeze_hash: `bbc817026656afb230f36fa3109ff35caeb4deaaf222754e759ecc450e59aff5`
@@ -133,7 +133,7 @@ Baaki 77 completed requests `exact_match` fail hain. Unme se 77/77 normalized ca
 - Summary input and output token totals count completed requests only.
 - Quality denominator is completed requests. Exact-match failures contain the expected answer inside a full sentence.
 - Manifest engine_config is empty; grid values are recorded in server_command and the experiment config.
-- Raw records and server logs are preserved in the three source bundles, not committed to 【entity-GitHub¦canonical_name=GitHub】.
+- Raw records and server logs are preserved in the three source bundles, not committed to GitHub.
 - The operator ledger total line said 132 ok and 318 timeout; records and summaries prove 133 ok and 317 timeout.
 - Smoke pass hua, lekin smoke output me prefix-cache behavior par `TODO_VERIFY_DAY1` note aata raha.
 - Available KV GiB seq 64 par 0.92 aur 0.96 groups me seq 32 se 0.24 GiB kam record hua, jabki KV tokens sirf 1024 kam hue. Reason assume nahi kiya gaya.

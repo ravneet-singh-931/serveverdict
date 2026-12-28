@@ -35,8 +35,8 @@
   "date": "2026-12-28",
   "experiment_id": "b10_system_comparison",
   "generated_files_sha256": {
-    "README.md": "a204359f4a67e97bcb85dbf58a0b05b08b31e7c57ab3c882fbe43e89a92de3d2",
-    "docs/b10_system_comparison.md": "bfb2dcac0ab3f9ce320242022372b15a757208e9d17de70173bdd43fe2f53d55",
+    "README.md": "c8a347b166faa9e2d643575f781f1a5cde6cf423b2494f01f27dd76d72386a14",
+    "docs/b10_system_comparison.md": "b87b056efee6574097b4995f6a4c790781c44f0471791bdfc772979c906e6bff",
     "docs/b10_system_comparison_summary.json": "060aef70e31d0068802730b6f4db4221a46c3401931b5fd9d73a9cdad5f7dcc2"
   },
   "git_commit_before_b10": "c77808c19a83521cf6877d34d94b1d77d508b55b",
@@ -156,9 +156,9 @@
     "docs/b16_lite_quality_summary.json": "4380ab26455ccee7e99eb59639b1adcde410ecd7ea8a5e3e46e03bcd7642cfe7",
     "docs/b18_baseline_vllm_manifest.json": "b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee",
     "docs/b18_baseline_vllm_summary.json": "03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083",
-    "docs/b18_speculative_ngram.md": "2ca5ac7f39d6aeb308a633b5f3845f824e2b8e318a907c5019d68a0f1e40a2a1",
-    "docs/b18_speculative_ngram_manifest.json": "bd696776dc918375c5b1ee0d60cf4236edd11f90b58e9efad5108677a9f0a526",
-    "docs/b18_speculative_ngram_summary.json": "20afec57737a504b2857fe3ae53f5d79a16770e7450fc619983eec2f34ff974c",
+    "docs/b18_speculative_ngram.md": "34b44f8b12f65d4be1ed8f4dbee4bfe39c4d74279b6ddcc9e8191dd3ec1c1a60",
+    "docs/b18_speculative_ngram_manifest.json": "7ccc2605d6997a5b38afa28937a0ef790dcaea4f909203deecc9b1c0f26be1a2",
+    "docs/b18_speculative_ngram_summary.json": "34963ad09372308e4ea4c3ea17444f67eff00233cd8f06ae42474a1d778f5445",
     "docs/b9_ollama_quant.md": "0722e6231d6f72fc4ad7351e47ea78ae0544d3f418ee0c5ca6a7c524960551b9",
     "docs/b9_q4_k_m_repeat0_manifest.json": "ed039e83c6e976a2c83f0d0f5a32962f46106638918ef7701f822d0b436fafa8",
     "docs/b9_q4_k_m_repeat0_summary.json": "5e85f2f9e9e18dd953b9b2b237d23b6a3cb87d7fc8270e4569a1a8f58aee6703",

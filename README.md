@@ -45,51 +45,50 @@ workload seeded via `prompts/mixed_seed.json` (version 0, seed 4242, ratio_short
 
 ## Experiments
 
-P0 (the product): **B1** workload probe (4 workloads, conc 4, ×50) · **B2** TTFT vs
-input length (512/2k/4k/8k, conc 1) · **B3** output-length sweep (32/128/256/512
-forced, conc 1, vLLM only) · **B5** concurrency sweep (1→32, 2 repeats, 60/cell) ·
-**B8** prefix-caching A/B (fresh server per arm, 2 repeats, conc 4, 60 measured, 3K
-prefix) · **B9** quantization sweep on Ollama (Q4_K_M / Q5_K_M / Q8_0, 2 repeats,
-50/cell, `num_parallel=1`, `num_ctx=4534`, `num_predict=128`) · **B16-lite** deterministic
-quality audit + 20-record human spot-check on B9 outputs (B1 summary audit
-only) · B17 (per Part 1 matrix). Speculative n-gram decoding is **B18 on
-vLLM**, gated on D6 syntax support; it is not an Ollama experiment. The owner has
-confirmed that B16-lite remains deterministic quality checks plus a human
-spot-check and B18 remains the vLLM n-gram speculative-decoding experiment;
-no experiment IDs were renumbered.
-P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failure.
+Sixteen standalone B proofs are complete as documented. B7 is merged into
+B8. B14 is not a separate experiment; cold start is manifest data, with
+recorded files for B1, B2, B3, and B6. Most proofs are measured runs.
+B10 is a measured reuse synthesis, B16-lite is a measured audit with no new
+inference run, and B17 is a theoretical cost calculator on measured
+throughput. Each linked doc records its setup, locks, caveats, and artifacts.
+
+| ID | Proof | Status | Headline / scope |
+|---|---|---|---|
+| B1 | [Prefill vs decode](docs/b1_prefill_vs_decode.md) + [label-fix addendum](docs/b1_classifier_label_fix.md) | measured | Short prompt and short answer reached 11.76 RPS; long answer was decode-bound at 0.311 RPS |
+| B2 | [TTFT scaling](docs/b2_ttft_scaling.md) | measured | Input-length sweep, 50 measured and 5 warmup per cell |
+| B3 | [Decode cost](docs/b3_decode_cost.md) | measured | Forced output-length sweep, 50 measured and 5 warmup per cell |
+| B4 | [Reasoning overhead](docs/b4_reasoning_overhead.md) | measured | Direct vs reasoning template on the same chat bank, model, and server |
+| B5 | [Concurrency sweep](docs/b5_concurrency.md) | measured | Above 4 concurrent users, vLLM clearly wins; Ollama queues above parallel 4 |
+| B6 | [Open-loop Poisson](docs/b6_open_loop.md) | measured | 4k RAG with prefix cache off failed even at 0.25 RPS, goodput 0, timeout 17.6% |
+| B8 | [Prefix cache A/B](docs/b8_prefix_cache.md) | measured | Shared-prefix TTFT fell from 3.1s to 0.106s with prefix cache on |
+| B9 | [Ollama quantization](docs/b9_ollama_quant.md) | measured | Q4_K_M was fastest with lowest VRAM and equal contains quality |
+| B10 | [System comparison](docs/b10_system_comparison.md) | measured reuse synthesis | Warm prompt-cache Ollama service p50 0.539s vs prefix-cache-off vLLM 8.993s; not a fresh same-session run |
+| B11 | [OOM boundary](docs/b11_oom_boundary.md) | measured | No OOM in the grid; 120s timeout boundary came first, 133 ok and 317 timeout |
+| B12 | [Chunked prefill](docs/b12_chunked_prefill.md) | measured | Batched-token budget 512 vs 2048 vs 8192, 50 measured per arm |
+| B13 | [Mixed batching](docs/b13_mixed_batching.md) | measured | Small and long requests together, 100 measured at concurrency 8 |
+| B15 | [JSON overhead](docs/b15_json_overhead.md) | measured | vLLM and Ollama JSON/free-text arms complete; cross-backend reading is not a pure engine comparison |
+| B16-lite | [Quality audit](docs/b16_lite_quality.md) | measured audit | Checker is reproducible, but exact-match 72/300 is not a semantic quality headline |
+| B17 | [Cost calculator](docs/b17_cost_calculator.md) | theoretical | Cost from B1 and B5 measured throughput; no GPU run |
+| B18 | [Speculative n-gram](docs/b18_speculative_ngram.md) | measured | Lookup 3 made decode faster, total only slightly better because the workload is prefill-heavy |
 
 ## Measured results
 
-> **B9 measured** on a Colab Tesla T4; see
-> [docs/b9_ollama_quant.md](docs/b9_ollama_quant.md). **B16-lite quality audit**
-> measured on B9 raw outputs plus B1 recorded summaries; see
-> [docs/b16_lite_quality.md](docs/b16_lite_quality.md). **B11 OOM-boundary**
-> grid measured on a Colab Tesla T4; see
-> [docs/b11_oom_boundary.md](docs/b11_oom_boundary.md). **B18 n-gram speculative**
-> measured on a Colab Tesla T4; see
-> [docs/b18_speculative_ngram.md](docs/b18_speculative_ngram.md). **B10 system comparison**
-> reuse synthesis from B9 Q4_K_M and B18 baseline; see
-> [docs/b10_system_comparison.md](docs/b10_system_comparison.md). Other rows remain TBD
-> until their measured runs are exported. Preliminary shakedown measurements
-> from a Colab Tesla T4 session are recorded in
-> [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);
-> they do not populate the B experiment table below.
+Selected numeric cells are below. Full tables, settings, and caveats are in
+the linked proof docs above. Preliminary shakedown measurements are recorded
+in [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);
+they do not populate this table.
 
 | experiment | cell | n | ttft p50/p95 | decode tps p50 | goodput | verdict |
 |---|---|---|---|---|---|---|
-| B1 | classifier | TBD | TBD | TBD | TBD | TBD |
-| B1 | rag | TBD | TBD | TBD | TBD | TBD |
-| B8 | prefix on/off Δ | TBD | TBD | — | TBD | TBD |
 | B9 | q4_k_m | 100 (2x50) | 0.104 / 0.155 s | 25.29 | 1.0 | Fastest, 4839 MiB, contains 100/100 |
 | B9 | q5_k_m | 100 (2x50) | 0.110 / 0.156 s | 22.43 | 1.0 | Decode -11.3% vs Q4, 5499 MiB, contains 100/100 |
 | B9 | q8_0 | 100 (2x50) | 0.112 / 0.159 s | 19.73 | 1.0 | Decode -22.0% vs Q4, 7833 MiB, contains 100/100 |
+| B10 | ollama q4_k_m reuse | 100 (2x50) | 0.104 / 0.155 s | 25.29 | 1.0 | Warm prompt-cache; service p50 0.539 s |
+| B10 | vllm awq reuse | 50 | 8.622 / 8.679 s | 29.75 | 0.0 | Prefix-cache off; service p50 8.993 s |
 | B11 | g0.85/0.92/0.96 x seq16/32/64 | 450 (9x50) | 63.301-71.906 / 84.231-92.887 s | 0.232 | 0.0 | No OOM; 133 ok, 317 timeout |
 | B18 | baseline | 50 | 8.622 / 8.679 s | 29.75 | 0.0 | Control; service p50 8.993 s |
 | B18 | lookup3 | 50 | 8.630 / 8.690 s | 38.07 | 0.0 | Decode TPS +28.0%, service -1.04% vs baseline |
 | B18 | lookup5 | 50 | 8.631 / 8.695 s | 25.61 | 0.0 | Decode TPS -13.9%, service +0.27% vs baseline |
-| B10 | ollama q4_k_m reuse | 100 (2x50) | 0.104 / 0.155 s | 25.29 | 1.0 | Warm prompt-cache; service p50 0.539 s |
-| B10 | vllm awq reuse | 50 | 8.622 / 8.679 s | 29.75 | 0.0 | Prefix-cache off; service p50 8.993 s |
 
 ## Verdict card (SIMULATED EXAMPLE — not measured data)
 
@@ -168,5 +167,5 @@ append-only raw records with SHA256 `SYNC_INDEX.json` (D28); environment capture
 
 ## Roadmap
 
-P1/P2 experiments (B6, B13, B15, B10, B11, B12, B18, B4) → calibrate simulators
-against measured cells → additional GPU classes → additional engines.
+Calibrate simulators against the measured cells, then add GPU classes
+and additional engines.

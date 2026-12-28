@@ -8,7 +8,7 @@
     "Summary input and output token totals count completed requests only.",
     "Quality denominator is completed requests. Exact-match failures contain the expected answer inside a full sentence.",
     "Manifest engine_config is empty; grid values are recorded in server_command and the experiment config.",
-    "Raw records and server logs are preserved in the three source bundles, not committed to \u3010entity-GitHub\u00a6canonical_name=GitHub\u3011.",
+    "Raw records and server logs are preserved in the three source bundles, not committed to GitHub.",
     "The operator ledger total line said 132 ok and 318 timeout; records and summaries prove 133 ok and 317 timeout."
   ],
   "config": {
@@ -18,7 +18,7 @@
   "date": "2026-12-28",
   "experiment_id": "b11_oom_boundary",
   "generated_files_sha256": {
-    "README.md": "91cba6bb877ccae1db9bbb826d07ed189776a29690b247da07e39329966245cd",
+    "README.md": "c8a347b166faa9e2d643575f781f1a5cde6cf423b2494f01f27dd76d72386a14",
     "docs/b11_g085_s16_vllm_manifest.json": "df5e4aca6164b6b3c3a91801285eb6f47e87278fd1b563da3a400d7420394439",
     "docs/b11_g085_s16_vllm_summary.json": "cb55fa69374de2e0298472f3461d6475c6e1f65c44567a38c8d22c557b4e1a71",
     "docs/b11_g085_s32_vllm_manifest.json": "14d0a83ee43c15deb28938ff4336e4064d8fa7cb1d9455801417778ebe901ad9",
@@ -37,8 +37,8 @@
     "docs/b11_g096_s32_vllm_summary.json": "5287a87108f7f6f322306779de59e310ae90dc89af63c6b0356b3e851ff867b1",
     "docs/b11_g096_s64_vllm_manifest.json": "724de09b55c79eac711d0b518ae0a835203b77cdda70734e41dbe3e10b24cf20",
     "docs/b11_g096_s64_vllm_summary.json": "d5609c6b71ae9d6581193962a96e989e06d84019d8dc648850967a321998c4ec",
-    "docs/b11_oom_boundary.md": "83dd1c3df1c649eeddaf1b1f0919253cabd51667a3b2837f539b7bef885ec5e5",
-    "docs/b11_oom_boundary_summary.json": "62faaab540c852349a63f0d6a0ba1ab7e5fdd32cd15f9a94d1e3cad356907c4d"
+    "docs/b11_oom_boundary.md": "ec6f8dd5cc0167acdf55bb362ce35766d47ab78f25f4480a79fedfebdcd2e41c",
+    "docs/b11_oom_boundary_summary.json": "0a3b1810474069bca2285b4c5d3f26917a51b8b9e2724fd29ef5e1a09462b12e"
   },
   "git_commit_before_b11": "b3a56cd5baf104ad226ae33c869dead96a4bac53",
   "ledger": {
