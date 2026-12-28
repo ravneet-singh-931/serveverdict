@@ -64,7 +64,9 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 > **B9 measured** on a Colab Tesla T4; see
 > [docs/b9_ollama_quant.md](docs/b9_ollama_quant.md). **B16-lite quality audit**
 > measured on B9 raw outputs plus B1 recorded summaries; see
-> [docs/b16_lite_quality.md](docs/b16_lite_quality.md). Other rows remain TBD
+> [docs/b16_lite_quality.md](docs/b16_lite_quality.md). **B11 OOM-boundary**
+> grid measured on a Colab Tesla T4; see
+> [docs/b11_oom_boundary.md](docs/b11_oom_boundary.md). Other rows remain TBD
 > until their measured runs are exported. Preliminary shakedown measurements
 > from a Colab Tesla T4 session are recorded in
 > [docs/shakedown_2026-12-26_ollama_vs_vllm.md](docs/shakedown_2026-12-26_ollama_vs_vllm.md);
@@ -78,6 +80,7 @@ P1: B6, B13, B15, B10. P2: B11, B12, B18, B4. P1/P2 cut first on time/GPU failur
 | B9 | q4_k_m | 100 (2x50) | 0.104 / 0.155 s | 25.29 | 1.0 | Fastest, 4839 MiB, contains 100/100 |
 | B9 | q5_k_m | 100 (2x50) | 0.110 / 0.156 s | 22.43 | 1.0 | Decode -11.3% vs Q4, 5499 MiB, contains 100/100 |
 | B9 | q8_0 | 100 (2x50) | 0.112 / 0.159 s | 19.73 | 1.0 | Decode -22.0% vs Q4, 7833 MiB, contains 100/100 |
+| B11 | g0.85/0.92/0.96 x seq16/32/64 | 450 (9x50) | 63.301-71.906 / 84.231-92.887 s | 0.232 | 0.0 | No OOM; 133 ok, 317 timeout |
 
 ## Verdict card (SIMULATED EXAMPLE — not measured data)
 

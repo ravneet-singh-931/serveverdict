@@ -1,0 +1,1219 @@
+{
+  "arms": [
+    {
+      "arm": 0,
+      "gpu_memory_utilization": 0.85,
+      "log": {
+        "available_kv_gib": 5.99,
+        "compilation_s": 34.08,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.5,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 46
+        },
+        "init_engine_s": 58.22,
+        "kv_tokens": 110592,
+        "kv_usage_pct": {
+          "max": 29.9,
+          "median": 16.7,
+          "min": 0.0,
+          "n": 46
+        },
+        "max_concurrency_x": 24.0,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 57.041139,
+        "prompt_tps": {
+          "max": 818.4,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 46
+        },
+        "running_reqs": {
+          "max": 9,
+          "median": 5.0,
+          "min": 0,
+          "n": 46
+        },
+        "waiting_reqs": {
+          "max": 14,
+          "median": 8.0,
+          "min": 0,
+          "n": 46
+        }
+      },
+      "max_num_seqs": 16,
+      "measured_ledger": {
+        "n_ok": 15,
+        "quality": "6/15",
+        "run_s": 481.8,
+        "timeout": 35
+      },
+      "records": {
+        "ok": 15,
+        "quality_pass": 6,
+        "timeout": 35,
+        "timeout_with_ttft": 26,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 10,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 3,
+            "timeout": 13
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 9
+          }
+        }
+      },
+      "run_id": "b11_g085_s16_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.85 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 5.99,
+        "gpu_after": "0 MiB, 73C",
+        "init_engine_s": 58.22,
+        "kv_tokens": 110592,
+        "max_concurrency": "24.00x",
+        "ready_s": 180.3,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.4298290950961193,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23179721174818013,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 61347,
+        "n_ok": 15,
+        "n_requests": 50,
+        "output_tokens_total": 166,
+        "quality_pass_rate": 0.4,
+        "rps": 0.0388399784725409,
+        "service_total_max": 118.625693254,
+        "service_total_p50": 97.76953535799998,
+        "service_total_p95": 116.16357690010004,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.7,
+        "ttft_max": 89.94806042999994,
+        "ttft_p50": 69.26473844400005,
+        "ttft_p95": 89.44177109119997
+      },
+      "timestamp_utc": "2026-12-28T07:12:39.794904+00:00"
+    },
+    {
+      "arm": 1,
+      "gpu_memory_utilization": 0.85,
+      "log": {
+        "available_kv_gib": 5.96,
+        "compilation_s": 33.25,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.0,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 58.08,
+        "kv_tokens": 109568,
+        "kv_usage_pct": {
+          "max": 28.2,
+          "median": 16.9,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 23.78,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 20.885505,
+        "prompt_tps": {
+          "max": 818.5,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 15,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 32,
+      "measured_ledger": {
+        "n_ok": 16,
+        "quality": "7/16",
+        "run_s": 482.4,
+        "timeout": 34
+      },
+      "records": {
+        "ok": 16,
+        "quality_pass": 7,
+        "timeout": 34,
+        "timeout_with_ttft": 25,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 11,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 3,
+            "timeout": 14
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 7
+          }
+        }
+      },
+      "run_id": "b11_g085_s32_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 32 --gpu-memory-utilization 0.85 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 5.96,
+        "gpu_after": "0 MiB, 72C",
+        "init_engine_s": 58.08,
+        "kv_tokens": 109568,
+        "max_concurrency": "23.78x",
+        "ready_s": 120.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.4481632020613544,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23198275968990262,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 65445,
+        "n_ok": 16,
+        "n_requests": 50,
+        "output_tokens_total": 173,
+        "quality_pass_rate": 0.4375,
+        "rps": 0.04144861984382468,
+        "service_total_max": 118.6641353519999,
+        "service_total_p50": 94.90701711550003,
+        "service_total_p95": 116.77434968249997,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.68,
+        "ttft_max": 92.80843280999989,
+        "ttft_p50": 69.06167291949998,
+        "ttft_p95": 90.93891322950003
+      },
+      "timestamp_utc": "2026-12-28T07:26:25.031761+00:00"
+    },
+    {
+      "arm": 2,
+      "gpu_memory_utilization": 0.85,
+      "log": {
+        "available_kv_gib": 5.95,
+        "compilation_s": 32.88,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.8,
+          "median": 0.95,
+          "min": 0.0,
+          "n": 46
+        },
+        "init_engine_s": 58.37,
+        "kv_tokens": 108544,
+        "kv_usage_pct": {
+          "max": 30.5,
+          "median": 16.15,
+          "min": 0.0,
+          "n": 46
+        },
+        "max_concurrency_x": 23.56,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 14.505975,
+        "prompt_tps": {
+          "max": 818.0,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 46
+        },
+        "running_reqs": {
+          "max": 9,
+          "median": 5.0,
+          "min": 0,
+          "n": 46
+        },
+        "waiting_reqs": {
+          "max": 15,
+          "median": 9.0,
+          "min": 0,
+          "n": 46
+        }
+      },
+      "max_num_seqs": 64,
+      "measured_ledger": {
+        "n_ok": 14,
+        "quality": "5/14",
+        "run_s": 482.1,
+        "timeout": 36
+      },
+      "records": {
+        "ok": 14,
+        "quality_pass": 5,
+        "timeout": 36,
+        "timeout_with_ttft": 27,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 11,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 1,
+            "timeout": 15
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 8
+          }
+        }
+      },
+      "run_id": "b11_g085_s64_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.85 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 5.95,
+        "gpu_after": "0 MiB, 73C",
+        "init_engine_s": 58.37,
+        "kv_tokens": 108544,
+        "max_concurrency": "23.56x",
+        "ready_s": 115.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.40637944876795506,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23186724180020613,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 57249,
+        "n_ok": 14,
+        "n_requests": 50,
+        "output_tokens_total": 157,
+        "quality_pass_rate": 0.35714285714285715,
+        "rps": 0.03623765785191956,
+        "service_total_max": 115.09821015399984,
+        "service_total_p50": 89.97810303200004,
+        "service_total_p95": 115.02392144729967,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.72,
+        "ttft_max": 89.20717182999988,
+        "ttft_p50": 64.83801242749996,
+        "ttft_p95": 87.26662351509981
+      },
+      "timestamp_utc": "2026-12-28T07:37:25.162909+00:00"
+    },
+    {
+      "arm": 3,
+      "gpu_memory_utilization": 0.92,
+      "log": {
+        "available_kv_gib": 7.79,
+        "compilation_s": 22.27,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.1,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 34.24,
+        "kv_tokens": 138240,
+        "kv_usage_pct": {
+          "max": 22.4,
+          "median": 11.9,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 30.0,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 20.850959,
+        "prompt_tps": {
+          "max": 818.1,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 15,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 16,
+      "measured_ledger": {
+        "n_ok": 14,
+        "quality": "5/14",
+        "run_s": 480.8,
+        "timeout": 36
+      },
+      "records": {
+        "ok": 14,
+        "quality_pass": 5,
+        "timeout": 36,
+        "timeout_with_ttft": 27,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 11,
+            "timeout": 12
+          },
+          "1": {
+            "ok": 1,
+            "timeout": 15
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 9
+          }
+        }
+      },
+      "run_id": "b11_g092_s16_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.92 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 7.79,
+        "gpu_after": "0 MiB, 73C",
+        "init_engine_s": 34.24,
+        "kv_tokens": 138240,
+        "max_concurrency": "30.00x",
+        "ready_s": 100.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.3984294189827899,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23155534892263147,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 57245,
+        "n_ok": 14,
+        "n_requests": 50,
+        "output_tokens_total": 154,
+        "quality_pass_rate": 0.35714285714285715,
+        "rps": 0.03622085627116272,
+        "service_total_max": 115.10980831999996,
+        "service_total_p50": 99.404193911,
+        "service_total_p95": 115.10850832129998,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.72,
+        "ttft_max": 93.64507024600016,
+        "ttft_p50": 66.30880050699989,
+        "ttft_p95": 90.75569460750008
+      },
+      "timestamp_utc": "2026-12-28T07:49:01.107494+00:00"
+    },
+    {
+      "arm": 4,
+      "gpu_memory_utilization": 0.92,
+      "log": {
+        "available_kv_gib": 7.77,
+        "compilation_s": 23.09,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.6,
+          "median": 0.9,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 36.69,
+        "kv_tokens": 137216,
+        "kv_usage_pct": {
+          "max": 21.0,
+          "median": 13.5,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 29.78,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 17.574688,
+        "prompt_tps": {
+          "max": 818.0,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 15,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 32,
+      "measured_ledger": {
+        "n_ok": 14,
+        "quality": "6/14",
+        "run_s": 481.2,
+        "timeout": 36
+      },
+      "records": {
+        "ok": 14,
+        "quality_pass": 6,
+        "timeout": 36,
+        "timeout_with_ttft": 27,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 10,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 2,
+            "timeout": 14
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 9
+          }
+        }
+      },
+      "run_id": "b11_g092_s32_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 32 --gpu-memory-utilization 0.92 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 7.77,
+        "gpu_after": "0 MiB, 72C",
+        "init_engine_s": 36.69,
+        "kv_tokens": 137216,
+        "max_concurrency": "29.78x",
+        "ready_s": 95.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.3829984813281694,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23196362116977703,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 57260,
+        "n_ok": 14,
+        "n_requests": 50,
+        "output_tokens_total": 148,
+        "quality_pass_rate": 0.42857142857142855,
+        "rps": 0.03622958607158359,
+        "service_total_max": 115.77717353600019,
+        "service_total_p50": 94.17622294050011,
+        "service_total_p95": 115.28279756299989,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.72,
+        "ttft_max": 89.86745769800018,
+        "ttft_p50": 70.61227706600016,
+        "ttft_p95": 89.40283682569982
+      },
+      "timestamp_utc": "2026-12-28T07:59:47.026636+00:00"
+    },
+    {
+      "arm": 5,
+      "gpu_memory_utilization": 0.92,
+      "log": {
+        "available_kv_gib": 7.53,
+        "compilation_s": 22.19,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.9,
+          "median": 0.9,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 36.94,
+        "kv_tokens": 136192,
+        "kv_usage_pct": {
+          "max": 24.2,
+          "median": 12.1,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 29.56,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 20.73936,
+        "prompt_tps": {
+          "max": 818.5,
+          "median": 408.6,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 14,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 64,
+      "measured_ledger": {
+        "n_ok": 16,
+        "quality": "8/16",
+        "run_s": 481.0,
+        "timeout": 34
+      },
+      "records": {
+        "ok": 16,
+        "quality_pass": 8,
+        "timeout": 34,
+        "timeout_with_ttft": 25,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 11,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 3,
+            "timeout": 14
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 7
+          }
+        }
+      },
+      "run_id": "b11_g092_s64_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.92 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 7.53,
+        "gpu_after": "0 MiB, 73C",
+        "init_engine_s": 36.94,
+        "kv_tokens": 136192,
+        "max_concurrency": "29.56x",
+        "ready_s": 100.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.4323281931494173,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23168551368823898,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 65460,
+        "n_ok": 16,
+        "n_requests": 50,
+        "output_tokens_total": 167,
+        "quality_pass_rate": 0.5,
+        "rps": 0.04142066521192022,
+        "service_total_max": 118.71815274599976,
+        "service_total_p50": 95.28499195600034,
+        "service_total_p95": 118.66507338824977,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.68,
+        "ttft_max": 92.80514356999993,
+        "ttft_p50": 67.5429919205003,
+        "ttft_p95": 92.75637884149978
+      },
+      "timestamp_utc": "2026-12-28T08:10:10.878615+00:00"
+    },
+    {
+      "arm": 6,
+      "gpu_memory_utilization": 0.96,
+      "log": {
+        "available_kv_gib": 8.37,
+        "compilation_s": 23.18,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.9,
+          "median": 0.9,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 36.01,
+        "kv_tokens": 138240,
+        "kv_usage_pct": {
+          "max": 22.4,
+          "median": 11.9,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 30.0,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 14.188699,
+        "prompt_tps": {
+          "max": 818.0,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 14,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 16,
+      "measured_ledger": {
+        "n_ok": 15,
+        "quality": "7/15",
+        "run_s": 481.3,
+        "timeout": 35
+      },
+      "records": {
+        "ok": 15,
+        "quality_pass": 7,
+        "timeout": 35,
+        "timeout_with_ttft": 26,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 10,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 3,
+            "timeout": 14
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 8
+          }
+        }
+      },
+      "run_id": "b11_g096_s16_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.96 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 8.37,
+        "gpu_after": "0 MiB, 72C",
+        "init_engine_s": 36.01,
+        "kv_tokens": 138240,
+        "max_concurrency": "30.00x",
+        "ready_s": 90.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.41412109325071406,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23161492079750345,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 61362,
+        "n_ok": 15,
+        "n_requests": 50,
+        "output_tokens_total": 160,
+        "quality_pass_rate": 0.4666666666666667,
+        "rps": 0.038823852492254445,
+        "service_total_max": 118.82675710900003,
+        "service_total_p50": 95.18713989600019,
+        "service_total_p95": 118.80877212520036,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.7,
+        "ttft_max": 92.93755057100043,
+        "ttft_p50": 63.301014442999985,
+        "ttft_p95": 92.88720874170049
+      },
+      "timestamp_utc": "2026-12-28T08:20:53.349625+00:00"
+    },
+    {
+      "arm": 7,
+      "gpu_memory_utilization": 0.96,
+      "log": {
+        "available_kv_gib": 8.35,
+        "compilation_s": 22.11,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.9,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 34.83,
+        "kv_tokens": 137216,
+        "kv_usage_pct": {
+          "max": 21.1,
+          "median": 12.0,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 29.78,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 22.27753,
+        "prompt_tps": {
+          "max": 818.1,
+          "median": 408.7,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 15,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 32,
+      "measured_ledger": {
+        "n_ok": 14,
+        "quality": "6/14",
+        "run_s": 481.6,
+        "timeout": 36
+      },
+      "records": {
+        "ok": 14,
+        "quality_pass": 6,
+        "timeout": 36,
+        "timeout_with_ttft": 27,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 10,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 2,
+            "timeout": 14
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 9
+          }
+        }
+      },
+      "run_id": "b11_g096_s32_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 32 --gpu-memory-utilization 0.96 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 8.35,
+        "gpu_after": "0 MiB, 72C",
+        "init_engine_s": 34.83,
+        "kv_tokens": 137216,
+        "max_concurrency": "29.78x",
+        "ready_s": 100.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.38320346815067496,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.23183537859717596,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 57260,
+        "n_ok": 14,
+        "n_requests": 50,
+        "output_tokens_total": 148,
+        "quality_pass_rate": 0.42857142857142855,
+        "rps": 0.03624897671695574,
+        "service_total_max": 115.014564909,
+        "service_total_p50": 92.2745737790001,
+        "service_total_p95": 111.86878481764965,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.72,
+        "ttft_max": 84.3016420920003,
+        "ttft_p50": 71.9060858329999,
+        "ttft_p95": 84.23069055550027
+      },
+      "timestamp_utc": "2026-12-28T08:31:26.840845+00:00"
+    },
+    {
+      "arm": 8,
+      "gpu_memory_utilization": 0.96,
+      "log": {
+        "available_kv_gib": 8.11,
+        "compilation_s": 23.42,
+        "error_keyword_counts": {
+          "aborted": 0,
+          "cuda error": 0,
+          "enginedead": 0,
+          "out of memory": 0,
+          "preempt": 0,
+          "traceback": 0
+        },
+        "generation_tps": {
+          "max": 2.0,
+          "median": 1.0,
+          "min": 0.0,
+          "n": 47
+        },
+        "init_engine_s": 38.01,
+        "kv_tokens": 136192,
+        "kv_usage_pct": {
+          "max": 21.3,
+          "median": 12.1,
+          "min": 0.0,
+          "n": 47
+        },
+        "max_concurrency_x": 29.56,
+        "model_loading_gib": 5.28,
+        "model_loading_s": 16.921152,
+        "prompt_tps": {
+          "max": 818.5,
+          "median": 408.6,
+          "min": 0.0,
+          "n": 47
+        },
+        "running_reqs": {
+          "max": 8,
+          "median": 5,
+          "min": 0,
+          "n": 47
+        },
+        "waiting_reqs": {
+          "max": 14,
+          "median": 9,
+          "min": 0,
+          "n": 47
+        }
+      },
+      "max_num_seqs": 64,
+      "measured_ledger": {
+        "n_ok": 15,
+        "quality": "6/15",
+        "run_s": 481.1,
+        "timeout": 35
+      },
+      "records": {
+        "ok": 15,
+        "quality_pass": 6,
+        "timeout": 35,
+        "timeout_with_ttft": 26,
+        "timeout_without_ttft": 9,
+        "warmup_ok": 10,
+        "waves": {
+          "0": {
+            "ok": 10,
+            "timeout": 13
+          },
+          "1": {
+            "ok": 3,
+            "timeout": 14
+          },
+          "2": {
+            "ok": 2,
+            "timeout": 8
+          }
+        }
+      },
+      "run_id": "b11_g096_s64_vllm",
+      "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 64 --gpu-memory-utilization 0.96 --seed 42 --host 127.0.0.1 --port 8000",
+      "startup_ledger": {
+        "available_kv_gib": 8.11,
+        "gpu_after": "0 MiB, 72C",
+        "init_engine_s": 38.01,
+        "kv_tokens": 136192,
+        "max_concurrency": "29.56x",
+        "ready_s": 95.0,
+        "smoke": "pass"
+      },
+      "summary": {
+        "aggregate_tps": 0.4115392215576372,
+        "confidence_label": "measured",
+        "decode_tps_p50": 0.2316879261821807,
+        "error_rate": 0.0,
+        "goodput": 0.0,
+        "input_tokens_total": 61343,
+        "n_ok": 15,
+        "n_requests": 50,
+        "output_tokens_total": 159,
+        "quality_pass_rate": 0.4,
+        "rps": 0.03882445486392804,
+        "service_total_max": 116.2917177270001,
+        "service_total_p50": 97.82979268599956,
+        "service_total_p95": 115.39664879909988,
+        "shed_rate": 0.0,
+        "timeout_rate": 0.7,
+        "ttft_max": 89.96407396199993,
+        "ttft_p50": 69.31447991599998,
+        "ttft_p95": 89.39486633770002
+      },
+      "timestamp_utc": "2026-12-28T08:41:50.969645+00:00"
+    }
+  ],
+  "backend": "vllm",
+  "caveats": [
+    "No OOM boundary was reached. The observed boundary was the 120s client timeout.",
+    "Latency percentiles are over completed requests only; timeout records are excluded.",
+    "Client concurrency was 16 and logged running requests never exceeded 9, so max_num_seqs 32 and 64 did not bind.",
+    "One repeat per arm; small ok-count differences between arms are not ranked.",
+    "Timeout input_tokens are tokenizer_fallback word counts from len(prompt.split()), not engine token counts.",
+    "Summary input and output token totals count completed requests only.",
+    "Quality denominator is completed requests. Exact-match failures contain the expected answer inside a full sentence.",
+    "Manifest engine_config is empty; grid values are recorded in server_command and the experiment config.",
+    "Raw records and server logs are preserved in the three source bundles, not committed to \u3010entity-GitHub\u00a6canonical_name=GitHub\u3011.",
+    "The operator ledger total line said 132 ok and 318 timeout; records and summaries prove 133 ok and 317 timeout."
+  ],
+  "confidence_label": "measured",
+  "date": "2026-12-28",
+  "experiment_id": "b11_oom_boundary",
+  "groups": [
+    {
+      "arms": 3,
+      "gpu_memory_utilization": 0.85,
+      "kv_tokens_by_max_num_seqs": {
+        "16": 110592,
+        "32": 109568,
+        "64": 108544
+      },
+      "measured_requests": 150,
+      "ok": 45,
+      "quality_pass": 18,
+      "timeout": 105
+    },
+    {
+      "arms": 3,
+      "gpu_memory_utilization": 0.92,
+      "kv_tokens_by_max_num_seqs": {
+        "16": 138240,
+        "32": 137216,
+        "64": 136192
+      },
+      "measured_requests": 150,
+      "ok": 44,
+      "quality_pass": 19,
+      "timeout": 106
+    },
+    {
+      "arms": 3,
+      "gpu_memory_utilization": 0.96,
+      "kv_tokens_by_max_num_seqs": {
+        "16": 138240,
+        "32": 137216,
+        "64": 136192
+      },
+      "measured_requests": 150,
+      "ok": 44,
+      "quality_pass": 19,
+      "timeout": 106
+    }
+  ],
+  "operator_locks": {
+    "backend": "vllm",
+    "client_concurrency": 16,
+    "cuda": "13.0",
+    "driver": "580.82.07",
+    "dtype": "float16",
+    "enable_chunked_prefill": true,
+    "enable_prefix_caching": false,
+    "fresh_colab_pip_freeze_sha256_ledger_recorded": "c8ab914246bbda367666a253b3f3ad515a3a8896d66e58ba33edab42933f4aae",
+    "gpu_name": "Tesla T4",
+    "grid_gpu_memory_utilization": [
+      0.85,
+      0.92,
+      0.96
+    ],
+    "grid_max_num_seqs": [
+      16,
+      32,
+      64
+    ],
+    "manifest_pip_freeze_hash": "bbc817026656afb230f36fa3109ff35caeb4deaaf222754e759ecc450e59aff5",
+    "max_model_len": 4608,
+    "max_num_batched_tokens": 2048,
+    "max_tokens": 128,
+    "measured_per_arm": 50,
+    "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "quantization": "awq",
+    "repeat_index": 0,
+    "schedule": "closed_loop",
+    "seed": 42,
+    "slo_snapshot": {
+      "agent_json": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 6.0,
+        "ttft_max_s": 2.0
+      },
+      "chat_long_output": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 20.0,
+        "ttft_max_s": 2.0
+      },
+      "classifier": {
+        "decode_tps_min": null,
+        "total_max_s": 2.0,
+        "ttft_max_s": 1.0
+      },
+      "error_rate_max": 0.01,
+      "rag": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 15.0,
+        "ttft_max_s": 5.0
+      },
+      "slo_version": 0
+    },
+    "temperature": 0.0,
+    "timeout_s": 120,
+    "tokenizer_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "torch_ledger_recorded": "2.14.0+cu130",
+    "vllm_version_ledger_recorded": "0.36.0",
+    "vram_total_mb": 15360,
+    "warmup_per_arm": 10,
+    "workload": "rag_long_input",
+    "workload_config": {
+      "description": "Retrieval-augmented QA with long document prefix",
+      "force_length": false,
+      "input_target_tokens": 4150,
+      "item_bank": "prompts/questions_rag.jsonl",
+      "max_tokens": 128,
+      "min_tokens": null,
+      "prefix_file": "prompts/rag_prefix_4k.txt",
+      "quality_required": true,
+      "slo_key": "rag",
+      "temperature": 0.0,
+      "template_id": "rag",
+      "workload_id": "rag_long_input"
+    }
+  },
+  "quality": {
+    "by_item": [
+      {
+        "item_id": "rag-001",
+        "n": 108,
+        "ok": 16,
+        "quality_pass": 0,
+        "timeout": 92
+      },
+      {
+        "item_id": "rag-002",
+        "n": 117,
+        "ok": 38,
+        "quality_pass": 0,
+        "timeout": 79
+      },
+      {
+        "item_id": "rag-003",
+        "n": 117,
+        "ok": 23,
+        "quality_pass": 0,
+        "timeout": 94
+      },
+      {
+        "item_id": "rag-004",
+        "n": 108,
+        "ok": 56,
+        "quality_pass": 56,
+        "timeout": 52
+      }
+    ],
+    "completed": 133,
+    "exact_match_fail": 77,
+    "exact_match_fail_candidate_contains_expected": 77,
+    "pass": 56
+  },
+  "totals": {
+    "arms": 9,
+    "input_tokens_ok_total": 543971,
+    "measured_requests": 450,
+    "ok": 133,
+    "output_tokens_ok_total": 1432,
+    "quality_pass": 56,
+    "timeout": 317,
+    "timeout_with_ttft": 236,
+    "timeout_without_ttft": 81,
+    "warmup_ok": 90
+  },
+  "waves": {
+    "0": {
+      "ok": 94,
+      "timeout": 116
+    },
+    "1": {
+      "ok": 21,
+      "timeout": 127
+    },
+    "2": {
+      "ok": 18,
+      "timeout": 74
+    }
+  },
+  "workload": "rag_long_input"
+}

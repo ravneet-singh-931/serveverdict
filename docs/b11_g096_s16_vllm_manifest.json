@@ -1,0 +1,73 @@
+{
+  "run_id": "b11_g096_s16_vllm",
+  "experiment_id": "b11_oom_boundary",
+  "timestamp_utc": "2026-12-28T08:20:53.349625+00:00",
+  "git_commit": "b3a56cd5baf104ad226ae33c869dead96a4bac53",
+  "hardware_class": "t4_16gb",
+  "gpu_name": "Tesla T4",
+  "vram_total_mb": 15360,
+  "driver": "580.82.07",
+  "cuda": "13.0",
+  "software_versions": {
+    "serveverdict": "0.1.0"
+  },
+  "pip_freeze_hash": "bbc817026656afb230f36fa3109ff35caeb4deaaf222754e759ecc450e59aff5",
+  "smoke_ref": null,
+  "backend": "vllm",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "tokenizer_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+  "dataset_hash": null,
+  "server_command": "vllm serve Qwen/Qwen2.5-7B-Instruct-AWQ --revision b25037543e9394b818fdfca67ab2a00ecc7dd641 --dtype float16 --quantization awq --enable-chunked-prefill --disable-prefix-caching --max-model-len 4608 --max-num-batched-tokens 2048 --max-num-seqs 16 --gpu-memory-utilization 0.96 --seed 42 --host 127.0.0.1 --port 8000",
+  "engine_config": {},
+  "workload_config": {
+    "workload_id": "rag_long_input",
+    "slo_key": "rag",
+    "description": "Retrieval-augmented QA with long document prefix",
+    "item_bank": "prompts/questions_rag.jsonl",
+    "prefix_file": "prompts/rag_prefix_4k.txt",
+    "template_id": "rag",
+    "input_target_tokens": 4150,
+    "max_tokens": 128,
+    "min_tokens": null,
+    "temperature": 0.0,
+    "quality_required": true,
+    "force_length": false
+  },
+  "slo_version": 0,
+  "slo_snapshot": {
+    "slo_version": 0,
+    "error_rate_max": 0.01,
+    "classifier": {
+      "ttft_max_s": 1.0,
+      "total_max_s": 2.0,
+      "decode_tps_min": null
+    },
+    "agent_json": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 6.0,
+      "decode_tps_min": 15.0
+    },
+    "chat_long_output": {
+      "ttft_max_s": 2.0,
+      "total_max_s": 20.0,
+      "decode_tps_min": 15.0
+    },
+    "rag": {
+      "ttft_max_s": 5.0,
+      "total_max_s": 15.0,
+      "decode_tps_min": 15.0
+    }
+  },
+  "n_requests": 50,
+  "warmup": 10,
+  "seed": 42,
+  "repeat_index": 0,
+  "arm_order_index": 6,
+  "cold_start": {},
+  "metrics_pre_ref": null,
+  "metrics_post_ref": null,
+  "output_len_compliance": null,
+  "kernel_path_note": "T4 AWQ slower dequant path; no Marlin",
+  "notes": null
+}

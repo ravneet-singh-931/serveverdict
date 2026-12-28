@@ -1,0 +1,253 @@
+{
+  "caveats": [
+    "No OOM boundary was reached. The observed boundary was the 120s client timeout.",
+    "Latency percentiles are over completed requests only; timeout records are excluded.",
+    "Client concurrency was 16 and logged running requests never exceeded 9, so max_num_seqs 32 and 64 did not bind.",
+    "One repeat per arm; small ok-count differences between arms are not ranked.",
+    "Timeout input_tokens are tokenizer_fallback word counts from len(prompt.split()), not engine token counts.",
+    "Summary input and output token totals count completed requests only.",
+    "Quality denominator is completed requests. Exact-match failures contain the expected answer inside a full sentence.",
+    "Manifest engine_config is empty; grid values are recorded in server_command and the experiment config.",
+    "Raw records and server logs are preserved in the three source bundles, not committed to \u3010entity-GitHub\u00a6canonical_name=GitHub\u3011.",
+    "The operator ledger total line said 132 ok and 318 timeout; records and summaries prove 133 ok and 317 timeout."
+  ],
+  "config": {
+    "path": "configs/experiments/b11_oom_boundary.yaml",
+    "sha256": "cc06159599ed6a56fe407050949793d460aa6d4714467cd9dfe7f1c1e7fb14b9"
+  },
+  "date": "2026-12-28",
+  "experiment_id": "b11_oom_boundary",
+  "generated_files_sha256": {
+    "README.md": "91cba6bb877ccae1db9bbb826d07ed189776a29690b247da07e39329966245cd",
+    "docs/b11_g085_s16_vllm_manifest.json": "df5e4aca6164b6b3c3a91801285eb6f47e87278fd1b563da3a400d7420394439",
+    "docs/b11_g085_s16_vllm_summary.json": "cb55fa69374de2e0298472f3461d6475c6e1f65c44567a38c8d22c557b4e1a71",
+    "docs/b11_g085_s32_vllm_manifest.json": "14d0a83ee43c15deb28938ff4336e4064d8fa7cb1d9455801417778ebe901ad9",
+    "docs/b11_g085_s32_vllm_summary.json": "03b9e8cdcf9e9a912ce7fee0a2a78f59acc951228611dac45e24d700927f0c84",
+    "docs/b11_g085_s64_vllm_manifest.json": "66f364496c24ef9dd8a6226c1998bbfe3b8c273b292c702201bc26f8dedc6149",
+    "docs/b11_g085_s64_vllm_summary.json": "ee6a4ffbd4f23588cb1b9ff8a651e05bac21d8b9a0e312d38ee4bfcecc5ffd0b",
+    "docs/b11_g092_s16_vllm_manifest.json": "786d717cbcbed98ea90bb7460b321d566f197d5b5b9c46ab831fb2574944c496",
+    "docs/b11_g092_s16_vllm_summary.json": "0fa70b19a12deda38059c6c38f384b3ea3cec6f5bab36fc0714e94f644648bc5",
+    "docs/b11_g092_s32_vllm_manifest.json": "8c020e5b2ac630735addfb382b0877ae9a66f02e1e0c5d837a7b70ba2e04be5e",
+    "docs/b11_g092_s32_vllm_summary.json": "90aa2f0709811f3cda0b85380b060bcc2fb285578e537accdc59d088ae4fe33d",
+    "docs/b11_g092_s64_vllm_manifest.json": "4706770a05c2c31416c1803eb1d112a3a73cb6c4711515e3850d246afdd956bb",
+    "docs/b11_g092_s64_vllm_summary.json": "85bd4ca7bec7b6f572e85a6c4b6a746f373b81f3ed1cb7493dd0234c081188e2",
+    "docs/b11_g096_s16_vllm_manifest.json": "f6408067ad5a3abf6446fa08740f2bb81d57719a7b0a6518c1e45d09992d6677",
+    "docs/b11_g096_s16_vllm_summary.json": "fbd1390079b1170d37e7b0d87ad808462b72d3fa24cc81aa40880dcb46ecf259",
+    "docs/b11_g096_s32_vllm_manifest.json": "91d32bf9aa361323c65f823000c1eea9541e694f85575ecfa3cb48b7832400ba",
+    "docs/b11_g096_s32_vllm_summary.json": "5287a87108f7f6f322306779de59e310ae90dc89af63c6b0356b3e851ff867b1",
+    "docs/b11_g096_s64_vllm_manifest.json": "724de09b55c79eac711d0b518ae0a835203b77cdda70734e41dbe3e10b24cf20",
+    "docs/b11_g096_s64_vllm_summary.json": "d5609c6b71ae9d6581193962a96e989e06d84019d8dc648850967a321998c4ec",
+    "docs/b11_oom_boundary.md": "83dd1c3df1c649eeddaf1b1f0919253cabd51667a3b2837f539b7bef885ec5e5",
+    "docs/b11_oom_boundary_summary.json": "62faaab540c852349a63f0d6a0ba1ab7e5fdd32cd15f9a94d1e3cad356907c4d"
+  },
+  "git_commit_before_b11": "b3a56cd5baf104ad226ae33c869dead96a4bac53",
+  "ledger": {
+    "correction": "Ledger total line 132 ok / 318 timeout was wrong; records prove 133 ok / 317 timeout.",
+    "path_in_bundles": "docs/b11_oom_boundary_ledger.md",
+    "sha256_final_bundle_copy": "2f6eb1db23175be73f60758057bd24a8f1386875a92feb021b1f7537403bdf70"
+  },
+  "manifest_self_hash_note": "This manifest does not include its own SHA256.",
+  "operator_locks": {
+    "backend": "vllm",
+    "client_concurrency": 16,
+    "cuda": "13.0",
+    "driver": "580.82.07",
+    "dtype": "float16",
+    "enable_chunked_prefill": true,
+    "enable_prefix_caching": false,
+    "fresh_colab_pip_freeze_sha256_ledger_recorded": "c8ab914246bbda367666a253b3f3ad515a3a8896d66e58ba33edab42933f4aae",
+    "gpu_name": "Tesla T4",
+    "grid_gpu_memory_utilization": [
+      0.85,
+      0.92,
+      0.96
+    ],
+    "grid_max_num_seqs": [
+      16,
+      32,
+      64
+    ],
+    "manifest_pip_freeze_hash": "bbc817026656afb230f36fa3109ff35caeb4deaaf222754e759ecc450e59aff5",
+    "max_model_len": 4608,
+    "max_num_batched_tokens": 2048,
+    "max_tokens": 128,
+    "measured_per_arm": 50,
+    "model_id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "model_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "quantization": "awq",
+    "repeat_index": 0,
+    "schedule": "closed_loop",
+    "seed": 42,
+    "slo_snapshot": {
+      "agent_json": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 6.0,
+        "ttft_max_s": 2.0
+      },
+      "chat_long_output": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 20.0,
+        "ttft_max_s": 2.0
+      },
+      "classifier": {
+        "decode_tps_min": null,
+        "total_max_s": 2.0,
+        "ttft_max_s": 1.0
+      },
+      "error_rate_max": 0.01,
+      "rag": {
+        "decode_tps_min": 15.0,
+        "total_max_s": 15.0,
+        "ttft_max_s": 5.0
+      },
+      "slo_version": 0
+    },
+    "temperature": 0.0,
+    "timeout_s": 120,
+    "tokenizer_revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "torch_ledger_recorded": "2.14.0+cu130",
+    "vllm_version_ledger_recorded": "0.36.0",
+    "vram_total_mb": 15360,
+    "warmup_per_arm": 10,
+    "workload": "rag_long_input",
+    "workload_config": {
+      "description": "Retrieval-augmented QA with long document prefix",
+      "force_length": false,
+      "input_target_tokens": 4150,
+      "item_bank": "prompts/questions_rag.jsonl",
+      "max_tokens": 128,
+      "min_tokens": null,
+      "prefix_file": "prompts/rag_prefix_4k.txt",
+      "quality_required": true,
+      "slo_key": "rag",
+      "temperature": 0.0,
+      "template_id": "rag",
+      "workload_id": "rag_long_input"
+    }
+  },
+  "raw_records_note": "Raw records, warmup records and server logs remain in the three source bundles; hashes above identify them.",
+  "source_arms": [
+    {
+      "run_id": "b11_g085_s16_vllm",
+      "source_file_sha256": {
+        "logs/b11_g085_s16_vllm_server.log": "b80db0d67a877f717d8e25c91d065ce72e1956a9d07f9337a0a57bebf4a6e90c",
+        "results/b11_g085_s16_vllm/manifest.json": "df5e4aca6164b6b3c3a91801285eb6f47e87278fd1b563da3a400d7420394439",
+        "results/b11_g085_s16_vllm/records.raw.jsonl": "7f1a274926fbaf955b60f7668565adb19f9624f28c61f553ac71e26d5601daed",
+        "results/b11_g085_s16_vllm/summaries.json": "cb55fa69374de2e0298472f3461d6475c6e1f65c44567a38c8d22c557b4e1a71",
+        "results/b11_g085_s16_vllm/warmup_records.raw.jsonl": "8302b67028977a896bd6709161d6942970bf516cd687b8f1fc8cf6ee1897a25c"
+      }
+    },
+    {
+      "run_id": "b11_g085_s32_vllm",
+      "source_file_sha256": {
+        "logs/b11_g085_s32_vllm_server.log": "82490e3e1460d44d6328909915ff316b005f5ddc1f875821019ff055016ed3e9",
+        "results/b11_g085_s32_vllm/manifest.json": "14d0a83ee43c15deb28938ff4336e4064d8fa7cb1d9455801417778ebe901ad9",
+        "results/b11_g085_s32_vllm/records.raw.jsonl": "1c5495ff8c27e5e1112ad15bddb79d3fd3c846fa7bdfd06adc77c3473be6d39a",
+        "results/b11_g085_s32_vllm/summaries.json": "03b9e8cdcf9e9a912ce7fee0a2a78f59acc951228611dac45e24d700927f0c84",
+        "results/b11_g085_s32_vllm/warmup_records.raw.jsonl": "a688d1763d413c8b8d7b5fb49456c5398702e90f68a9cd74e0d0642c99f47045"
+      }
+    },
+    {
+      "run_id": "b11_g085_s64_vllm",
+      "source_file_sha256": {
+        "logs/b11_g085_s64_vllm_server.log": "a05cf23c0affc7f402bdc1cb7d809db40df6ebe75af5c7e336799d5a989ef329",
+        "results/b11_g085_s64_vllm/manifest.json": "66f364496c24ef9dd8a6226c1998bbfe3b8c273b292c702201bc26f8dedc6149",
+        "results/b11_g085_s64_vllm/records.raw.jsonl": "b2cea9062f40cf2770016be8824f1309143194449657b352549bf55b2c7a0734",
+        "results/b11_g085_s64_vllm/summaries.json": "ee6a4ffbd4f23588cb1b9ff8a651e05bac21d8b9a0e312d38ee4bfcecc5ffd0b",
+        "results/b11_g085_s64_vllm/warmup_records.raw.jsonl": "3c04747a5e064ee9d6422db329f121b3ccc800c435a9f5d9081861f3999ac707"
+      }
+    },
+    {
+      "run_id": "b11_g092_s16_vllm",
+      "source_file_sha256": {
+        "logs/b11_g092_s16_vllm_server.log": "253eb49cdb1ca695c43e767766c4a3ea3662638cd506ac6c7c781c0a23c1a8b7",
+        "results/b11_g092_s16_vllm/manifest.json": "786d717cbcbed98ea90bb7460b321d566f197d5b5b9c46ab831fb2574944c496",
+        "results/b11_g092_s16_vllm/records.raw.jsonl": "e8fe92063044d534707c7055514ca51457b25f6cad2d73d4fb9df21d1e00120d",
+        "results/b11_g092_s16_vllm/summaries.json": "0fa70b19a12deda38059c6c38f384b3ea3cec6f5bab36fc0714e94f644648bc5",
+        "results/b11_g092_s16_vllm/warmup_records.raw.jsonl": "06394c4ce08cef7908ce86884f547f760399b56cfd41fcec512bb0a3db291021"
+      }
+    },
+    {
+      "run_id": "b11_g092_s32_vllm",
+      "source_file_sha256": {
+        "logs/b11_g092_s32_vllm_server.log": "fc737b114cf5688e34cd304d23df709f117d261574bc45fd91e4546d896f6e3f",
+        "results/b11_g092_s32_vllm/manifest.json": "8c020e5b2ac630735addfb382b0877ae9a66f02e1e0c5d837a7b70ba2e04be5e",
+        "results/b11_g092_s32_vllm/records.raw.jsonl": "537f61f9e363e2b0875f9e9b7c9352300686a64c3f62183515e0d1c066a081c8",
+        "results/b11_g092_s32_vllm/summaries.json": "90aa2f0709811f3cda0b85380b060bcc2fb285578e537accdc59d088ae4fe33d",
+        "results/b11_g092_s32_vllm/warmup_records.raw.jsonl": "5981d73a376f9bdde6ef541f04de85931e0f0b2d209cd091fb470cc7da489d1f"
+      }
+    },
+    {
+      "run_id": "b11_g092_s64_vllm",
+      "source_file_sha256": {
+        "logs/b11_g092_s64_vllm_server.log": "04ddddd662341340609d6cb601902781cd160b31f500b05690d1662e6f6b8ace",
+        "results/b11_g092_s64_vllm/manifest.json": "4706770a05c2c31416c1803eb1d112a3a73cb6c4711515e3850d246afdd956bb",
+        "results/b11_g092_s64_vllm/records.raw.jsonl": "873ca57c8946ffb0e8d2e55f75a6b30b9a98eb8ac58309749c05062ecbb9c8fe",
+        "results/b11_g092_s64_vllm/summaries.json": "85bd4ca7bec7b6f572e85a6c4b6a746f373b81f3ed1cb7493dd0234c081188e2",
+        "results/b11_g092_s64_vllm/warmup_records.raw.jsonl": "1d160855aa28b16979c300c4ef728a155f8b59087941fa83ac434e3779137140"
+      }
+    },
+    {
+      "run_id": "b11_g096_s16_vllm",
+      "source_file_sha256": {
+        "logs/b11_g096_s16_vllm_server.log": "bee0e7d2532a8c38abddc2f03d01fb10b34b808f190c534607c33065b8ff4c39",
+        "results/b11_g096_s16_vllm/manifest.json": "f6408067ad5a3abf6446fa08740f2bb81d57719a7b0a6518c1e45d09992d6677",
+        "results/b11_g096_s16_vllm/records.raw.jsonl": "00a8815a5ccf077ab08b06d61232f5f83e20f670ca341340e42aaf1fde8983b8",
+        "results/b11_g096_s16_vllm/summaries.json": "fbd1390079b1170d37e7b0d87ad808462b72d3fa24cc81aa40880dcb46ecf259",
+        "results/b11_g096_s16_vllm/warmup_records.raw.jsonl": "5536ee386bbe0cb63260e905ae9741fbf77971883661cf95596defec64ab733c"
+      }
+    },
+    {
+      "run_id": "b11_g096_s32_vllm",
+      "source_file_sha256": {
+        "logs/b11_g096_s32_vllm_server.log": "4f01380472c9315bb8ccb5de39d334786a8b7dbeee1894361a821a83b1aa9a27",
+        "results/b11_g096_s32_vllm/manifest.json": "91d32bf9aa361323c65f823000c1eea9541e694f85575ecfa3cb48b7832400ba",
+        "results/b11_g096_s32_vllm/records.raw.jsonl": "7a99ffd7516864103218a1ad1eaab4200a2a51566ac197713b0a3678472f83b5",
+        "results/b11_g096_s32_vllm/summaries.json": "5287a87108f7f6f322306779de59e310ae90dc89af63c6b0356b3e851ff867b1",
+        "results/b11_g096_s32_vllm/warmup_records.raw.jsonl": "18c8928caa43d75058832d5b380196d58d6c9eb9ffde3932ad91bb4bd4ecaf4d"
+      }
+    },
+    {
+      "run_id": "b11_g096_s64_vllm",
+      "source_file_sha256": {
+        "logs/b11_g096_s64_vllm_server.log": "3753212c5e32bd3c69f6522908feb81a09139daf74059cee2afbe8dc5c49c0a6",
+        "results/b11_g096_s64_vllm/manifest.json": "724de09b55c79eac711d0b518ae0a835203b77cdda70734e41dbe3e10b24cf20",
+        "results/b11_g096_s64_vllm/records.raw.jsonl": "c8994ae6718e979e4d745da5468ab4badf8f81178ecd2faf351e08e9efc1d921",
+        "results/b11_g096_s64_vllm/summaries.json": "d5609c6b71ae9d6581193962a96e989e06d84019d8dc648850967a321998c4ec",
+        "results/b11_g096_s64_vllm/warmup_records.raw.jsonl": "daa4a5c4c424f3d2236e1647981ef39b6cefd73aecd05ed8d27eb9f08b2a55dc"
+      }
+    }
+  ],
+  "source_bundles": [
+    {
+      "bytes": 57848,
+      "file": "b11_bundle_g085.zip",
+      "files": 16,
+      "sha256": "8c65f2d6f4c7b5a32c3ad3a1b005f5c73af618d57e1f17b6606a58a74c99096e"
+    },
+    {
+      "bytes": 57749,
+      "file": "b11_bundle_g092.zip",
+      "files": 16,
+      "sha256": "4b9df47809b35cbf647968837ab646489f21aa159b01cad8aeb1c98d31ecae3e"
+    },
+    {
+      "bytes": 58222,
+      "file": "b11_bundle_g096.zip",
+      "files": 16,
+      "sha256": "2a96fa797b7d344096af78a2223ca80607f84b7482a857374041670f4f4e551d"
+    }
+  ],
+  "totals": {
+    "arms": 9,
+    "input_tokens_ok_total": 543971,
+    "measured_requests": 450,
+    "ok": 133,
+    "output_tokens_ok_total": 1432,
+    "quality_pass": 56,
+    "timeout": 317,
+    "timeout_with_ttft": 236,
+    "timeout_without_ttft": 81,
+    "warmup_ok": 90
+  }
+}
