@@ -7,4 +7,4 @@ workload). The P0 target of 190 items is not represented as complete.
 `rag_prefix_8k.txt` are generated artifacts, not hand-written placeholders. Build them
 with a real model tokenizer using `python scripts/build_prompts.py prefixes`; then run
 `python scripts/build_prompts.py check`. Stub builds are refused by default and fail
-integrity checks. Until that build exists, prefix-dependent real runs must remain blocked.
+integrity checks. Prefix files and `prefix_build_report.json` are committed; run `python scripts/build_prompts.py check` to verify them.

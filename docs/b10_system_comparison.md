@@ -119,10 +119,10 @@ Ye verdict cold unique prompts, high concurrency, prefix-cache-on vLLM, ya alag 
 | `docs/b9_q4_k_m_repeat1_manifest.json` | `a966cc7592f388f32a51d3cb4985d80903fa0d35d5796f95e044537ae032ffe5` |
 | `docs/b16_lite_quality.md` | `22c4a9ce014cc52861915e6d3fefb045a3b3609dad48b90cde8adbc7c9292da0` |
 | `docs/b16_lite_quality_summary.json` | `4380ab26455ccee7e99eb59639b1adcde410ecd7ea8a5e3e46e03bcd7642cfe7` |
-| `docs/b16_lite_quality_manifest.json` | `22725019f18c61adc77a7d8a8f73571a4a6f7bb467017abb7fafbfd70abb6943` |
+| `docs/b16_lite_quality_manifest.json` | `f24ac2b998de42bca0a87e547d25f5e6cbf1737ee6b9357b6219842c77cf8d4e` |
 | `docs/b18_speculative_ngram.md` | `34b44f8b12f65d4be1ed8f4dbee4bfe39c4d74279b6ddcc9e8191dd3ec1c1a60` |
 | `docs/b18_speculative_ngram_summary.json` | `34963ad09372308e4ea4c3ea17444f67eff00233cd8f06ae42474a1d778f5445` |
-| `docs/b18_speculative_ngram_manifest.json` | `7ccc2605d6997a5b38afa28937a0ef790dcaea4f909203deecc9b1c0f26be1a2` |
+| `docs/b18_speculative_ngram_manifest.json` | `26c38e9dba28e88af01b6c29ea0850aa2b2b2ccaff82f7f330c1fbe685c80632` |
 | `docs/b18_baseline_vllm_summary.json` | `03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083` |
 | `docs/b18_baseline_vllm_manifest.json` | `b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee` |
 

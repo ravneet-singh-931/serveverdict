@@ -28,3 +28,9 @@
 Engine/version pins, model and tokenizer revisions, local Ollama tags, n-gram speculative
 syntax, vLLM metric names, and actual prefix-cache/chunked-prefill behavior remain
 `TODO_VERIFY_DAY1`. Record observed values in a smoke manifest before GPU experiments.
+
+## Current status note (2026-12-29)
+
+- Prefix files and `prompts/prefix_build_report.json` are now committed; the assembly-time blocked note above is historical.
+- Model/tokenizer revision fields in `configs/models.yaml` still contain `TODO_VERIFY_DAY1`, so config-level revision pinning remains unclaimed.
+- Measured proof completion is tracked in the README proof index, not in this log.

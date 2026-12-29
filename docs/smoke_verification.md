@@ -2,6 +2,8 @@
 
 Assembly verification date: 2026-12-26 (local timezone).
 
+> Current status note: this is the assembly-time static record. Later B proofs ran real vLLM/Ollama servers; see the README proof index. The TODO rows below describe assembly time and the still-unfilled smoke config field, not current proof completion.
+
 This is a CI-safe static configuration check, not a GPU or server measurement.
 
 | Check | Result |

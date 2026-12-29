@@ -28,14 +28,8 @@ jobs:
       run: |
         ruff check src/ tests/ scripts/
 
-    - name: Check prompt dataset integrity (post-Day-1 only)
-      run: |
-        if [ -f prompts/prefix_build_report.json ]; then
-          python scripts/build_prompts.py check
-        else
-          echo "skip: prefix artifacts not built yet (pre-Day-1)."
-          echo "Item-bank and mixed-seed validation still runs via pytest (test_prompt_integrity)."
-        fi
+    - name: Check prompt dataset integrity
+      run: python scripts/build_prompts.py check
 
     - name: Run test suite (No GPU)
       run: |

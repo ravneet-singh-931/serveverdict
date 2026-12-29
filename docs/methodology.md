@@ -18,9 +18,10 @@ remain `theoretical` until a same-session A/B rerun supports a measured effect.
 
 ## Protocol
 
-- Same-session, same-GPU A/B comparisons only; fresh server per headline arm where required.
-- Temperature 0, fixed seeds, and pinned revisions where verified. `TODO_VERIFY_DAY1`
-  remains visible rather than being replaced with an invented pin.
+- Same-session, same-GPU A/B is the protocol target; fresh server per headline arm where required. Completed proofs that reuse earlier arms must disclose the exception in the proof doc, as B10 does.
+- Temperature 0, fixed seeds, and pinned revisions where verified. Model/tokenizer
+  revision fields in `configs/models.yaml` still contain `TODO_VERIFY_DAY1`; do not
+  claim config-level revision pinning from those fields.
 - Warmup records are separate from measured aggregates. Open-loop summaries use the
   steady window while raw records retain every measured arrival.
 - Quality checks are deterministic only; no LLM judge. Quality rates use the complete
@@ -33,4 +34,4 @@ remain `theoretical` until a same-session A/B rerun supports a measured effect.
 Percentiles use linear interpolation over ok records. Decode TPS is
 `(output_tokens - 1) / decode_s` when at least two output tokens exist. Goodput uses
 the offered denominator and the workload SLO; short outputs do not apply the decode-TPS
-SLO. Repeats and bootstrap intervals must be reported before calling an A/B effect.
+SLO. Repeats and bootstrap intervals are reported where collected; single-run proofs are labeled as single-run evidence and do not claim repeat or bootstrap support.

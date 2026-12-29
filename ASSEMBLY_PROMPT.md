@@ -1,5 +1,7 @@
 # ServeVerdict Assembly Prompt
 
+> Historical assembly record from 2026-12-26. TBD/no-push/prefix statements below describe assembly time, not the current repo. Current proof status is in the README proof index.
+
 Read this file first.
 Then read docs/build-pack/part1_brief.md to part6c_docs.md in order.
 Assemble the ServeVerdict repo from the build pack.

@@ -7,7 +7,7 @@ and Part 3 patch. If this doc drifts from those, the configs win — fix the doc
 
 - Append-only (D28). Never overwrite, edit, or delete anything under `results/`.
   A rerun gets a new `run_id` and `repeat_index`.
-- Same-session, back-to-back A/B only (D1). No cross-session or cross-GPU comparisons.
+- Same-session, back-to-back A/B only (D1). No cross-session or cross-GPU comparisons. Completed-proof exceptions, if any, must be disclosed in the proof doc; this rule remains the target for new runs.
 - Every session opens with a smoke gate (D26) and every Ollama quant opens with a
   canary gate (D13). A failed gate = the dependent cells do not run.
 - Every run carries exactly one confidence label. No label upgrades, ever.
@@ -55,7 +55,7 @@ python -m vllm.entrypoints.openai.api_server \
 
 ```bash
 OLLAMA_NUM_PARALLEL=1 ollama serve
-ollama pull qwen2.5:7b-instruct-q4_K_M    # tag verified Day 1 (TODO_VERIFY_DAY1)
+ollama pull qwen2.5:7b-instruct-q4_K_M    # tag recorded in configs/models.yaml
 ollama pull qwen2.5:7b-instruct-q5_K_M
 ollama pull qwen2.5:7b-instruct-q8_0
 ```

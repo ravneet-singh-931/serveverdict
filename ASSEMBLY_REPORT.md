@@ -1,5 +1,7 @@
 # ServeVerdict assembly report
 
+> Historical assembly record from 2026-12-26. Branch/no-push/prefix statements below describe assembly time, not the current repo. Current proof status is in the README proof index.
+
 Branch: `assembly-v1`. No push was performed. All results below are from the final local assembly run; no GPU benchmark or real-server result is claimed.
 
 ## 1. Files created

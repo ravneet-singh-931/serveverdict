@@ -65,22 +65,22 @@ are explicitly marked `pre-GPU unknown` rather than assigned a fabricated date.
 - impact: invalid draft must not be restored.
 
 ### FJ-007 — Day-1 verification pins
-- date: pre-GPU unknown · area: Day-1 verification · severity: blocker for GPU start · status: open
-- symptom: stable engine versions, model revisions, local tags, speculative syntax, and metric names remain TODO_VERIFY_DAY1.
+- date: pre-GPU unknown · area: Day-1 verification · severity: major · status: open (config pins only)
+- symptom: model/tokenizer revision fields and smoke `actual_server_behavior` still contain TODO_VERIFY_DAY1 in config, even though later B proofs ran real servers.
 - evidence: `configs/models.yaml`; `configs/smoke.yaml`; `docs/decision_log.md`.
-- root_cause: requires the pinned Day-1 environment. resolution: verify at smoke and record actual behavior; do not invent pins.
-- impact: GPU sessions remain blocked until verification or an explicit shakedown tag.
+- root_cause: revision SHAs were not recorded into config. resolution: fill only from observed manifest/server evidence; do not invent pins.
+- impact: later B proofs ran real servers and are documented in the README proof index; remaining risk is config-level revision pinning, not a current GPU blocker.
 
 ### FJ-008 — cross-module drift fixes
 - date: 2026-12-26 · area: cross-module drift · severity: major · status: resolved
 - symptom: the pack identified raw-record, quality-denominator, health-method, final-usage, num_ctx, export, sweep, index, cost, KV-signature, and queue-cap drift.
 - evidence: `ASSEMBLY_PROMPT.md`; `tests/`; `src/serveverdict/`; final `pytest -q` = 144 passed, 0 failed, 1 skipped; final `ruff check .` = All checks passed.
 - root_cause: chunk coordination drift. resolution: closed each item with the assembly tests and recorded remaining pack conflicts separately.
-- impact: CI interface fixes are verified; real GPU behavior remains unverified.
+- impact: CI interface fixes are verified; later B proofs provide real GPU/server evidence.
 
 ### FJ-009 — tokenizer-verified prefix artifacts
-- date: 2026-12-26 · area: prompts / prefix-dependent runs · severity: blocker · status: blocked
-- symptom: the workload configs reference prefix files that have not been generated; no real tokenizer build was possible in the assembly environment.
+- date: 2026-12-26 · area: prompts / prefix-dependent runs · severity: blocker · status: resolved
+- symptom: at assembly time, workload configs referenced prefix files that had not been generated; no real tokenizer build was possible in that environment.
 - evidence: `prompts/README.md`; `configs/workloads/rag_long_input.yaml`; `configs/workloads/rag_shared_prefix.yaml`; `docs/smoke_verification.md`.
-- root_cause: model/tokenizer pins and a verified tokenizer build are still Day-1 items; stub artifacts are intentionally not committed. resolution: run `python scripts/build_prompts.py prefixes` with the real pinned tokenizer, then `check`, before prefix-dependent GPU runs.
-- impact: RAG/prefix A/B runs are blocked; sample item-bank tests remain CI-safe.
+- root_cause: the assembly environment could not build tokenizer-verified prefixes. resolution: prefix files and `prompts/prefix_build_report.json` were later generated and committed; verify current artifacts with `python scripts/build_prompts.py check`.
+- impact: RAG/prefix proofs are no longer blocked by missing prefix artifacts.

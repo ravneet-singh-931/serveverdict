@@ -26,8 +26,11 @@ configs/ ──> planner ──> runner ──> client ──> engine (vLLM | Ol
 calculators/*  (theoretical)   simulators/* (simulated, uncalibrated, separate)
 ```
 
-Proof discipline: repeats + bootstrap CIs (D24), smoke gate per session (D26),
-failure journal (D30), localhost only (D29), no LLM-as-judge anywhere (D7).
+Proof discipline: repeats/bootstrap reported where collected; single-run proofs are
+labeled as single-run evidence and do not claim repeat or bootstrap support (D24).
+Same-session A/B is the protocol target for new headline comparisons; completed
+exceptions are disclosed in proof docs. Smoke gate per session (D26), failure
+journal (D30), localhost only (D29), no LLM-as-judge anywhere (D7).
 
 ## Workloads
 
@@ -131,31 +134,36 @@ Simulator results never feed the verdict engine and never appear in measured tab
 
 ## Quick start
 
+> Fresh-clone path: the mock dry-run needs no GPU/server. `export` verifies `results/SYNC_INDEX.json`, so run the dry-run first; local `results/` artifacts are gitignored. Smoke/canary commands need the matching local server already running.
+
 ```bash
 pip install -e .
-serveverdict smoke --backend vllm --endpoint http://127.0.0.1:8000
-serveverdict canary --backend ollama --endpoint http://127.0.0.1:11434 \
-  --model-id qwen2.5:7b-instruct-q4_K_M --num-ctx 4534
 # CI-safe mock dry run; real GPU cells use the full runbook commands.
 serveverdict run --experiment ci_dry_run --workload classifier --backend mock \
   --dry-run --schedule closed --requests 1 --warmup 0 --concurrency 1 \
   --max-tokens 1 --run-id ci-dry-run
 serveverdict export --results-dir ./results  # verify existing SYNC_INDEX
+# Real-server gates; start the matching server first (see docs/runbook.md).
+serveverdict smoke --backend vllm --endpoint http://127.0.0.1:8000
+serveverdict canary --backend ollama --endpoint http://127.0.0.1:11434 \
+  --model-id qwen2.5:7b-instruct-q4_K_M --num-ctx 4534
 ```
 
 ## Reproducibility
 
-Pinned versions + model revision SHAs after Day-1 smoke (D2); temp 0, fixed seeds
-(D15); token counts from engine APIs with `token_source` on every record (D10);
-monotonic-clock timing definitions (D18/D19); ≥2 repeats, median + min–max +
-bootstrap 95% CI on arm deltas, effect claimed only if CI excludes 0 (D24);
-append-only raw records with SHA256 `SYNC_INDEX.json` (D28); environment capture
-(GPU, VRAM, driver, CUDA, git SHA, pip-freeze hash, verbatim server command).
+Engine/model identifiers are recorded in proof manifests; config model/tokenizer
+revision fields still contain `TODO_VERIFY_DAY1`, so config-level revision pinning
+is not claimed (D2). Temp 0, fixed seeds (D15); token counts from engine APIs with
+`token_source` on every record (D10); monotonic-clock timing definitions (D18/D19);
+repeats/bootstrap reported where collected, and single-run proofs are labeled
+without repeat/bootstrap claims (D24); append-only raw records with SHA256
+`SYNC_INDEX.json` (D28); environment capture (GPU, VRAM, driver, CUDA, git SHA,
+pip-freeze hash, verbatim server command).
 
 ## Limitations
 
-- Single GPU class (Tesla T4); same-session comparisons only (D1). Nothing here
-  generalizes across GPUs.
+- Single GPU class (Tesla T4); same-session A/B is the protocol target (D1), with
+  completed exceptions disclosed in proof docs. Nothing here generalizes across GPUs.
 - Colab runtime variability (throttling, ephemeral disk) — mitigated by gates, not eliminated.
 - Ollama: `min_tokens` unsupported (forced-length cells are vLLM-only); no engine
   metrics hook (queueing evidence degraded).
