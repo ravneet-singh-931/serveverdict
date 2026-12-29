@@ -5,6 +5,7 @@ import pytest
 
 from serveverdict.cli import _canonical_schedule, build_parser, main
 from serveverdict.export_results import update_sync_index
+from tests.helpers import make_summary
 
 
 def test_parser_accepts_global_and_subcommand_repo_root():
@@ -102,3 +103,87 @@ def test_mock_forced_length_manifest_records_effective_config(tmp_path):
     assert manifest["workload_config"]["force_length"] is True
     assert manifest["workload_config"]["output_tokens_target"] == 32
     assert manifest["output_len_compliance"] == 1.0
+
+def _write_summary(path, summary, key=None):
+    payload = {key: summary.model_dump()} if key else summary.model_dump()
+    path.write_text(json.dumps(payload))
+    return path
+
+def test_verdict_cli_generates_measured_card_with_baseline(tmp_path, capsys):
+    summary = make_summary(
+        run_id="lookup3",
+        workload="rag_long_input",
+        ttft_p50=0.94,
+        ttft_p95=0.95,
+        ttft_max=0.96,
+        service_total_p50=1.0,
+        service_total_p95=1.0,
+        service_total_max=1.0,
+        decode_p95_s=0.05,
+        quality_pass_rate=0.24,
+        output_len_compliance=None,
+        cache_hit_rate=None,
+    )
+    baseline = make_summary(
+        run_id="baseline",
+        workload="rag_long_input",
+        quality_pass_rate=0.24,
+        output_len_compliance=None,
+        cache_hit_rate=None,
+    )
+    summary_path = _write_summary(
+        tmp_path / "summary.json", summary, key="rag_long_input"
+    )
+    baseline_path = _write_summary(
+        tmp_path / "baseline.json", baseline, key="rag_long_input"
+    )
+
+    result = main([
+        "verdict",
+        "--summary", str(summary_path),
+        "--baseline", str(baseline_path),
+        "--title", "B18 n-gram lookup3 vs baseline",
+    ])
+
+    assert result == 0
+    out = capsys.readouterr().out
+    assert "# ServeVerdict Verdict Card: B18 n-gram lookup3 vs baseline" in out
+    assert "- **Bottleneck:** `prefill`" in out
+    assert "- **Confidence:** `measured`" in out
+    assert "TTFT share of service time at p95 = 0.95" in out
+    assert "- (none)" in out
+
+def test_verdict_cli_json_format_and_multiple_summary_selector(tmp_path, capsys):
+    path = tmp_path / "mixed.json"
+    path.write_text(json.dumps({
+        "classifier": make_summary(
+            workload="classifier",
+            ttft_p95=0.95,
+            service_total_p95=1.0,
+            decode_p95_s=0.05,
+        ).model_dump(),
+        "rag_long_input": make_summary(
+            workload="rag_long_input",
+            ttft_p95=0.95,
+            service_total_p95=1.0,
+            decode_p95_s=0.05,
+        ).model_dump(),
+    }))
+
+    assert main(["verdict", "--summary", str(path)]) == 1
+    capsys.readouterr()
+
+    result = main([
+        "verdict",
+        "--summary", str(path),
+        "--summary-key", "classifier",
+        "--format", "json",
+    ])
+
+    assert result == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["bottleneck"] == "prefill"
+    assert payload["confidence"] == "measured"
+
+def test_verdict_cli_missing_summary_returns_nonzero(tmp_path):
+    assert main(["verdict", "--summary", str(tmp_path / "missing.json")]) == 1

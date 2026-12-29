@@ -93,24 +93,42 @@ they do not populate this table.
 | B18 | lookup3 | 50 | 8.630 / 8.690 s | 38.07 | 0.0 | Decode TPS +28.0%, service -1.04% vs baseline |
 | B18 | lookup5 | 50 | 8.631 / 8.695 s | 25.61 | 0.0 | Decode TPS -13.9%, service +0.27% vs baseline |
 
-## Verdict card (SIMULATED EXAMPLE — not measured data)
+## Verdict card (measured example)
 
-> ⚠ Every value below is **simulated** (from `simulators/*`, uncalibrated). Shown only
-> to illustrate output shape. Real cards are generated from measured summaries only.
+Generated from the B18 n-gram lookup3 measured summary, with the B18 baseline
+arm supplied for quality-regression comparison:
 
-```text
-# Verdict — rag (SIMULATED EXAMPLE)
-bottleneck: prefill
-confidence: simulated
-evidence:
-  - ttft_p95 / service_p95 = 0.61 (simulated)
-  - decode share of service p95 = 0.28 (simulated)
-recommendation: reduce prompt tokens or enable prefix caching; re-run A/B.
-expected_effect: theoretical — shorter prompts reduce TTFT roughly linearly in
-  prefill-bound regime (M/D/1 approximation); must be confirmed by measured rerun.
-caveats:
-  - simulator is uncalibrated; do not quote magnitudes.
+```bash
+serveverdict verdict \
+  --summary docs/b18_ngram_lookup3_vllm_summary.json \
+  --baseline docs/b18_baseline_vllm_summary.json \
+  --title "B18 n-gram lookup3 vs baseline"
 ```
+
+```markdown
+# ServeVerdict Verdict Card: B18 n-gram lookup3 vs baseline
+
+- **Bottleneck:** `prefill`
+- **Confidence:** `measured`
+
+## Evidence
+- TTFT share of service time at p95 = 0.95 (> 0.50)
+
+## Recommendation
+Reduce prefill cost: shorten/trim prompt prefix, enable chunked prefill tuning (max_num_batched_tokens sweep per D4), or enable prefix caching for repeated prefixes.
+
+## Expected Effect
+[theoretical] Prefill reduction should lower TTFT proportionally to the prefill share; exact magnitude requires an A/B run.
+
+## Caveats
+- (none)
+```
+
+Reading: lookup3 improved decode, but the verdict is still `prefill` because
+TTFT is 95% of p95 service time. `measured` confidence refers to the evidence;
+the expected effect stays theoretical until an A/B rerun. Quality pass rate was
+0.24 in both arms, so the baseline comparison shows no regression against the
+baseline, not good absolute quality.
 
 Bottleneck categories: prefill · decode · queueing · kv_capacity · cache_opportunity ·
 quality_regression · inconclusive.
@@ -143,6 +161,10 @@ serveverdict run --experiment ci_dry_run --workload classifier --backend mock \
   --dry-run --schedule closed --requests 1 --warmup 0 --concurrency 1 \
   --max-tokens 1 --run-id ci-dry-run
 serveverdict export --results-dir ./results  # verify existing SYNC_INDEX
+# Generate a measured verdict card from committed B18 summaries.
+serveverdict verdict --summary docs/b18_ngram_lookup3_vllm_summary.json \
+  --baseline docs/b18_baseline_vllm_summary.json \
+  --title "B18 n-gram lookup3 vs baseline"
 # Real-server gates; start the matching server first (see docs/runbook.md).
 serveverdict smoke --backend vllm --endpoint http://127.0.0.1:8000
 serveverdict canary --backend ollama --endpoint http://127.0.0.1:11434 \

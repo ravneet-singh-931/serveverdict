@@ -1,9 +1,10 @@
-"""ServeVerdict command-line interface: smoke, canary, run, and export."""
+"""ServeVerdict command-line interface: smoke, canary, run, export, and verdict."""
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import sys
 import time
@@ -22,13 +23,15 @@ from serveverdict.client.vllm_client import VLLMClient
 from serveverdict.env_capture import capture_environment, get_gpu_info
 from serveverdict.export_results import export_run_artifacts, verify_sync_index
 from serveverdict.metrics.engine_metrics import parse_prometheus_text
-from serveverdict.metrics.records import RunManifest
+from serveverdict.metrics.records import RunManifest, Summary
 from serveverdict.prompting import render_prompt
 from serveverdict.runner.budget import open_loop_budget
 from serveverdict.runner.closed_loop import run_closed_cell
 from serveverdict.runner.core import EngineMetricsHooks, RunIdentity, RunResult
 from serveverdict.runner.open_loop import run_open_cell, run_rate_sweep
 from serveverdict.runner.plan import build_planner
+from serveverdict.verdict.report import render_verdict_markdown, verdict_to_dict
+from serveverdict.verdict.rules import evaluate_verdict
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("serveverdict.cli")
@@ -508,6 +511,82 @@ def run_export(args: argparse.Namespace) -> int:
     return 1
 
 
+def _is_summary_dict(value: Any) -> bool:
+    return isinstance(value, dict) and {
+        "run_id",
+        "experiment_id",
+        "confidence_label",
+    } <= value.keys()
+
+def _resolve_cli_path(path: str, repo_root: str) -> Path:
+    candidate = Path(path)
+    if candidate.is_absolute() or repo_root in ("", "."):
+        return candidate
+    return Path(repo_root) / candidate
+
+def _load_summary(path: Path, selector: Optional[str], label: str) -> Summary:
+    """Load a Summary from direct JSON or a workload-keyed summary mapping."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if _is_summary_dict(data):
+        if selector is not None:
+            raise ValueError(
+                f"{label} selector {selector!r} was supplied, "
+                f"but {path} contains one direct summary"
+            )
+        return Summary.model_validate(data)
+
+    if isinstance(data, dict):
+        candidates = {
+            key: value for key, value in data.items() if _is_summary_dict(value)
+        }
+        if selector is not None:
+            if selector not in candidates:
+                available = ", ".join(sorted(candidates)) or "(none)"
+                raise ValueError(
+                    f"{label} key {selector!r} not found in {path}; "
+                    f"available keys: {available}"
+                )
+            return Summary.model_validate(candidates[selector])
+        if len(candidates) == 1:
+            return Summary.model_validate(next(iter(candidates.values())))
+        if len(candidates) > 1:
+            available = ", ".join(sorted(candidates))
+            raise ValueError(
+                f"{label} file {path} contains multiple summaries; "
+                f"pass --{label}-key with one of: {available}"
+            )
+
+    raise ValueError(f"{label} file {path} does not contain a Summary object")
+
+def run_verdict(args: argparse.Namespace) -> int:
+    try:
+        summary = _load_summary(
+            _resolve_cli_path(args.summary, args.repo_root),
+            args.summary_key,
+            "summary",
+        )
+        baseline = None
+        if args.baseline is not None:
+            baseline = _load_summary(
+                _resolve_cli_path(args.baseline, args.repo_root),
+                args.baseline_key,
+                "baseline",
+            )
+    except Exception as exc:
+        logger.error("Verdict input error: %s", exc)
+        return 1
+
+    result = evaluate_verdict(summary, baseline=baseline)
+    if args.format == "json":
+        print(json.dumps(verdict_to_dict(result), indent=2))
+    else:
+        title = args.title or (
+            f"{summary.run_id} vs {baseline.run_id}" if baseline else summary.run_id
+        )
+        print(render_verdict_markdown(result, title=title), end="")
+    return 0
+
+
 def _add_repo_root(
     parser: argparse.ArgumentParser, *, subcommand: bool = False
 ) -> None:
@@ -585,6 +664,30 @@ def build_parser() -> argparse.ArgumentParser:
     _add_repo_root(export, subcommand=True)
     export.add_argument("--results-dir", default="./results")
     export.set_defaults(func=run_export)
+
+    verdict = subparsers.add_parser(
+        "verdict", help="Generate a verdict card from measured summary JSON"
+    )
+    _add_repo_root(verdict, subcommand=True)
+    verdict.add_argument("--summary", required=True, help="Measured summary JSON path")
+    verdict.add_argument(
+        "--baseline", default=None, help="Optional baseline summary JSON path"
+    )
+    verdict.add_argument(
+        "--summary-key",
+        default=None,
+        help="Workload key when the summary file contains multiple summaries",
+    )
+    verdict.add_argument(
+        "--baseline-key",
+        default=None,
+        help="Workload key when the baseline file contains multiple summaries",
+    )
+    verdict.add_argument("--title", default=None, help="Verdict card title")
+    verdict.add_argument(
+        "--format", default="markdown", choices=["markdown", "json"]
+    )
+    verdict.set_defaults(func=run_verdict)
     return parser
 
 
