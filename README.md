@@ -173,14 +173,17 @@ serveverdict canary --backend ollama --endpoint http://127.0.0.1:11434 \
 
 ## Reproducibility
 
-Engine/model identifiers are recorded in proof manifests; config model/tokenizer
-revision fields still contain `TODO_VERIFY_DAY1`, so config-level revision pinning
-is not claimed (D2). Temp 0, fixed seeds (D15); token counts from engine APIs with
-`token_source` on every record (D10); monotonic-clock timing definitions (D18/D19);
-repeats/bootstrap reported where collected, and single-run proofs are labeled
-without repeat/bootstrap claims (D24); append-only raw records with SHA256
-`SYNC_INDEX.json` (D28); environment capture (GPU, VRAM, driver, CUDA, git SHA,
-pip-freeze hash, verbatim server command).
+Run manifests record the engine, model, GPU, VRAM, driver, CUDA, git SHA,
+pip-freeze hash, and server command. Model and tokenizer revisions are still
+unpinned in config, so revision-level reproducibility is not claimed
+yet.
+
+Measured runs use temperature 0 and seed 42. Token counts come from the engine
+API when available; fallback counts are labeled in `token_source` on every
+record. Timing uses a monotonic clock. Repeats and bootstrap intervals are
+reported only where collected, and single-run proofs say so. Raw run
+directories are append-only and verified against SHA256 hashes in
+`SYNC_INDEX.json`.
 
 ## Limitations
 

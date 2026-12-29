@@ -19,7 +19,7 @@
   "date": "2026-12-28",
   "experiment_id": "b18_speculative_ngram",
   "generated_files_sha256": {
-    "README.md": "719e917e0b2155a9d945c55573a0a4ad02d2c96fb29ef79ee67b05089208c919",
+    "README.md": "c15483027f67b522eb22c36825f5034845f27126f7371092ebd9913db637995a",
     "docs/b18_baseline_vllm_manifest.json": "b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee",
     "docs/b18_baseline_vllm_summary.json": "03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083",
     "docs/b18_ngram_lookup3_vllm_manifest.json": "d69ba1ccb2ccf3d297df1eafba6186495f29483d060af2e1a408c6024f2b31d0",

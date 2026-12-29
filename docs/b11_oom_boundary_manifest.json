@@ -18,7 +18,7 @@
   "date": "2026-12-28",
   "experiment_id": "b11_oom_boundary",
   "generated_files_sha256": {
-    "README.md": "719e917e0b2155a9d945c55573a0a4ad02d2c96fb29ef79ee67b05089208c919",
+    "README.md": "c15483027f67b522eb22c36825f5034845f27126f7371092ebd9913db637995a",
     "docs/b11_g085_s16_vllm_manifest.json": "df5e4aca6164b6b3c3a91801285eb6f47e87278fd1b563da3a400d7420394439",
     "docs/b11_g085_s16_vllm_summary.json": "cb55fa69374de2e0298472f3461d6475c6e1f65c44567a38c8d22c557b4e1a71",
     "docs/b11_g085_s32_vllm_manifest.json": "14d0a83ee43c15deb28938ff4336e4064d8fa7cb1d9455801417778ebe901ad9",
