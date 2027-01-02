@@ -1,26 +1,38 @@
-# B10 Ollama Q4_K_M warm prompt-cache vs vLLM AWQ prefix-cache-off: rag_long_input reuse synthesis
+# B10 Ollama Q4_K_M Warm Prompt-Cache vs vLLM AWQ Prefix-Cache-Off: rag_long_input Reuse Synthesis
 
 Date: 2026-12-28. Hardware: Colab Tesla T4.
 Repo HEAD before B10: `c77808c19a83521cf6877d34d94b1d77d508b55b`.
-Status: measured reuse synthesis, fresh same-session run nahi.
+Status: measured reuse synthesis, not a fresh same-session run.
 
 ## Question
 
-`rag_long_input`, concurrency 1 par Ollama Q4_K_M aur vLLM AWQ me system-level farak kya hai, jab Ollama shared prefix warm cache me hai aur vLLM prefix caching off hai?
+On `rag_long_input` at concurrency 1, what is the system-level
+difference between Ollama Q4_K_M and vLLM AWQ when the Ollama shared
+prefix is in warm cache and vLLM prefix caching is off?
 
-Short answer: is exact setup me Ollama clear latency winner hai.
-Ollama Q4 mean service p50 0.539s vs vLLM 8.993s, matlab vLLM service p50 16.68x hai.
-TTFT p50 Ollama 0.104s vs vLLM 8.622s (82.71x).
-vLLM decode TPS p50 +17.66% faster hai, lekin prefill/TTFT itna bada hai ki total result ulta ho jata hai.
+Short answer: in this exact setup, Ollama is the clear latency
+winner. Ollama Q4 mean service p50 was 0.539s vs vLLM 8.993s,
+meaning vLLM service p50 was 16.68x. TTFT p50 was Ollama 0.104s vs
+vLLM 8.622s (82.71x). vLLM decode TPS p50 was +17.66% faster, but
+prefill/TTFT was large enough to reverse the total result.
 
 ## Decision log
 
-- Fresh Colab run repeat nahi kiya gaya, kyunki B9 Q4 aur B18 baseline same workload, same item draw, exact input tokens aur exact output tokens par already measured the.
-- Ollama arm ke liye Q4_K_M chuna gaya, kyunki B9 me Q4 speed/VRAM winner tha aur ye vLLM AWQ ke sabse close approx 4-bit comparison hai.
-- Ollama ke dono Q4 repeats use hue. Headline Ollama value mean of 2 repeats hai, per-repeat rows bhi neeche hain.
-- vLLM arm B18 baseline control hai, speculative arms B10 me use nahi hue.
-- Per-arm JSON duplicate nahi kiye gaye, kyunki ye fresh B10 runs nahi hain. Source files ke sha256 manifest me lock hain.
-- SLO version 0 unchanged rakha gaya. B10 se pehle koi SLO revision nahi hui.
+- A fresh Colab run was not repeated because B9 Q4 and B18 baseline
+  were already measured on the same workload, same item draw, exact
+  input tokens, and exact output tokens.
+- Q4_K_M was chosen for the Ollama arm because Q4 was the B9
+  speed/VRAM winner and is the closest approx 4-bit comparison to
+  vLLM AWQ.
+- Both Ollama Q4 repeats were used. The headline Ollama value is
+  the mean of 2 repeats, with per-repeat rows also below.
+- The vLLM arm is the B18 baseline control; speculative arms were
+  not used in B10.
+- Per-arm JSON files were not duplicated because these are not
+  fresh B10 runs. Source file sha256 values are locked in the
+  manifest.
+- SLO version 0 was kept unchanged. No SLO revision happened before
+  B10.
 
 ## Source arms
 
@@ -42,7 +54,7 @@ vLLM decode TPS p50 +17.66% faster hai, lekin prefill/TTFT itna bada hai ki tota
 
 | Setting | Ollama Q4_K_M | vLLM AWQ |
 |---|---|---|
-| Version | 0.40.26 | 0.36.0 server log se |
+| Version | 0.40.26 | 0.36.0 from server log |
 | Model | `qwen2.5:7b-instruct-q4_K_M` | `Qwen/Qwen2.5-7B-Instruct-AWQ` |
 | Quantization | Q4_K_M | AWQ, float16 |
 | Cache | Prompt cache on, shared prefix warm | Prefix caching off |
@@ -51,7 +63,7 @@ vLLM decode TPS p50 +17.66% faster hai, lekin prefill/TTFT itna bada hai ki tota
 | Prefill setting | Ollama native `/api/generate`, raw true | Chunked prefill on, `max_num_batched_tokens=2048` |
 | Memory record | VRAM after run 4839 MiB | GPU util 0.90, KV cache 133120 tokens |
 
-## Token aur EOS parity
+## Token and EOS parity
 
 | Check | Ollama Q4 per repeat | vLLM baseline | Difference |
 |---|---:|---:|---:|
@@ -60,9 +72,11 @@ vLLM decode TPS p50 +17.66% faster hai, lekin prefill/TTFT itna bada hai ki tota
 | Quality exact pass | 12/50 | 12/50 | 0 |
 | Contains expected | 50/50 per repeat | 50/50 | 0 |
 
-Unique output-text set dono taraf identical hai.
-Item-output pairs bhi identical hain.
-Finish reason exported summaries/manifests me nahi hai, isliye identical token stream claim nahi kiya gaya. EOS parity exact output token total, quality result aur output-text set se assess hui hai.
+The unique output-text set was identical on both sides.
+Item-output pairs were also identical.
+Finish reason is not in the exported summaries/manifests, so no
+identical token stream claim was made. EOS parity was assessed from
+exact output token total, quality result, and output-text set.
 
 ## Results
 
@@ -81,48 +95,83 @@ Finish reason exported summaries/manifests me nahi hai, isliye identical token s
 - Decode TPS p50: vLLM +17.66% vs Ollama mean.
 - Aggregate TPS: Ollama +1506.70% vs vLLM, ratio 16.07x.
 - RPS ratio Ollama/vLLM: 16.07x.
-- Goodput Ollama 1.0, vLLM 0.0. vLLM total aur decode SLO ke andar hai, lekin TTFT p50 8.622s RAG TTFT SLO 5s se upar hai.
+- Goodput was Ollama 1.0 and vLLM 0.0. vLLM total and decode were
+  inside the SLO, but TTFT p50 8.622s was above the RAG TTFT SLO
+  of 5s.
 
 ## Verdict
 
-Is exact T4 setup me, jahan shared RAG prefix baar baar repeat hota hai, concurrency 1 hai, output short hai aur Ollama prompt cache warm hai, **Ollama Q4_K_M default choice hai**.
-vLLM AWQ decode phase me faster hai, lekin prefix-cache-off prefill path total latency ko dominate karta hai. Isliye decode TPS dekh kar vLLM choose karna is workload par galat decision hoga.
-Ye verdict cold unique prompts, high concurrency, prefix-cache-on vLLM, ya alag batched-token setting par apply nahi hota. Un cases me B5, B8 aur B12 ke measured results ke saath alag decision lena hoga.
+In this exact T4 setup, where the shared RAG prefix repeats again
+and again, concurrency is 1, output is short, and Ollama prompt
+cache is warm, **Ollama Q4_K_M is the default choice**.
+vLLM AWQ is faster in the decode phase, but the prefix-cache-off
+prefill path dominates total latency. Choosing vLLM by looking at
+decode TPS would therefore be the wrong decision on this workload.
+This verdict does not apply to cold unique prompts, high
+concurrency, prefix-cache-on vLLM, or a different batched-token
+setting. Those cases need a separate decision with the measured
+B5, B8, and B12 results.
 
 ## Caveats
 
-- Ye fresh same-session B10 run nahi hai. Ollama arm B9 Q4_K_M ke do measured repeats se aur vLLM arm B18 baseline measured arm se reuse hua hai.
-- Title caveat asal comparison hai: Ollama prompt cache on aur shared RAG prefix warm tha, vLLM prefix caching off tha. Isliye TTFT aur service farak ko universal engine ranking mat samjho.
-- Ollama measured TTFT warm-prefix TTFT hai. Q4 first warmup TTFT repeat 0 me 3.799s aur repeat 1 me 3.681s tha; measured p50 lagbhag 0.104s hai.
-- Sessions aur dates alag hain: Ollama 2026-12-27, vLLM 2026-12-28. Dono Colab Tesla T4, same driver aur CUDA, lekin pip freeze hash aur git commit alag hain.
-- Warmup alag hai: Ollama 5 per repeat, vLLM 10. Arm order bhi alag hai: Ollama Q4 arm 0 aur 2, vLLM baseline arm 2.
-- Quantization format identical nahi hai: Ollama Q4_K_M vs vLLM AWQ. Dono approx 4-bit class hain, lekin kernel aur dequant path alag hain.
-- Context setting alag hai: Ollama num_ctx 4534, vLLM max_model_len 4608. Input token total phir bhi exact same 204382 per 50 hai.
-- vLLM max_num_batched_tokens 2048 aur chunked prefill on tha. B12 batched-token effect alag se cover karta hai; B10 verdict is exact setting par hai.
-- Concurrency sirf 1 hai. Parallel serving, queueing aur saturation par verdict badal sakta hai; B5/B6/B11 us scope ko cover karte hain.
-- Workload me sirf 4 RAG items cycle hue aur outputs short hain, average 12.34 tokens per request. Decode-heavy ya cold unique-prompt workload par result alag ho sakta hai.
-- Quality exact-match checker strict hai: dono taraf 12/50 pass. Contains check aur output-text identity zyada useful parity signal hai, lekin ye deep quality eval nahi hai.
-- Finish reason exported summaries/manifests me nahi hai. EOS parity exact output tokens, quality aur output-text set se assess hui hai; identical token stream claim nahi kiya gaya.
-- VRAM numbers directly comparable nahi hain: Ollama VRAM after run 4839 MiB recorded hai, vLLM gpu_memory_utilization 0.90 aur KV cache 133120 tokens recorded hai.
-- Manifest engine_config dono source arms me empty hai. Engine settings B9/B18 docs, config, server command aur server log ledger se lock hue hain.
-- SLO version 0 unchanged hai. B10 se pehle koi SLO revision nahi ki gayi.
+- This is not a fresh same-session B10 run. The Ollama arm was
+  reused from the two measured B9 Q4_K_M repeats and the vLLM arm
+  from the measured B18 baseline arm.
+- The title caveat is the actual comparison: Ollama prompt cache
+  was on and the shared RAG prefix was warm, while vLLM prefix
+  caching was off. Do not treat the TTFT and service difference as
+  a universal engine ranking.
+- Ollama measured TTFT is warm-prefix TTFT. Q4 first warmup TTFT
+  was 3.799s in repeat 0 and 3.681s in repeat 1; measured p50 was
+  about 0.104s.
+- Sessions and dates differ: Ollama 2026-12-27, vLLM 2026-12-28.
+  Both used Colab Tesla T4 with the same driver and CUDA, but pip
+  freeze hash and git commit differ.
+- Warmup differs: Ollama 5 per repeat, vLLM 10. Arm order also
+  differs: Ollama Q4 arm 0 and 2, vLLM baseline arm 2.
+- Quantization format is not identical: Ollama Q4_K_M vs vLLM AWQ.
+  Both are approx 4-bit class, but kernel and dequant paths differ.
+- Context setting differs: Ollama num_ctx 4534, vLLM max_model_len
+    4608. Input token total was still exactly the same at 204382 per
+  50.
+- vLLM max_num_batched_tokens was 2048 with chunked prefill on.
+  B12 covers the batched-token effect separately; the B10 verdict
+  is for this exact setting.
+- Concurrency is only 1. The verdict can change under parallel
+  serving, queueing, and saturation; B5/B6/B11 cover that scope.
+- The workload cycles only 4 RAG items and outputs are short,
+  averaging 12.34 tokens per request. The result can differ on a
+  decode-heavy or cold unique-prompt workload.
+- The quality exact-match checker is strict: 12/50 passed on both
+  sides. Contains check and output-text identity are the more
+  useful parity signals, but this is not a deep quality eval.
+- Finish reason is not in the exported summaries/manifests. EOS
+  parity was assessed from exact output tokens, quality, and
+  output-text set; no identical token stream claim was made.
+- VRAM numbers are not directly comparable: Ollama VRAM after run
+  was recorded as 4839 MiB, while vLLM gpu_memory_utilization 0.90
+  and KV cache 133120 tokens were recorded.
+- Manifest engine_config is empty in both source arms. Engine
+  settings were locked from B9/B18 docs, config, server command,
+  and server log ledger.
+- SLO version 0 is unchanged. No SLO revision was made before B10.
 
 ## Source files
 
 | File | SHA256 |
 |---|---|
 | `configs/experiments/b10_system_comparison.yaml` | `8b6f8b8593aa9c4fe5936fcc6b92f88a7b3cff108a99063b2735f7747d2d1a32` |
-| `docs/b9_ollama_quant.md` | `0722e6231d6f72fc4ad7351e47ea78ae0544d3f418ee0c5ca6a7c524960551b9` |
+| `docs/b9_ollama_quant.md` | `aa4ece5538ae69605e75dc3185e7e0d9048a493bb6cff73819b220dd45848400` |
 | `docs/b9_q4_k_m_repeat0_summary.json` | `5e85f2f9e9e18dd953b9b2b237d23b6a3cb87d7fc8270e4569a1a8f58aee6703` |
 | `docs/b9_q4_k_m_repeat0_manifest.json` | `ed039e83c6e976a2c83f0d0f5a32962f46106638918ef7701f822d0b436fafa8` |
 | `docs/b9_q4_k_m_repeat1_summary.json` | `18adaa1d28384c76bcdf6160b7e4701279c102140f7ccbc0269b4fd8b72033df` |
 | `docs/b9_q4_k_m_repeat1_manifest.json` | `a966cc7592f388f32a51d3cb4985d80903fa0d35d5796f95e044537ae032ffe5` |
-| `docs/b16_lite_quality.md` | `22c4a9ce014cc52861915e6d3fefb045a3b3609dad48b90cde8adbc7c9292da0` |
+| `docs/b16_lite_quality.md` | `5c9a4ccf48ba30bd0135dac975543f2892d1c3175a9c9cb891226fdfbe3ca419` |
 | `docs/b16_lite_quality_summary.json` | `4380ab26455ccee7e99eb59639b1adcde410ecd7ea8a5e3e46e03bcd7642cfe7` |
-| `docs/b16_lite_quality_manifest.json` | `f24ac2b998de42bca0a87e547d25f5e6cbf1737ee6b9357b6219842c77cf8d4e` |
-| `docs/b18_speculative_ngram.md` | `34b44f8b12f65d4be1ed8f4dbee4bfe39c4d74279b6ddcc9e8191dd3ec1c1a60` |
+| `docs/b16_lite_quality_manifest.json` | `7b28ae3c955f8c0f185746a8819c24793256e863438dad87a7775cc8e1962286` |
+| `docs/b18_speculative_ngram.md` | `d4b37cb2490ef284d978fd55c99c31008fe9777093a6d6ca8ce13744d9b730b5` |
 | `docs/b18_speculative_ngram_summary.json` | `34963ad09372308e4ea4c3ea17444f67eff00233cd8f06ae42474a1d778f5445` |
-| `docs/b18_speculative_ngram_manifest.json` | `26c38e9dba28e88af01b6c29ea0850aa2b2b2ccaff82f7f330c1fbe685c80632` |
+| `docs/b18_speculative_ngram_manifest.json` | `78dcce88179296261050ff063b71cdce6a2431f431654b917b47198f4e04e78d` |
 | `docs/b18_baseline_vllm_summary.json` | `03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083` |
 | `docs/b18_baseline_vllm_manifest.json` | `b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee` |
 

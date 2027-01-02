@@ -36,7 +36,7 @@
   "experiment_id": "b10_system_comparison",
   "generated_files_sha256": {
     "README.md": "c15483027f67b522eb22c36825f5034845f27126f7371092ebd9913db637995a",
-    "docs/b10_system_comparison.md": "2d0281f927fb6310ca3af09cce82262b5d4e2850b96f43657dc7fa36e0f69b91",
+    "docs/b10_system_comparison.md": "b0e68cb0698dca240205aa86fca77c7221bc885374de20a191a48525c2496eb6",
     "docs/b10_system_comparison_summary.json": "060aef70e31d0068802730b6f4db4221a46c3401931b5fd9d73a9cdad5f7dcc2"
   },
   "git_commit_before_b10": "c77808c19a83521cf6877d34d94b1d77d508b55b",
@@ -151,15 +151,15 @@
   "raw_records_note": "Raw records source experiments ke bundles/results me hain. B10 GitHub exports doc, aggregate summary aur aggregate manifest hain; per-arm JSON duplicate nahi kiye gaye.",
   "source_files_sha256": {
     "configs/experiments/b10_system_comparison.yaml": "8b6f8b8593aa9c4fe5936fcc6b92f88a7b3cff108a99063b2735f7747d2d1a32",
-    "docs/b16_lite_quality.md": "22c4a9ce014cc52861915e6d3fefb045a3b3609dad48b90cde8adbc7c9292da0",
+    "docs/b16_lite_quality.md": "5c9a4ccf48ba30bd0135dac975543f2892d1c3175a9c9cb891226fdfbe3ca419",
     "docs/b16_lite_quality_manifest.json": "17106c3757b15acf236af68d4b02d0c0200790469a2daa19585bcd61a32ac3f3",
     "docs/b16_lite_quality_summary.json": "4380ab26455ccee7e99eb59639b1adcde410ecd7ea8a5e3e46e03bcd7642cfe7",
     "docs/b18_baseline_vllm_manifest.json": "b1e8d67954a5dc6786323c3cca1d46a23003b9e163be34ce6301477a4f5fddee",
     "docs/b18_baseline_vllm_summary.json": "03ad80adff546024177cdb215157c90017aa0107eb1a22f8932e01816e343083",
-    "docs/b18_speculative_ngram.md": "34b44f8b12f65d4be1ed8f4dbee4bfe39c4d74279b6ddcc9e8191dd3ec1c1a60",
+    "docs/b18_speculative_ngram.md": "d4b37cb2490ef284d978fd55c99c31008fe9777093a6d6ca8ce13744d9b730b5",
     "docs/b18_speculative_ngram_manifest.json": "034f87b0dae1182cb8e9ba6cf5709405a1239e6ed9ea5a86180c036d9f767134",
     "docs/b18_speculative_ngram_summary.json": "34963ad09372308e4ea4c3ea17444f67eff00233cd8f06ae42474a1d778f5445",
-    "docs/b9_ollama_quant.md": "0722e6231d6f72fc4ad7351e47ea78ae0544d3f418ee0c5ca6a7c524960551b9",
+    "docs/b9_ollama_quant.md": "aa4ece5538ae69605e75dc3185e7e0d9048a493bb6cff73819b220dd45848400",
     "docs/b9_q4_k_m_repeat0_manifest.json": "ed039e83c6e976a2c83f0d0f5a32962f46106638918ef7701f822d0b436fafa8",
     "docs/b9_q4_k_m_repeat0_summary.json": "5e85f2f9e9e18dd953b9b2b237d23b6a3cb87d7fc8270e4569a1a8f58aee6703",
     "docs/b9_q4_k_m_repeat1_manifest.json": "a966cc7592f388f32a51d3cb4985d80903fa0d35d5796f95e044537ae032ffe5",
