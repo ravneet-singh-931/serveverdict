@@ -1,29 +1,39 @@
-# B18 n-gram speculative decoding: lookup 3 vs 5 vs baseline
+# B18 N-Gram Speculative Decoding: Lookup 3 vs 5 vs Baseline
 
 Date: 2026-12-28. Backend: vLLM on a Colab Tesla T4.
 Repo HEAD before B18: `863ea55f3357a8b9b53eb56494214662794395ca`.
 
 ## Question
 
-`rag_long_input` par n-gram speculative decoding, prompt lookup 3 aur 5, baseline se speedup deta hai kya?
+Does n-gram speculative decoding with prompt lookup 3 and 5 give a
+speedup over baseline on `rag_long_input`?
 
-Short answer: lookup 3 decode fast karta hai lekin total sirf thoda better hai, kyunki workload prefill-heavy hai.
-Lookup 3 service p50 8.899s vs baseline 8.993s (-1.04%), decode p50 -31.22%.
-Lookup 5 service p50 9.017s (+0.27% vs baseline), decode p50 +9.57%. Teeno arms 50/50 ok, output_text identical.
+Short answer: lookup 3 makes decode faster, but total time is only
+slightly better because the workload is prefill-heavy. Lookup 3
+service p50 was 8.899s vs baseline 8.993s (-1.04%), with decode p50
+-31.22%. Lookup 5 service p50 was 9.017s (+0.27% vs baseline),
+with decode p50 +9.57%. All three arms were 50/50 ok, with
+identical output_text.
 
 ## Decision log
 
-- Config me sirf lookup 3 aur 5 the. Speedup claim ke liye baseline control arm add kiya gaya.
-- Arm order lookup3, lookup5, baseline rakha gaya. Baseline last chala, ye caveat hai.
-- Dono speculative arms me `num_speculative_tokens=5` fixed tha. Sirf prompt lookup window badla: 3 vs 5.
-- `prompt_lookup_min` ko `prompt_lookup_max` ke barabar set kiya gaya, taaki window exact rahe.
-- Har arm ke baad bundle download hua. GitHub push sirf end me complete proof ke saath.
-- Result dekh kar protocol change nahi kiya gaya. Lookup 5 slower aaya, waisa hi record hai.
+- The config contained only lookup 3 and 5. A baseline control arm
+  was added for the speedup claim.
+- Arm order was lookup3, lookup5, baseline. Baseline ran last; this
+  is a caveat.
+- `num_speculative_tokens=5` was fixed in both speculative arms.
+  Only the prompt lookup window changed: 3 vs 5.
+- `prompt_lookup_min` was set equal to `prompt_lookup_max` so the
+  window stayed exact.
+- A bundle was downloaded after each arm. GitHub push happened only
+  at the end with the complete proof.
+- The protocol was not changed after seeing the result. Lookup 5
+  came out slower and is recorded as measured.
 
 ## Locks
 
 - Model: `Qwen/Qwen2.5-7B-Instruct-AWQ` revision `b25037543e9394b818fdfca67ab2a00ecc7dd641`
-- Backend: vLLM 0.36.0 server log se, har arm ke liye fresh server
+- Backend: vLLM 0.36.0 from the server log, fresh server for each arm
 - GPU: Tesla T4 15360 MiB, driver 580.82.07, CUDA 13.0, Google Colab
 - Manifest pip_freeze_hash: `2c92b985badf97608efe56302601927a820c0bdf1094b956a1cfc48010ea0122`
 - Workload: `rag_long_input`, closed loop, client concurrency 1
@@ -32,16 +42,22 @@ Lookup 5 service p50 9.017s (+0.27% vs baseline), decode p50 +9.57%. Teeno arms 
 - `max_model_len=4608`, `max_num_batched_tokens=2048`, `max_num_seqs=16`, `gpu_memory_utilization=0.90`, endpoint `http://127.0.0.1:8000`
 - Workload item bank: `prompts/questions_rag.jsonl`; prefix: `prompts/rag_prefix_4k.txt`; input target 4150 tokens
 - RAG SLO snapshot: TTFT max 5s, total max 15s, decode min 15 tok/s, error rate max 0.01
-- Manifest `engine_config` empty hai. Speculative settings server command aur server log se verify hue.
+- Manifest `engine_config` is empty. Speculative settings were
+  verified from the server command and server log.
 
-## Method har arm me
+## Method in each arm
 
-1. Exact server command se fresh vLLM server start kiya.
-2. Health poll karke ready verify kiya aur smoke gates chalaye. Har arm me smoke pass hua.
-3. Metrics before snapshot liya, phir 10 warmup aur 50 measured requests chalaye.
-4. Metrics after snapshot liya. Isliye speculative delta warmup plus measured hai, smoke excluded hai.
-5. Server band karke GPU memory 0 MiB verify ki aur bundle zip download kiya.
-6. Laptop par zip size aur sha256 verify karke records, summaries, manifests, logs aur metrics audit kiye.
+1. Started a fresh vLLM server using the exact server command.
+2. Polled health to verify readiness and ran smoke gates. Smoke
+   passed in every arm.
+3. Took a metrics-before snapshot, then ran 10 warmup and 50
+   measured requests.
+4. Took a metrics-after snapshot. The speculative delta therefore
+   covers warmup plus measured, with smoke excluded.
+5. Shut down the server, verified GPU memory at 0 MiB, and
+   downloaded the bundle zip.
+6. Verified zip size and sha256 on the laptop and audited records,
+   summaries, manifests, logs, and metrics.
 
 ## Results
 
@@ -51,8 +67,9 @@ Lookup 5 service p50 9.017s (+0.27% vs baseline), decode p50 +9.57%. Teeno arms 
 | lookup3 | 50/50 | 8.630 / 8.690 | 8.899 / 9.147 | 0.256 / 0.500 | 38.07 | 1.380 | 12/50 |
 | lookup5 | 50/50 | 8.631 / 8.695 | 9.017 / 9.288 | 0.408 / 0.635 | 25.61 | 1.363 | 12/50 |
 
-Teeno arms me input tokens total 204382, output tokens total 617, error rate 0, timeout rate 0.
-Goodput 0.0 hai kyunki TTFT p50 RAG SLO 5s se upar hai.
+In all three arms, input tokens totaled 204382, output tokens
+totaled 617, error rate was 0, and timeout rate was 0. Goodput was
+0.0 because TTFT p50 was above the RAG SLO of 5s.
 
 ## Baseline comparison
 
@@ -61,9 +78,11 @@ Goodput 0.0 hai kyunki TTFT p50 RAG SLO 5s se upar hai.
 | lookup3 vs baseline | +0.10% | -1.04% | -0.62% | -31.22% | +27.96% | +0.68% |
 | lookup5 vs baseline | +0.11% | +0.27% | +0.92% | +9.57% | -13.92% | -0.53% |
 
-TTFT teeno me lagbhag same hai, kyunki speculative decoding prefill ko fast nahi karta.
-Lookup 3 ka decode gain total me chhota dikhta hai kyunki service time ka bada hissa TTFT hai.
-Lookup 5 me acceptance kam hai aur verification overhead decode ko slower kar deta hai.
+TTFT stayed about the same in all three because speculative
+decoding does not make prefill faster. The lookup 3 decode gain
+looks small in total time because a large part of service time is
+TTFT. In lookup 5, acceptance was low and verification overhead
+made decode slower.
 
 ## Speculative metrics
 
@@ -75,13 +94,18 @@ Scope: warmup plus measured, smoke excluded.
 | lookup5 | 550 | 2750 | 134 | 4.87% | 0.244 | 46, 30, 30, 14, 14 | 126976 |
 | baseline | 0 | 0 | 0 | - | - | - | 133120 |
 
-Dono speculative arms me warning aayi: `max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings`.
+Both speculative arms produced the warning:
+`max_num_scheduled_tokens is set to 2048 based on the speculative decoding settings`.
 
-## Quality aur output identity
+## Quality and output identity
 
-Teeno arms ke measured `output_text` sequence ka sha256 ek hi hai: `f3cf4740cd3d553abd4bcc853f51d1652ddb4b3d7eb09266a7509b43c1316c69`.
-Matlab n-gram ne answer change nahi kiya, sirf decode speed change ki.
-Quality pass har arm me 12/50 hai. Exact-match checker strict hai: sahi full-sentence answers single-token expected se fail hue.
+The measured `output_text` sequence sha256 was the same in all
+three arms:
+`f3cf4740cd3d553abd4bcc853f51d1652ddb4b3d7eb09266a7509b43c1316c69`.
+That means n-gram did not change the answer; it changed only decode
+speed. Quality pass was 12/50 in each arm. The exact-match checker
+is strict: correct full-sentence answers failed against
+single-token expected values.
 
 | Count per arm | Item | Checker | Output |
 |---:|---|---|---|
@@ -92,17 +116,36 @@ Quality pass har arm me 12/50 hai. Exact-match checker strict hai: sahi full-sen
 
 ## Caveats
 
-- Single repeat hai, CI nahi hai. Chhote total-time differences ko strong claim mat samjho.
-- Arm order lookup3, lookup5, baseline tha. Baseline last chala, order effect rule out nahi hota.
-- KV cache tokens arms me alag mile: lookup3 119808, lookup5 126976, baseline 133120, jabki gpu_memory_utilization teeno me 0.90 tha.
-- Dono speculative arms me vLLM warning aayi: max_num_scheduled_tokens is set to 2048 based on speculative decoding settings. max_num_batched_tokens 2048 fixed rakha gaya.
-- Speculative metrics delta warmup plus measured dono include karta hai. Smoke metrics_before se pehle tha, isliye smoke excluded hai.
-- Manifest engine_config empty hai. Speculative settings manifest server_command aur server log se verify hue.
-- Config file me sirf lookup 3/5, concurrency 1 aur n_requests 50 the. Baseline arm, num_speculative_tokens 5, prompt_lookup_min, max_num_seqs 16, gpu_memory_utilization 0.90, warmup 10, timeout 120s aur seed 42 operator locks hain. Config file change nahi ki gayi.
-- Workload prefill-heavy hai: TTFT p50 lagbhag 8.63s aur output average 12.34 tokens per request. Decode-heavy workload par result alag ho sakta hai.
-- Quality checker exact-match strict hai. Teeno arms ke output_text identical hain, isliye quality difference zero hai lekin pass rate sirf 0.24 hai.
-- Goodput 0.0 hai kyunki RAG SLO TTFT max 5s hai aur measured TTFT p50 teeno arms me 8.62s se upar hai.
-- Raw records, warmup records, server logs, run logs aur metrics bundles me hain. GitHub par doc, aggregate summary/manifest aur per-arm summary/manifest exports hain.
+- This was a single repeat with no CI. Do not treat small
+  total-time differences as a strong claim.
+- Arm order was lookup3, lookup5, baseline. Baseline ran last, so
+  an order effect is not ruled out.
+- KV cache tokens differed by arm: lookup3 119808, lookup5
+  126976, baseline 133120, even though gpu_memory_utilization was
+  0.90 in all three.
+- Both speculative arms produced the vLLM warning:
+  max_num_scheduled_tokens is set to 2048 based on speculative
+  decoding settings. max_num_batched_tokens was kept fixed at 2048.
+- The speculative metrics delta includes both warmup and measured.
+  Smoke happened before metrics_before, so smoke is excluded.
+- Manifest engine_config is empty. Speculative settings were
+  verified from the manifest server_command and server log.
+- The config file contained only lookup 3/5, concurrency 1, and
+  n_requests 50. Baseline arm, num_speculative_tokens 5,
+  prompt_lookup_min, max_num_seqs 16, gpu_memory_utilization 0.90,
+  warmup 10, timeout 120s, and seed 42 are operator locks. The
+  config file was not changed.
+- The workload is prefill-heavy: TTFT p50 was about 8.63s and
+  output averaged 12.34 tokens per request. The result could
+  differ on a decode-heavy workload.
+- The quality checker is exact-match strict. Output_text was
+  identical in all three arms, so quality difference was zero, but
+  pass rate was only 0.24.
+- Goodput was 0.0 because the RAG SLO TTFT max is 5s and measured
+  TTFT p50 was above 8.62s in all three arms.
+- Raw records, warmup records, server logs, run logs, and metrics
+  are in the bundles. GitHub contains this doc, aggregate
+  summary/manifest, and per-arm summary/manifest exports.
 
 ## Source bundles
 
@@ -112,8 +155,9 @@ Quality pass har arm me 12/50 hai. Exact-match checker strict hai: sahi full-sen
 | b18_ngram_lookup5_bundle.zip | 32990 | `174157c7a7f3a81b70e22e135df441a2822644452d81e66871bd4f409dc1de2e` |
 | b18_baseline_bundle.zip | 30493 | `53bb1373cb4bb1ccf5e90f658785874c3b7553b1cd9a38f6826c03ec4dfdcbce` |
 
-Raw records, warmup records, server logs, run logs aur metrics in bundles me hain.
-GitHub exports: ye doc, aggregate summary/manifest aur per-arm summary/manifest JSON.
+Raw records, warmup records, server logs, run logs, and metrics are
+in these bundles. GitHub exports are this doc, aggregate
+summary/manifest, and per-arm summary/manifest JSON.
 
 ## Server commands
 

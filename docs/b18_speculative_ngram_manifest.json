@@ -26,7 +26,7 @@
     "docs/b18_ngram_lookup3_vllm_summary.json": "6771c9ef8f70bf3fe3d389d473860cdf27f8022905d27221eb10add442596657",
     "docs/b18_ngram_lookup5_vllm_manifest.json": "5cc2756e84d8afe3c8320f2d7f24f8426b85525398849d1ad621c83dc9b87703",
     "docs/b18_ngram_lookup5_vllm_summary.json": "ac56b55a42983592fdd00bc2bb7ca2adcb92bd3a179704b648c8182ba4ec2815",
-    "docs/b18_speculative_ngram.md": "34b44f8b12f65d4be1ed8f4dbee4bfe39c4d74279b6ddcc9e8191dd3ec1c1a60",
+    "docs/b18_speculative_ngram.md": "d4b37cb2490ef284d978fd55c99c31008fe9777093a6d6ca8ce13744d9b730b5",
     "docs/b18_speculative_ngram_summary.json": "34963ad09372308e4ea4c3ea17444f67eff00233cd8f06ae42474a1d778f5445"
   },
   "git_commit_before_b18": "863ea55f3357a8b9b53eb56494214662794395ca",
