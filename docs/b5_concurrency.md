@@ -1,13 +1,19 @@
 # B5 Concurrency Sweep
 
 Date: 2026-12-26 UTC, Colab Tesla T4
-vLLM: Qwen/Qwen2.5-7B-Instruct-AWQ, context 9216, max_num_seqs 32,
-prefix cache on, prompt har request unique start tha.
-Ollama: qwen2.5:7b-instruct-q4_K_M, context 4096, parallel 4, 100 percent GPU.
-Output har request 128 tokens, repeats 3, temperature 0, seed 42, top_p 1, penalty 1.
-Prompt chota count prompt tha, unique request id ke sath.
 
-## Measurements, median of repeats 3
+## Setup
+
+- vLLM: Qwen/Qwen2.5-7B-Instruct-AWQ, context 9216,
+  max_num_seqs 32, prefix cache on. The prompt start was unique for
+  every request.
+- Ollama: qwen2.5:7b-instruct-q4_K_M, context 4096, parallel 4,
+  100 percent GPU.
+- Output: 128 tokens per request, repeats 3, temperature 0,
+  seed 42, top_p 1, penalty 1.
+- Prompt: small count prompt with a unique request ID.
+
+## Measurements, median of 3 repeats
 
 | Engine | Conc | Wall sec | Aggregate tok/s | TTFT median sec | TTFT p95 sec | Per request tok/s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -24,24 +30,33 @@ Prompt chota count prompt tha, unique request id ke sath.
 | Ollama | 16 | 34.349 | 59.6 | 12.501 | 25.505 | 3.7 |
 | Ollama | 32 | 66.427 | 61.7 | 29.090 | 58.466 | 1.9 |
 
-## Reading
+## Interpretation
 
-vLLM wall conc 1 se 4 tak lagbhag same raha, batching ka fayda hai.
-vLLM aggregate conc 32 tak badha, saturation abhi nahi aaya.
-vLLM per request speed conc 32 pe 16.4 tok/s gir gayi, har user slow hua.
-Ollama aggregate conc 4 ke baad flat hai, 4 slot saturation pakka hai.
-Ollama conc 8 do wave, conc 32 aath wave me gaya, queue TTFT me dikhi.
-Conc 32 pe vLLM aggregate Ollama se 8.5 guna hai.
+vLLM wall time stayed nearly the same from concurrency 1 to 4,
+showing the benefit of batching. vLLM aggregate throughput kept
+rising through concurrency 32, so saturation had not yet been
+reached. vLLM per-request speed fell to 16.4 tok/s at concurrency
+32, so each user became slower.
+
+Ollama aggregate throughput stayed flat after concurrency 4, clearly
+showing saturation of its 4 slots. Ollama concurrency 8 ran in two
+waves and concurrency 32 ran in eight waves, with queueing visible
+in TTFT.
+
+At concurrency 32, vLLM aggregate throughput was 8.5 times Ollama
+aggregate throughput.
 
 ## Caveats
 
-Quantization alag hai, AWQ vs Q4_K_M, pure engine compare nahi hai.
-Context alag hai, vLLM 9216 Ollama 4096.
-Prompt chota tha, lamba RAG prompt pe number badlega.
-GPU garam band me tha, temperature raw JSON me har block pe record hai.
+- Quantization differed, AWQ versus Q4_K_M, so this is not a pure
+  engine comparison.
+- Context length differed: vLLM 9216 and Ollama 4096.
+- The prompt was small. Numbers will change with a long RAG prompt.
+- The GPU was in a warm temperature band. Temperature was recorded
+  for every block in the raw JSON.
 
 ## Verdict
 
-Ek user ya 2 user hai to dono chalenge, vLLM thoda tez hai.
-4 se zyada ek sath user hai to vLLM saaf jeet-ta hai.
-Ollama parallel 4 ke upar queue hai, speed nahi badhti.
+With 1 or 2 users, both engines work and vLLM is slightly
+faster. With more than 4 simultaneous users, vLLM clearly wins.
+Above Ollama parallel 4, requests queue and speed does not increase.
